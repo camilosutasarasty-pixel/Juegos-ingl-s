@@ -1,8 +1,9 @@
-// Todo lo que se descarga: índices, temas, fotos, audios y créditos.
+// Todo lo que se descarga: índices, temas, lecciones, fotos, audios y créditos.
 import { el } from './ui.js';
 
 const carpeta = temaId => `contenido/temas/${temaId}/`;
 export const rutaPortada = temaId => carpeta(temaId) + 'portada.svg';
+export const carpetaLeccion = id => `lecciones/${id}/`;
 
 /** Pide un archivo. Falla si no llega en `ms` o si llegó una página de error (wifi con registro). */
 async function pedir(url, leer, ms = 20000, corte = new AbortController()) {
@@ -16,11 +17,20 @@ async function pedir(url, leer, ms = 20000, corte = new AbortController()) {
 const json = url => pedir(url, r => r.json());
 
 export async function cargarIndices() {
-  const [temas, juegos] = await Promise.all([json('contenido/indice.json'), json('juegos/indice.json')]);
-  return { temas, juegos };
+  const [temas, juegos, lecciones] = await Promise.all(['contenido', 'juegos', 'lecciones'].map(c => json(c + '/indice.json')));
+  return { temas, juegos, lecciones };
 }
 
-const TEMAS = new Map(), RECURSOS = new Map();
+const TEMAS = new Map(), RECURSOS = new Map(), FRASES = new Map();
+
+/** Las frases de una lección, con la dirección de su audio. Los audios se piden al tocarlos, no antes. */
+export async function cargarFrases(id) {
+  if (!FRASES.has(id)) {
+    const { words } = await json(carpetaLeccion(id) + 'frases.json');
+    FRASES.set(id, words.map(w => ({ ...w, audio: `${carpetaLeccion(id)}audio/${w.slug}.mp3` })));
+  }
+  return FRASES.get(id);
+}
 
 export async function cargarTema(id) {
   if (TEMAS.has(id)) return TEMAS.get(id);

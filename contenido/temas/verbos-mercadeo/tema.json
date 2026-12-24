@@ -1,0 +1,32 @@
+{
+  "id": "verbos-mercadeo",
+  "nombre": "Verbos de Mercadeo",
+  "nombreEn": "Marketing Verbs",
+  "tipo": "verbos",
+  "grupo": "programa",
+  "programa": "Desarrollo de Procesos de Mercadeo",
+  "programaEn": "Marketing Process Development",
+  "ficha": "3424272",
+  "words": [
+    {"slug": "sell", "en": "sell", "es": "vender"},
+    {"slug": "pay", "en": "pay", "es": "pagar"},
+    {"slug": "count-money", "en": "count money", "es": "contar dinero"},
+    {"slug": "pack", "en": "pack", "es": "empacar"},
+    {"slug": "deliver", "en": "deliver", "es": "entregar"},
+    {"slug": "shake-hands", "en": "shake hands", "es": "darse la mano"},
+    {"slug": "sign", "en": "sign", "es": "firmar"},
+    {"slug": "present", "en": "present", "es": "presentar"},
+    {"slug": "interview", "en": "interview", "es": "entrevistar"},
+    {"slug": "call", "en": "call", "es": "llamar"},
+    {"slug": "type", "en": "type", "es": "escribir en el computador"},
+    {"slug": "take-a-photo", "en": "take a photo", "es": "tomar una foto"},
+    {"slug": "record-a-video", "en": "record a video", "es": "grabar un video"},
+    {"slug": "hand-out-flyers", "en": "hand out flyers", "es": "repartir volantes"},
+    {"slug": "try-on", "en": "try on", "es": "probarse ropa"},
+    {"slug": "push-a-cart", "en": "push a cart", "es": "empujar un carrito"},
+    {"slug": "wait-in-line", "en": "wait in line", "es": "hacer fila"},
+    {"slug": "have-a-meeting", "en": "have a meeting", "es": "reunirse"},
+    {"slug": "make-copies", "en": "make copies", "es": "sacar fotocopias"},
+    {"slug": "write-on-the-board", "en": "write on the board", "es": "escribir en el tablero"}
+  ]
+}

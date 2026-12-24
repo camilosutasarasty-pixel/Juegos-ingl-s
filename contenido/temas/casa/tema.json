@@ -2,6 +2,7 @@
   "id": "casa",
   "nombre": "Objetos de la casa",
   "nombreEn": "Around the house",
+  "tipo": "vocabulario",
   "grupo": "general",
   "words": [
     {"slug": "bed", "en": "bed", "es": "cama"},

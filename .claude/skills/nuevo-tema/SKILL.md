@@ -1,6 +1,6 @@
 ---
 name: nuevo-tema
-description: Agrega un tema de vocabulario (palabras, fotos, créditos y audio) que aparece solo en todos los juegos. Úsala cuando pidan un tema nuevo, más palabras en un tema o cambiar la foto o el audio de una palabra.
+description: Agrega un tema de vocabulario o de verbos (palabras, fotos, créditos y audio) que aparece solo en todos los juegos. Úsala cuando pidan un tema nuevo, más palabras en un tema o cambiar la foto o el audio de una palabra.
 ---
 
 # Agregar un tema
@@ -8,7 +8,8 @@ description: Agrega un tema de vocabulario (palabras, fotos, créditos y audio) 
 Lee antes `CLAUDE.md` y las secciones 1 y 2 de `docs/FORMATOS.md`. No se toca `juegos/` ni `comun/`. Tú coordinas: repartes, revisas y unes.
 
 ## 0. Qué hace falta saber
-- Sobre qué es y si es general o de un programa.
+- Sobre qué es, si es general o de un programa, y si es de vocabulario o de verbos (`tipo`: `"vocabulario"` o `"verbos"`). Con eso sale solo en su página: Vocabulary, Verbs o la del programa.
+- Un tema de verbos se llama `verbos-<area>`; los verbos van en infinitivo, sin "to" (`plow`, `arar`), y cada imagen muestra a alguien haciendo la acción.
 - El nombre del tema va en español (`nombre`) y en inglés de EE. UU. (`nombreEn`); el del programa, en `programa` y `programaEn`. El inglés lo pones tú y lo comprueba `revisor-ingles`.
 - Si es de un programa que ya está, copia `programa`, `programaEn` y `ficha` de otro tema suyo. Si es nuevo, pide al dueño el nombre exacto y la ficha. No los inventes.
 - Lo demás lo decides tú. Trabaja en una rama nueva creada desde `main`.
@@ -41,6 +42,7 @@ contenido/temas/<tema>/
 - Licencia: CC BY, CC BY-SA, CC0 o dominio público. Nunca NC ni ND, ni imágenes de buscadores o de otras aplicaciones.
 - Una sola cosa evidente, clara a 150 px. Dentro del tema, ninguna foto sirve para dos palabras.
 - Personas adultas y anónimas. Sin logo del SENA, marcas dominantes ni textos que delaten la respuesta.
+- Si no hay una foto libre que muestre bien la palabra (pasa mucho con los verbos), se puede hacer con Canva AI, si está conectado: sin personas reales, marcas, logos ni letras, y con el crédito de imagen generada de `docs/FORMATOS.md`, sección 2. Nunca se presenta como foto de alguien.
 - Mira cada foto con tus propios ojos antes y después de recortarla. La etiqueta del banco se equivoca.
 
 Ya recortada en cuadro, se guarda con Pillow desde la foto original, no desde otra ya comprimida: `foto.convert('RGB').resize((480, 480), Image.LANCZOS).save(ruta, 'WEBP', quality=76, method=6)`.
@@ -69,7 +71,7 @@ Para rehacer un audio, borra su MP3 y vuelve a ejecutar `audio.py`. Las siglas s
 ## 5. Está listo cuando
 - [ ] `validar` y `probar` terminan sin errores.
 - [ ] Alguien distinto de quien las eligió miró todas las fotos y ninguna se confunde.
-- [ ] El tema sale en la portada y su enlace `#<juego>-<tema>` abre en cada juego compatible.
+- [ ] El tema sale en su página (Vocabulary, Verbs o la del programa) y su enlace `#<juego>-<tema>` abre en cada juego compatible.
 - [ ] `git status` muestra solo la carpeta del tema y `contenido/indice.json` (y `docs/GUIA.md`, con el tema nuevo en su tabla de enlaces).
 
 ## 6. Entregar

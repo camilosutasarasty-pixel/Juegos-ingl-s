@@ -1,0 +1,32 @@
+{
+  "id": "verbos-agricola",
+  "nombre": "Verbos de Producción Agrícola",
+  "nombreEn": "Crop Production Verbs",
+  "tipo": "verbos",
+  "grupo": "programa",
+  "programa": "Gestión de la Producción Agrícola",
+  "programaEn": "Crop Production Management",
+  "ficha": "3423418",
+  "words": [
+    {"slug": "plow", "en": "plow", "es": "arar"},
+    {"slug": "plant", "en": "plant", "es": "plantar"},
+    {"slug": "water", "en": "water", "es": "regar"},
+    {"slug": "spray", "en": "spray", "es": "fumigar"},
+    {"slug": "prune", "en": "prune", "es": "podar"},
+    {"slug": "dig", "en": "dig", "es": "cavar"},
+    {"slug": "rake", "en": "rake", "es": "rastrillar"},
+    {"slug": "harvest", "en": "harvest", "es": "cosechar"},
+    {"slug": "carry", "en": "carry", "es": "cargar"},
+    {"slug": "push-a-wheelbarrow", "en": "push a wheelbarrow", "es": "empujar una carretilla"},
+    {"slug": "pull-a-cart", "en": "pull a cart", "es": "jalar un carrito"},
+    {"slug": "drive-a-tractor", "en": "drive a tractor", "es": "manejar un tractor"},
+    {"slug": "saw", "en": "saw", "es": "aserrar"},
+    {"slug": "mow", "en": "mow", "es": "cortar el pasto"},
+    {"slug": "climb-a-tree", "en": "climb a tree", "es": "trepar a un árbol"},
+    {"slug": "peel", "en": "peel", "es": "pelar"},
+    {"slug": "grind", "en": "grind", "es": "moler"},
+    {"slug": "use-a-microscope", "en": "use a microscope", "es": "usar un microscopio"},
+    {"slug": "keep-bees", "en": "keep bees", "es": "criar abejas"},
+    {"slug": "sell", "en": "sell", "es": "vender"}
+  ]
+}

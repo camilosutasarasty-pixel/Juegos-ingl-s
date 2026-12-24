@@ -1,0 +1,17 @@
+{
+  "words": [
+    {"slug": "where", "en": "Where is the capybara?", "es": "¿Dónde está el chigüiro?"},
+    {"slug": "in", "en": "The capybara is in the box.", "es": "El chigüiro está dentro de la caja."},
+    {"slug": "on", "en": "The capybara is on the box.", "es": "El chigüiro está encima de la caja."},
+    {"slug": "under", "en": "The capybara is under the box.", "es": "El chigüiro está debajo de la caja."},
+    {"slug": "next-to", "en": "The capybara is next to the box.", "es": "El chigüiro está al lado de la caja."},
+    {"slug": "behind", "en": "The capybara is behind the box.", "es": "El chigüiro está detrás de la caja."},
+    {"slug": "in-front-of", "en": "The capybara is in front of the box.", "es": "El chigüiro está delante de la caja."},
+    {"slug": "against", "en": "The capybara is against the box.", "es": "El chigüiro está recostado contra la caja."},
+    {"slug": "between", "en": "The capybara is between the boxes.", "es": "El chigüiro está entre las dos cajas."},
+    {"slug": "above", "en": "The capybara is above the box.", "es": "El chigüiro está por encima de la caja, sin tocarla."},
+    {"slug": "below", "en": "The capybara is below the box.", "es": "El chigüiro está por debajo de la caja, sin tocarla."},
+    {"slug": "far-from", "en": "The capybara is far from the box.", "es": "El chigüiro está lejos de la caja."},
+    {"slug": "among", "en": "The capybara is among the boxes.", "es": "El chigüiro está en medio de varias cajas."}
+  ]
+}

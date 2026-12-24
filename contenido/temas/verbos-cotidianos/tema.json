@@ -1,0 +1,29 @@
+{
+  "id": "verbos-cotidianos",
+  "nombre": "Verbos cotidianos",
+  "nombreEn": "Everyday Verbs",
+  "grupo": "general",
+  "tipo": "verbos",
+  "words": [
+    {"slug": "take-a-shower", "en": "take a shower", "es": "ducharse"},
+    {"slug": "brush-your-teeth", "en": "brush your teeth", "es": "cepillarse los dientes"},
+    {"slug": "brush-your-hair", "en": "brush your hair", "es": "cepillarse el pelo"},
+    {"slug": "shave", "en": "shave", "es": "afeitarse"},
+    {"slug": "put-on-makeup", "en": "put on makeup", "es": "maquillarse"},
+    {"slug": "get-dressed", "en": "get dressed", "es": "vestirse"},
+    {"slug": "sweep", "en": "sweep", "es": "barrer"},
+    {"slug": "mop", "en": "mop", "es": "trapear"},
+    {"slug": "wash-the-dishes", "en": "wash the dishes", "es": "lavar los platos"},
+    {"slug": "clean-the-window", "en": "clean the window", "es": "limpiar la ventana"},
+    {"slug": "iron", "en": "iron", "es": "planchar"},
+    {"slug": "take-out-the-trash", "en": "take out the trash", "es": "sacar la basura"},
+    {"slug": "wash-the-car", "en": "wash the car", "es": "lavar el carro"},
+    {"slug": "walk-the-dog", "en": "walk the dog", "es": "pasear al perro"},
+    {"slug": "study", "en": "study", "es": "estudiar"},
+    {"slug": "teach", "en": "teach", "es": "enseñar"},
+    {"slug": "talk", "en": "talk", "es": "hablar"},
+    {"slug": "listen-to-music", "en": "listen to music", "es": "escuchar música"},
+    {"slug": "watch-tv", "en": "watch TV", "es": "ver televisión"},
+    {"slug": "play-soccer", "en": "play soccer", "es": "jugar fútbol"}
+  ]
+}

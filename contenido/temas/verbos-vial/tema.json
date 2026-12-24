@@ -1,0 +1,32 @@
+{
+  "id": "verbos-vial",
+  "nombre": "Verbos de Infraestructura Vial",
+  "nombreEn": "Road Construction Verbs",
+  "tipo": "verbos",
+  "grupo": "programa",
+  "programa": "Construcción de Infraestructura Vial",
+  "programaEn": "Road Infrastructure Construction",
+  "ficha": "3638852",
+  "words": [
+    {"slug": "dig", "en": "dig", "es": "cavar"},
+    {"slug": "compact", "en": "compact", "es": "compactar"},
+    {"slug": "smooth-the-concrete", "en": "smooth the concrete", "es": "alisar el concreto"},
+    {"slug": "break-the-concrete", "en": "break the concrete", "es": "romper el concreto"},
+    {"slug": "lay-bricks", "en": "lay bricks", "es": "pegar ladrillos"},
+    {"slug": "push-a-wheelbarrow", "en": "push a wheelbarrow", "es": "empujar una carretilla"},
+    {"slug": "carry", "en": "carry", "es": "cargar"},
+    {"slug": "lift", "en": "lift", "es": "levantar"},
+    {"slug": "measure", "en": "measure", "es": "medir"},
+    {"slug": "read-the-plans", "en": "read the plans", "es": "leer los planos"},
+    {"slug": "hammer", "en": "hammer", "es": "martillar"},
+    {"slug": "saw", "en": "saw", "es": "aserrar"},
+    {"slug": "drill", "en": "drill", "es": "taladrar"},
+    {"slug": "weld", "en": "weld", "es": "soldar"},
+    {"slug": "cut-metal", "en": "cut metal", "es": "cortar metal"},
+    {"slug": "paint", "en": "paint", "es": "pintar"},
+    {"slug": "sweep", "en": "sweep", "es": "barrer"},
+    {"slug": "climb-a-ladder", "en": "climb a ladder", "es": "subir una escalera"},
+    {"slug": "drive-a-forklift", "en": "drive a forklift", "es": "manejar un montacargas"},
+    {"slug": "change-a-tire", "en": "change a tire", "es": "cambiar una llanta"}
+  ]
+}

@@ -2,6 +2,7 @@
   "id": "topografia",
   "nombre": "Topografía",
   "nombreEn": "Land Surveying",
+  "tipo": "vocabulario",
   "grupo": "programa",
   "programa": "Levantamientos Topográficos y Georreferenciación",
   "programaEn": "Land Surveying and Georeferencing",

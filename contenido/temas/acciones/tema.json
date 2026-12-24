@@ -2,6 +2,7 @@
   "id": "acciones",
   "nombre": "Acciones diarias",
   "nombreEn": "Daily actions",
+  "tipo": "verbos",
   "grupo": "general",
   "words": [
     {"slug": "eat", "en": "eat", "es": "comer"},

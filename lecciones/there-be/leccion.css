@@ -1,0 +1,88 @@
+/* There is / There are. Lo común está en comun/estilo.css. */
+.leccion-there-be .tb-idea{font-size:1.1875rem}
+.leccion-there-be .cuerpo>.btn{justify-self:start}
+.leccion-there-be mark{background:var(--sol);color:var(--tinta);border-radius:7px;padding:.12em .28em 0;margin-left:-.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.leccion-there-be .tb-frase{display:block;font:800 1.375rem/1.25 var(--titulo);overflow-wrap:break-word}
+
+/* explicación */
+.leccion-there-be .tb-paso{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 16px;border-radius:26px;background:var(--blanco);color:var(--tinta)}
+.leccion-there-be .tb-paso h2{display:flex;align-items:center;gap:12px}
+.leccion-there-be .tb-signo{font:800 1.5rem/1 var(--titulo)}
+.leccion-there-be h2 .tb-signo{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;padding-top:.15em;border-radius:50%;background:var(--sol)}
+.leccion-there-be .tb-paso ul{display:grid;gap:14px}
+.leccion-there-be .tb-paso li{padding-top:14px;border-top:2px solid var(--niebla)}
+.leccion-there-be .tb-linea{display:flex;align-items:center;gap:12px}
+.leccion-there-be .tb-linea>div{flex:1}
+.leccion-there-be .tb-corta{margin-top:8px;padding-left:14px;border-left:5px solid var(--cielo)}
+.leccion-there-be .tb-nota{margin-top:6px;padding:8px 12px;border-radius:14px;background:var(--espuma);font-size:1rem;line-height:1.35}
+.leccion-there-be table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+.leccion-there-be table thead td,.leccion-there-be tbody th{width:2.5rem}
+.leccion-there-be thead th{padding:4px;font:800 1.125rem/1.1 var(--titulo);text-align:left}
+.leccion-there-be tbody th{border-radius:12px;background:var(--sol);font:800 1.5rem/1 var(--titulo)}
+.leccion-there-be tbody td{padding:10px 8px;border-radius:12px;background:var(--niebla);line-height:1.3;overflow-wrap:break-word}
+.leccion-there-be tbody b{display:block;font:800 1.1875rem/1.15 var(--titulo)}
+
+/* la escena y lo que se encierra al responder */
+.leccion-there-be .tb-escena{position:relative;overflow:hidden;border-radius:20px;background:var(--noche);aspect-ratio:4/3}
+.leccion-there-be .tb-escena img{width:100%;height:100%;object-fit:cover}
+.leccion-there-be .tb-escena .espera{height:100%;min-height:0;padding:10px}
+.leccion-there-be .tb-opciones .btn:disabled{opacity:.75}
+.leccion-there-be .tb-marcas i{position:absolute;border:4px solid var(--sol);border-radius:18px;box-shadow:0 0 0 2px var(--tinta),inset 0 0 0 2px var(--tinta);animation:there-be-marca .35s ease-out}
+@keyframes there-be-marca{from{transform:scale(1.25);opacity:0}}
+
+/* elegir */
+.leccion-there-be .tb-practica{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-top:8px}
+.leccion-there-be .tb-practica h2{scroll-margin-top:80px;font-size:1.875rem}
+.leccion-there-be .tb-practica h2:focus{outline:none;box-shadow:none}
+.leccion-there-be .tb-practica .estrellas .ico{width:28px;height:28px;stroke:var(--blanco)}
+.leccion-there-be .tb-modos>div{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+.leccion-there-be .tb-modos .tb-signo{display:block;margin-bottom:3px}
+.leccion-there-be .tb-escenas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));gap:14px}
+.leccion-there-be .tb-escenas button{width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;background:var(--blanco);color:var(--tinta);box-shadow:0 5px 0 var(--cielo);text-align:left;transition:transform .1s}
+.leccion-there-be .tb-escenas button:active{transform:translateY(4px)}
+.leccion-there-be .tb-escenas button:focus-visible{box-shadow:0 0 0 8px var(--blanco)}
+.leccion-there-be .tb-escenas img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--niebla)}
+.leccion-there-be .tb-escenas .bi{padding:10px 12px 12px;font:800 1.1875rem/1.1 var(--titulo)}
+.leccion-there-be .tb-credito{font-size:.9375rem}
+
+/* ronda: en el celular, todo cabe en una pantalla con la letra normal */
+.leccion-there-be .tb-ronda .franja>.ancho{min-height:60px;padding-block:6px}
+.leccion-there-be .tb-ronda .rio{margin-left:6px}
+.leccion-there-be .tb-rodar{flex:1;min-height:0;overflow:hidden auto}
+.leccion-there-be .tb-mesa{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-block:18px 20px;max-width:560px}
+.leccion-there-be .tb-ronda .tb-escena{width:100%;max-width:max(260px,56vh);margin-inline:auto}
+.leccion-there-be .tb-zona{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}
+.leccion-there-be .tb-orden{font-size:1rem;line-height:1.2}
+.leccion-there-be .tb-orden .bi{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.leccion-there-be .tb-pedida{padding:12px 14px 9px;border-radius:18px;background:var(--blanco);color:var(--tinta);font-size:1.4375rem}
+.leccion-there-be .tb-hueco{display:inline-block;min-width:5.5rem;min-height:1.2em;border-bottom:4px dashed var(--rio);vertical-align:bottom}
+.leccion-there-be .tb-lleno{min-width:0;min-height:0;padding:.12em .28em 0;border:0;border-radius:7px;background:var(--sol);vertical-align:baseline}
+.leccion-there-be .tb-contesta{display:block}
+.leccion-there-be .tb-ayuda{justify-self:start}
+.leccion-there-be .tb-ayuda .bi{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.leccion-there-be .tb-palabra{min-height:44px;display:flex;flex-wrap:wrap;align-content:center;gap:0 .4em;font-weight:700}
+.leccion-there-be .tb-abajo{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.leccion-there-be .tb-abajo>.btn{scroll-margin-bottom:14px}
+.leccion-there-be .tb-opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.25rem),1fr));gap:14px 12px}
+.leccion-there-be .tb-opciones .btn{min-height:56px;padding-inline:8px;font-size:1.1875rem}
+.leccion-there-be .tb-aviso{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:var(--blanco);color:var(--tinta);line-height:1.3}
+.leccion-there-be .tb-aviso>div{flex:1}
+.leccion-there-be .tb-aviso>div>b{font:800 1.1875rem/1.1 var(--titulo)}
+.leccion-there-be .tb-aviso>div>b .bi{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.leccion-there-be .tb-aviso p{margin-top:3px}
+.leccion-there-be .tb-bien{background:var(--acierto)}
+.leccion-there-be .tb-mal>.ico{color:var(--error)}
+.leccion-there-be .tb-tambien{font-weight:700}
+@media(min-width:800px){
+  .leccion-there-be .tb-rodar{display:grid;align-content:safe center}
+  .leccion-there-be .tb-mesa{width:100%;margin-inline:auto}
+  .leccion-there-be .tb-mesa{max-width:1040px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding-top:32px;align-items:center}
+  .leccion-there-be .tb-ronda .tb-escena{max-width:none}
+  .leccion-there-be .tb-pedida{font-size:1.875rem}
+  .leccion-there-be .tb-escenas{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+.leccion-there-be .tb-premio{display:grid;justify-items:center;gap:10px;text-align:center;font-size:1.1875rem}
+.leccion-there-be .tb-premio .ico{width:64px;height:64px;stroke:var(--blanco)}
+.leccion-there-be .tb-final h2{margin-bottom:12px}
+.leccion-there-be .repaso li{padding-left:16px}

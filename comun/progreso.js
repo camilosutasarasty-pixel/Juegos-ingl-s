@@ -61,6 +61,15 @@ export function registrarPartida(juegoId, temaId, { estrellas: n, dificil = fals
   guardar();
 }
 
+/** Las estrellas de una lección se guardan con su enlace, igual que las de un tema: `validar` no deja que se repitan. */
+export const progresoDeLeccion = id => ({
+  estrellas: () => limpiarEstrellas(datos.estrellas[id]),
+  registrarPartida({ estrellas: n } = {}) {
+    datos.estrellas[id] = Math.max(limpiarEstrellas(datos.estrellas[id]), limpiarEstrellas(n));
+    guardar();
+  },
+});
+
 export const progresoDe = (juegoId, temaId) => ({
   estrellas: () => estrellas(juegoId, temaId),
   ganoDificil: () => ganoDificil(juegoId, temaId),
