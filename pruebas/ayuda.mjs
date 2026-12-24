@@ -8,7 +8,9 @@ const archivo = ruta => readFileSync(new URL('../' + ruta, import.meta.url));
 const json = ruta => JSON.parse(archivo(ruta));
 export const TEMAS = json('contenido/indice.json');
 export const JUEGOS = json('juegos/indice.json');
+export const LECCIONES = json('lecciones/indice.json');
 export const palabrasDe = tema => json(`contenido/temas/${tema}/tema.json`).words;
+export const creditosDe = tema => json(`contenido/temas/${tema}/creditos.json`);
 export const CLAVE = 'juegos-ingles-v1';
 
 // Toda prueba falla si la página pide algo a otro sitio o deja errores en la consola.

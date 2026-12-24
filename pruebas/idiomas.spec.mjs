@@ -1,11 +1,11 @@
 // Todo texto de la interfaz va en inglés y, debajo y más pequeño, en español. Además, nada se sale del ancho.
-import { CLAVE, TEMAS, abrirTema, acertar, boton, empezar, expect, fallar, palabrasDe, pedida, test } from './ayuda.mjs';
+import { CLAVE, LECCIONES, TEMAS, abrirTema, acertar, boton, empezar, expect, fallar, palabrasDe, pedida, test } from './ayuda.mjs';
 
 test.describe.configure({ mode: 'parallel' });
 const TEMA = TEMAS.find(t => t.grupo === 'programa'), PALABRAS = palabrasDe(TEMA.id);
 
 // Lo que no es interfaz: el nombre del sitio, el vocabulario y los datos de las fotos.
-const APARTE = '.poster h1, .poster p, .pf-palabra[lang="en"], .pf-dicho p, .repaso .t, .sinfoto, .pf-n, .fuentes li b, .fuentes li a';
+const APARTE = '.marca, .hechas b, .hechas a, .poster h1, .poster p, .pf-palabra[lang="en"], .pf-dicho p, .repaso .t, .sinfoto, .pf-n, .fuentes li b, .fuentes li a';
 
 /** Textos visibles a los que les falta un idioma, letras españolas de menos de 13 px y desborde a lo ancho. */
 const revisar = page => page.evaluate(aparte => {
@@ -40,8 +40,19 @@ for (const [nombre, width, letra] of [['320 px', 320, 100], ['360 px con la letr
     await page.goto('./#nada');
     await expect(page.locator('.nota')).toBeVisible();
     await bien('portada con aviso, sin programa');
-    await boton(page, TEMA.programa).tap();
-    await bien('portada con programa');
+    await page.locator('.programas').getByRole('link', { name: new RegExp(TEMA.programa) }).tap();
+    await expect(page.locator('ul.temas').first()).toBeVisible();
+    await bien('página del programa');
+    for (const enlace of ['', 'program', 'vocabulary', 'verbs', 'grammar', `program-${TEMAS.findLast(t => t.grupo === 'programa' && t.programa !== TEMA.programa).id}`]) {
+      await page.goto('./#' + enlace);
+      await expect(page.locator(enlace ? '.franja' : '.poster')).toBeVisible();
+      await bien(enlace || 'portada con programa');
+    }
+    for (const l of LECCIONES) { // sus frases y las palabras que se oyen van solo en inglés; aquí se mira que quepa y que nada falte
+      await page.goto('./#' + l.id);
+      await expect(page.locator(`.leccion-${l.id} h1`)).toBeVisible();
+      expect((await revisar(page)).filter(f => !/^(solo un idioma|etiqueta en inglés)/.test(f)), l.id).toEqual([]);
+    }
     await page.goto('./#palabra-y-foto');
     await expect(page.locator('.franja')).toBeVisible();
     await bien('temas del juego');

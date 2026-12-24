@@ -171,7 +171,7 @@ test('3 estrellas en Normal invitan a Difícil; ganar ahí deja la insignia', as
   for (let i = 0; i < 11; i++) await acertar(page, PALABRAS);
   await expect(page.locator('.pf-podio .insignia')).toBeVisible();
   expect((await guardado(page)).estrellas[`palabra-y-foto-${TEMA}`]).toBe(3);
-  await page.goto('./');
+  await page.goto('./#palabra-y-foto');
   await page.reload();
   await expect(page.locator(`a.tema[href$="-${TEMA}"]`).getByRole('img', { name: 'Ganaste en difícil' })).toBeVisible();
   await expect(page.locator('.insignia')).toHaveCount(1);
@@ -297,7 +297,7 @@ test('toques repetidos cuentan una sola vez', async ({ page }) => {
 });
 
 test('salir pausa el reloj; una partida abandonada no se guarda ni sigue corriendo', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./#palabra-y-foto');
   await page.locator(`a.tema[href$="-${TEMA}"]`).tap();
   await empezar(page);
   await boton(page, 'Salir del juego').tap();
@@ -309,7 +309,7 @@ test('salir pausa el reloj; una partida abandonada no se guarda ni sigue corrien
 
   await boton(page, 'Salir del juego').tap();
   await page.goBack(); // Atrás del celular con la pregunta abierta
-  await expect(page.locator('.portada')).toBeVisible();
+  await expect(page.locator('ul.temas').first()).toBeVisible();
   await expect(page.locator('dialog')).toHaveCount(0);
   await page.goForward();
   await empezar(page);

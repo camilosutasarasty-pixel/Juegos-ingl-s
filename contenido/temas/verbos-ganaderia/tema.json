@@ -1,0 +1,32 @@
+{
+  "id": "verbos-ganaderia",
+  "nombre": "Verbos de Sistemas Ganaderos",
+  "nombreEn": "Livestock Systems Verbs",
+  "grupo": "programa",
+  "tipo": "verbos",
+  "programa": "Gestión de Sistemas Ganaderos Sostenibles",
+  "programaEn": "Sustainable Livestock Systems Management",
+  "ficha": "3499045",
+  "words": [
+    {"slug": "milk", "en": "milk", "es": "ordeñar"},
+    {"slug": "feed", "en": "feed", "es": "alimentar"},
+    {"slug": "vaccinate", "en": "vaccinate", "es": "vacunar"},
+    {"slug": "herd", "en": "herd", "es": "arrear"},
+    {"slug": "lasso", "en": "lasso", "es": "enlazar"},
+    {"slug": "lead", "en": "lead", "es": "llevar del cabestro"},
+    {"slug": "bathe", "en": "bathe", "es": "bañar"},
+    {"slug": "weigh", "en": "weigh", "es": "pesar"},
+    {"slug": "pet", "en": "pet", "es": "acariciar"},
+    {"slug": "graze", "en": "graze", "es": "pastar"},
+    {"slug": "cut-the-grass", "en": "cut the grass", "es": "cortar el pasto"},
+    {"slug": "fix-the-fence", "en": "fix the fence", "es": "arreglar la cerca"},
+    {"slug": "shovel", "en": "shovel", "es": "palear"},
+    {"slug": "carry", "en": "carry", "es": "cargar"},
+    {"slug": "pour", "en": "pour", "es": "verter"},
+    {"slug": "collect-eggs", "en": "collect eggs", "es": "recoger huevos"},
+    {"slug": "keep-bees", "en": "keep bees", "es": "criar abejas"},
+    {"slug": "shear", "en": "shear", "es": "esquilar"},
+    {"slug": "cut-the-meat", "en": "cut the meat", "es": "cortar la carne"},
+    {"slug": "make-cheese", "en": "make cheese", "es": "hacer queso"}
+  ]
+}

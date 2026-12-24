@@ -2,6 +2,7 @@
   "id": "mercadeo",
   "nombre": "Mercadeo",
   "nombreEn": "Marketing",
+  "tipo": "vocabulario",
   "grupo": "programa",
   "programa": "Desarrollo de Procesos de Mercadeo",
   "programaEn": "Marketing Process Development",

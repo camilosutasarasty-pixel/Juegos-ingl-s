@@ -1,0 +1,32 @@
+{
+  "id": "verbos-topografia",
+  "nombre": "Verbos de Topografía",
+  "nombreEn": "Land Surveying Verbs",
+  "tipo": "verbos",
+  "grupo": "programa",
+  "programa": "Levantamientos Topográficos y Georreferenciación",
+  "programaEn": "Land Surveying and Georeferencing",
+  "ficha": "3555802",
+  "words": [
+    {"slug": "survey", "en": "survey", "es": "hacer un levantamiento"},
+    {"slug": "measure", "en": "measure", "es": "medir"},
+    {"slug": "read-a-map", "en": "read a map", "es": "leer un mapa"},
+    {"slug": "check-the-compass", "en": "check the compass", "es": "mirar la brújula"},
+    {"slug": "fly-a-drone", "en": "fly a drone", "es": "volar un dron"},
+    {"slug": "write-down", "en": "write down", "es": "anotar"},
+    {"slug": "draw", "en": "draw", "es": "dibujar"},
+    {"slug": "take-a-photo", "en": "take a photo", "es": "tomar una foto"},
+    {"slug": "talk-on-the-radio", "en": "talk on the radio", "es": "hablar por radio"},
+    {"slug": "look-through-binoculars", "en": "look through binoculars", "es": "mirar con binoculares"},
+    {"slug": "type", "en": "type", "es": "escribir en el computador"},
+    {"slug": "hike", "en": "hike", "es": "hacer senderismo"},
+    {"slug": "climb", "en": "climb", "es": "escalar"},
+    {"slug": "cross-the-river", "en": "cross the river", "es": "cruzar el río"},
+    {"slug": "cross-the-bridge", "en": "cross the bridge", "es": "cruzar el puente"},
+    {"slug": "paddle", "en": "paddle", "es": "remar"},
+    {"slug": "ride-a-horse", "en": "ride a horse", "es": "montar a caballo"},
+    {"slug": "ride-a-motorcycle", "en": "ride a motorcycle", "es": "montar en moto"},
+    {"slug": "light-a-fire", "en": "light a fire", "es": "prender una fogata"},
+    {"slug": "drink-water", "en": "drink water", "es": "tomar agua"}
+  ]
+}

@@ -2,6 +2,7 @@
   "id": "comida",
   "nombre": "Comida y bebida",
   "nombreEn": "Food and drinks",
+  "tipo": "vocabulario",
   "grupo": "general",
   "words": [
     {"slug": "bread", "en": "bread", "es": "pan"},

@@ -10,7 +10,7 @@ Lee antes `CLAUDE.md`, `docs/FORMATOS.md` (sobre todo las secciones 3 a 6), `doc
 ## 0. Antes de empezar
 - Pregunta al dueño solo lo que cambie lo que verán los aprendices. Si no dijo qué juego, recomienda el siguiente de `siguientes-juegos.md`.
 - Mira si el juego funciona con lo que ya hay por palabra (inglés, español, foto y audio) o necesita contenido nuevo, como frases.
-- Elige `<id>`: minúsculas sin tilde, números y guiones. No puede ser `creditos`. No se cambia después: rompería los enlaces compartidos.
+- Elige `<id>`: minúsculas sin tilde, números y guiones. No puede ser el nombre de una página (`PAGINAS` en `comun/rutas.js`) ni de una lección. No se cambia después: rompería los enlaces compartidos.
 - Trabaja en una rama nueva creada desde `main`.
 
 ## 1. Pasos y agentes
@@ -50,7 +50,7 @@ Lo que más se olvida:
 - Si hay reloj, respeta `progreso.dificultad()`: sin reloj, normal o difícil, con las piezas `.eleccion` y `ui.insigniaDificil()`. Que cuente solo el tiempo para pensar. Al ganar en difícil, envía `dificil: true` en `registrarPartida`. Las letras van en `rem`.
 - `registrarPartida` se llama una sola vez, al terminar.
 
-Cuando haya dos juegos, la portada muestra los juegos y los temas pasan a la pantalla de cada uno. `comun/app.js` ya lo hace; con el segundo juego, compruébalo y revisa las pruebas y la guía que supongan uno solo.
+Cuando haya dos juegos, la portada agrega una sección con los juegos y cada uno muestra sus temas en `#<id>`. Las tarjetas de tema de las demás páginas siguen abriendo Palabra y foto. `comun/app.js` ya lo hace; con el segundo juego, compruébalo y revisa las pruebas y la guía que supongan uno solo.
 
 ## 3. Comandos
 ```

@@ -1,0 +1,84 @@
+/* Lección de preposiciones de lugar. Las posiciones de cada escena están en escenas.js, en porcentajes. */
+.leccion-prepositions-of-place .cuerpo{max-width:1040px;gap:34px}
+.leccion-prepositions-of-place .cuerpo h2{margin-bottom:14px}
+
+/* ---------- escenario ---------- */
+.leccion-prepositions-of-place .escena{position:relative;display:block;overflow:hidden;aspect-ratio:4/3;width:100%;contain:strict;
+  background:radial-gradient(ellipse 60% 26% at 48% 82%,rgb(255 255 255/.55),transparent),
+    linear-gradient(transparent 56%,rgb(2 47 64/.15) 56%,transparent 68%),
+    linear-gradient(var(--cielo) -30%,var(--espuma) 55.6%,var(--alba) 56.2%)}
+.leccion-prepositions-of-place .escena img{display:block;max-width:none;user-select:none;-webkit-user-select:none}
+.leccion-prepositions-of-place .capa{position:absolute;inset:0;pointer-events:none}
+.leccion-prepositions-of-place .pieza,.leccion-prepositions-of-place .cuerpo-capi{position:absolute;transform-origin:50% 100%}
+.leccion-prepositions-of-place .pieza img{width:100%;aspect-ratio:4/3}
+.leccion-prepositions-of-place .pieza .cuerda{position:absolute;left:0;bottom:-14.7%;aspect-ratio:4/9}
+.leccion-prepositions-of-place .cuerpo-capi>.final{position:relative;width:100%;height:auto}
+.leccion-prepositions-of-place .cuerpo-capi>.camina{position:absolute;bottom:0;height:auto;opacity:0}
+.leccion-prepositions-of-place .cuerpo-capi>.globos{position:absolute;left:-28%;bottom:74%;width:156%;aspect-ratio:1}
+.leccion-prepositions-of-place .sombra{position:absolute;aspect-ratio:7/1;border-radius:50%;background:radial-gradient(closest-side,rgb(2 47 64/.5),rgb(2 47 64/.26) 55%,transparent)}
+.leccion-prepositions-of-place .huella{position:absolute;aspect-ratio:3/2;border-radius:50%;background:var(--roca-sombra)}
+
+/* ---------- tarjetas ---------- */
+.leccion-prepositions-of-place .carta-escena{position:relative;display:block;width:100%;border-radius:20px;overflow:hidden;background:var(--espuma)}
+.leccion-prepositions-of-place .carta-escena:focus-visible{outline:4px solid var(--sol);outline-offset:3px;box-shadow:none}
+.leccion-prepositions-of-place .parlante{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--rio);color:var(--blanco)}
+.leccion-prepositions-of-place .escenas{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+.leccion-prepositions-of-place .escenas li,.leccion-prepositions-of-place .consejos li,.leccion-prepositions-of-place .intro,.leccion-prepositions-of-place .respuesta:not(:empty),.leccion-prepositions-of-place .puntaje{
+  background:var(--blanco);color:var(--tinta);border-radius:26px;box-shadow:0 5px 0 var(--cielo)}
+.leccion-prepositions-of-place .escenas li{padding:6px 6px 14px}
+.leccion-prepositions-of-place .escenas p{padding:12px 10px 0;font-size:1.25rem;line-height:1.3}
+.leccion-prepositions-of-place mark{padding:0 .28em;border-radius:.35em;background:var(--sol);color:var(--tinta);font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+.leccion-prepositions-of-place .intro{padding:20px 18px 10px;display:grid;gap:14px}
+.leccion-prepositions-of-place .intro h2{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0}
+.leccion-prepositions-of-place .intro h2 .bi{flex:1 1 8em}
+.leccion-prepositions-of-place .formula{display:flex;flex-wrap:wrap;gap:8px;font:800 1.375rem/1.15 var(--titulo)}
+.leccion-prepositions-of-place .formula>*{padding:12px 14px 8px;border-radius:14px;background:var(--niebla)}
+.leccion-prepositions-of-place .formula mark{background:var(--sol);font-weight:800}
+.leccion-prepositions-of-place .intro .enlace{justify-self:start;text-align:left;font-weight:700;color:var(--hondo)}
+
+.leccion-prepositions-of-place .consejos{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,24rem),1fr))}
+.leccion-prepositions-of-place .consejos li{padding:8px 8px 16px}
+.leccion-prepositions-of-place .consejos p{padding:10px 10px 0}
+.leccion-prepositions-of-place .par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.leccion-prepositions-of-place .par .escena{border-radius:18px}
+.leccion-prepositions-of-place .par b,.leccion-prepositions-of-place .cuadros b{display:block;padding-top:8px;text-align:center;font:800 1.25rem/1.1 var(--titulo)}
+.leccion-prepositions-of-place .practica{scroll-margin-top:16px}
+.leccion-prepositions-of-place .practica h2:focus{outline:none;box-shadow:none}
+.leccion-prepositions-of-place .mejor{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:16px}
+.leccion-prepositions-of-place .cuerpo:not(.resultado) .mejor .estrellas .ico{stroke:var(--blanco)}
+.leccion-prepositions-of-place .creditos{font-size:.9375rem}
+
+/* ---------- práctica ---------- */
+.leccion-prepositions-of-place .rueda{flex:1;min-height:0;overflow-y:auto}
+.leccion-prepositions-of-place .ronda{max-width:620px;gap:12px;padding-block:22px 24px}
+.leccion-prepositions-of-place .ronda h1{font-size:1.5rem}
+.leccion-prepositions-of-place .grande{width:min(100%,max(17rem,46vh));margin-inline:auto}
+.leccion-prepositions-of-place .frase{font-size:1.25rem;font-weight:700;line-height:1.35}
+.leccion-prepositions-of-place .ronda>.frase{text-align:center}
+.leccion-prepositions-of-place .hueco{display:inline-block;width:4.5em;border-bottom:4px solid var(--sol);height:1em}
+.leccion-prepositions-of-place .opciones,.leccion-prepositions-of-place .cuadros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.leccion-prepositions-of-place .opcion{position:relative;min-height:56px;padding:10px 8px 6px;border-radius:20px;background:var(--blanco);color:var(--tinta);font:800 1.25rem/1.1 var(--titulo);box-shadow:0 4px 0 var(--cielo);overflow-wrap:break-word}
+.leccion-prepositions-of-place .opcion:focus-visible{outline:4px solid var(--sol);outline-offset:3px;box-shadow:none}
+.leccion-prepositions-of-place .cuadros .carta-escena{border:5px solid var(--blanco)}
+.leccion-prepositions-of-place [aria-disabled=true]{cursor:default}
+.leccion-prepositions-of-place .opcion.bien{background:var(--acierto);box-shadow:none}
+.leccion-prepositions-of-place .opcion.mal{background:var(--error);color:var(--blanco);box-shadow:none}
+.leccion-prepositions-of-place .opcion:is(.bien,.mal){padding-right:44px}
+.leccion-prepositions-of-place .apagada{opacity:.6}
+.leccion-prepositions-of-place .cuadros .bien{border-color:var(--acierto)}
+.leccion-prepositions-of-place .cuadros .mal{border-color:var(--error)}
+.leccion-prepositions-of-place .sello{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.leccion-prepositions-of-place .opcion .sello{top:calc(50% - 17px)}
+.leccion-prepositions-of-place .bien>.sello{background:var(--acierto);color:var(--tinta)}
+.leccion-prepositions-of-place .mal>.sello{background:var(--error);color:var(--blanco)}
+.leccion-prepositions-of-place .dictado{display:flex;align-items:center;gap:12px}
+.leccion-prepositions-of-place .respuesta:not(:empty){display:grid;gap:10px;padding:14px;scroll-margin-bottom:12px}
+.leccion-prepositions-of-place .veredicto{display:flex;align-items:center;gap:10px;font:800 1.25rem/1.1 var(--titulo)}
+.leccion-prepositions-of-place .veredicto>.ico{width:36px;height:36px;padding:6px;border-radius:50%;background:var(--error);color:var(--blanco)}
+.leccion-prepositions-of-place .veredicto.bien>.ico{background:var(--acierto);color:var(--tinta)}
+.leccion-prepositions-of-place .puntaje{display:grid;justify-items:center;gap:12px;padding:24px 16px;text-align:center;font-size:1.25rem}
+.leccion-prepositions-of-place .puntaje .estrellas .ico{width:64px;height:64px}
+@media(min-width:620px){.leccion-prepositions-of-place .opciones{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .leccion-prepositions-of-place .opcion:is(.bien,.mal){padding:10px 8px 6px}
+  .leccion-prepositions-of-place .opcion .sello{top:-14px;right:-8px}}

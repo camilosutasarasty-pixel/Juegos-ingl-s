@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Crea los audios que le faltan a un tema, con voz de Estados Unidos.
+"""Crea los audios que le faltan a un tema o a una lección, con voz de Estados Unidos.
 
 Uso (desde la carpeta del proyecto):
     python3 herramientas/audio.py <tema>        por ejemplo: python3 herramientas/audio.py casa
+    python3 herramientas/audio.py <leccion>     por ejemplo: python3 herramientas/audio.py there-be
 
-Lee contenido/temas/<tema>/tema.json y crea audio/<slug>.mp3 para cada palabra que no
+Lee contenido/temas/<tema>/tema.json o lecciones/<leccion>/frases.json y crea audio/<slug>.mp3 para cada palabra o frase que no
 lo tenga. Nunca cambia un audio que ya existe: para rehacer uno, bórralo y vuelve a
 ejecutar. No necesita cuentas ni claves; solo usa internet la primera vez.
 
@@ -34,6 +35,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 TEMAS = RAIZ / "contenido" / "temas"
+LECCIONES = RAIZ / "lecciones"
 CACHE = Path(os.environ.get("JUEGOS_INGLES_CACHE") or Path.home() / ".cache" / "juegos-ingles")
 MODELO = "kokoro-en-v0_19"
 URL = f"https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/{MODELO}.tar.bz2"
@@ -45,7 +47,9 @@ PICO = -2.0         # dB, para que nunca se sature
 
 # Palabras que no se pueden leer tal como están escritas: slug -> texto que lee la voz.
 DECIR = {
+    "feed": "Feed?",  # con punto sonaba como "fade"
     "gps": "G P S",
+    "draw-a-map": "Draw uh map",  # la "a" casi no se oía
 }
 
 # Palabras que solas salen confusas: se dicen dentro de una frase corta y se guarda solo
@@ -54,6 +58,8 @@ DECIR = {
 # un sonido cortante (k, p, t...), que deja un silencio pequeño antes.
 # "key" sola sonaba casi como la letra K.
 EN_FRASE = {
+    "herd": ("Look at the herd.", 0.8),
+    "weed": ("Pull it, weed.", 0.8),  # sola sonaba como "wade"
     "pig": ("Look at the pig.", 0.8),
     "key": ("Car key.", 0.8),
     "eat": ("I like to eat.", 0.8),
@@ -65,18 +71,20 @@ def salir(mensaje):
     sys.exit(f"No se pudo: {mensaje}")
 
 
-def leer_tema(nombre):
-    disponibles = sorted(p.parent.name for p in TEMAS.glob("*/tema.json"))
-    if nombre not in disponibles:
-        salir(f'no existe el tema "{nombre}". Temas disponibles: {", ".join(disponibles)}.')
+def leer_palabras(nombre):
+    """Las palabras de un tema o las frases de una lección, y su carpeta."""
+    archivos = {p.parent.name: p for p in [*LECCIONES.glob("*/frases.json"), *TEMAS.glob("*/tema.json")]}
+    if nombre not in archivos:
+        salir(f'no existe "{nombre}". Disponibles: {", ".join(sorted(archivos))}.')
+    archivo = archivos[nombre]
     try:
-        palabras = json.loads((TEMAS / nombre / "tema.json").read_text(encoding="utf-8"))["words"]
+        palabras = json.loads(archivo.read_text(encoding="utf-8"))["words"]
         for p in palabras:
             if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", p["slug"]) or not p["en"].strip():
-                salir(f'revisa la palabra "{p["slug"]}" en tema.json (corre: npm run validar).')
+                salir(f'revisa "{p["slug"]}" en {archivo.name} (corre: npm run validar).')
     except (ValueError, KeyError, TypeError, AttributeError) as e:
-        salir(f"tema.json de {nombre} está mal escrito ({e}). Corre: npm run validar")
-    return palabras
+        salir(f"{archivo.name} de {nombre} está mal escrito ({e}). Corre: npm run validar")
+    return palabras, archivo.parent
 
 
 def preparar_modelo():
@@ -147,7 +155,7 @@ def crear(voz, palabra, destino):
         texto, velocidad, *quitar = EN_FRASE[slug]
     else:
         texto, velocidad = DECIR.get(slug, palabra["en"].strip()), VELOCIDAD
-        texto = texto[0].upper() + texto[1:] + "."
+        texto = texto[0].upper() + texto[1:] + ("" if texto[-1] in ".?!" else ".")
     a = voz.generate(texto, sid=VOZ, speed=velocidad)
     x = np.array(a.samples, dtype="float32")
     if not x.size or not x.any():
@@ -188,10 +196,10 @@ def crear(voz, palabra, destino):
 
 def main():
     if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
-        sys.exit("Uso: python3 herramientas/audio.py <tema>    (por ejemplo: casa)")
+        sys.exit("Uso: python3 herramientas/audio.py <tema o leccion>    (por ejemplo: casa)")
     tema = sys.argv[1]
-    palabras = leer_tema(tema)
-    faltan = [(p, TEMAS / tema / "audio" / f'{p["slug"]}.mp3') for p in palabras]
+    palabras, carpeta = leer_palabras(tema)
+    faltan = [(p, carpeta / "audio" / f'{p["slug"]}.mp3') for p in palabras]
     faltan = [(p, d) for p, d in faltan if not d.exists()]
     if not faltan:
         print(f'"{tema}" ya tiene sus {len(palabras)} audios. No hay nada que crear.')

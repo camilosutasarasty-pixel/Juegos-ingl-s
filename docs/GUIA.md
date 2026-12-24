@@ -4,13 +4,16 @@ La página se llama **Word Splash!** (¡Zambúllete en el inglés!) y está en:
 https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/
 
 ## Qué tiene
+- Un menú arriba, en todas las páginas: **Home** (Inicio), **Vocabulary** (Vocabulario), **Verbs** (Verbos), **Grammar** (Gramática) y **My program** (Mi programa). Solo se esconde mientras se juega.
+- Una página para cada programa, con dos partes: vocabulario y verbos.
+- Lecciones cortas de gramática, con explicación, ejemplos y práctica: **Prepositions of place** (Preposiciones de lugar) y **There is / There are** (Hay).
 - Un juego, **Word & Photo** (Palabra y foto): se ve y se oye una palabra en inglés, y se toca la foto correcta.
-- 8 temas de 20 palabras, cada una con foto, traducción y audio estadounidense.
+- 14 temas de 20 palabras: 7 de vocabulario y 7 de verbos. Cada palabra tiene imagen, traducción y audio estadounidense. Algunas imágenes son fotos y otras se hicieron con inteligencia artificial; los créditos dicen cuáles.
 - Todos los textos están en inglés sencillo y, debajo y más pequeño, en español. Así practican también al leer los botones.
 - No pide cuenta ni contraseña.
 
 ## Cómo la usa el aprendiz
-1. Abre el enlace en su celular y elige su programa o "General vocabulary" (Vocabulario general). La página recuerda la elección.
+1. Abre el enlace en su celular y elige su programa. La página recuerda la elección y desde ahí **My program** lo lleva directo. Lo que sirve para todos está en **Vocabulary**, **Verbs** y **Grammar**.
 2. Toca un tema y empieza por **Learn** (Aprender): ve cada foto con su palabra y oye el audio. No tiene que ver las 20 tarjetas: el botón **Play** está en todas.
 3. Toca **Play** (Jugar): 12 rondas y 3 corazones. Cada partida practica 12 palabras del tema: primero las que falló y luego las que no le habían salido. Con dos partidas, si no falla, ya vio las 20.
 4. Al final ve sus estrellas. Si falló palabras, toca **Review** (Repasar), sin reloj ni corazones.
@@ -31,8 +34,30 @@ Se elige en la pantalla de cada tema y la página la recuerda. Las palabras, los
 
 Si no suena, que suba el volumen, quite el modo silencio y toque el altavoz.
 
-## Enviar un tema directo
+## Enviar un enlace directo
 Copia el enlace de la tabla y pégalo en WhatsApp o Classroom. También puedes tocar **Copy link** (Copiar enlace) debajo de cada tema en la página.
+
+**Secciones y lecciones**
+
+| Página | Enlace |
+|---|---|
+| Vocabulario | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#vocabulary |
+| Verbos | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#verbs |
+| Gramática | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#grammar |
+| Preposiciones de lugar | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#prepositions-of-place |
+| Hay (there is, there are) | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#there-be |
+
+**Programas** (vocabulario y verbos juntos). Si el aprendiz todavía no ha elegido programa, queda elegido el del enlace.
+
+| Programa | Enlace |
+|---|---|
+| Infraestructura Vial | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#program-vial |
+| Mercadeo | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#program-mercadeo |
+| Producción Agrícola | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#program-agricola |
+| Sistemas Ganaderos | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#program-ganaderia |
+| Topografía | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#program-topografia |
+
+**Temas**
 
 | Tema | Enlace |
 |---|---|
@@ -44,6 +69,12 @@ Copia el enlace de la tabla y pégalo en WhatsApp o Classroom. También puedes t
 | Producción Agrícola | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-agricola |
 | Sistemas Ganaderos | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-ganaderia |
 | Topografía | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-topografia |
+| Verbos cotidianos | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-verbos-cotidianos |
+| Verbos de Infraestructura Vial | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-verbos-vial |
+| Verbos de Mercadeo | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-verbos-mercadeo |
+| Verbos de Producción Agrícola | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-verbos-agricola |
+| Verbos de Sistemas Ganaderos | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-verbos-ganaderia |
+| Verbos de Topografía | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-verbos-topografia |
 
 ## El progreso se queda en cada celular
 - Tú no puedes ver las estrellas de tus aprendices. Si las necesitas, pídeles que te muestren la pantalla final o una captura.
@@ -65,6 +96,9 @@ Abre Claude con este repositorio, copia un mensaje y cambia lo que está entre c
 
 **Un tema nuevo**
 > Agrega un tema nuevo de vocabulario sobre [herramientas de mano], para [todos los aprendices / el programa X, ficha X]. Incluye estas palabras si se puede: [martillo, pala, llave]. Usa la instrucción nuevo-tema.
+
+**Una lección de gramática nueva**
+> Agrega una lección de gramática sobre [presente simple], con explicación corta, ejemplos con imagen y audio, y práctica. Que siga el mismo estilo de las otras lecciones.
 
 **Un juego nuevo**
 > Agrega un juego nuevo: [escribir lo que se oye]. Debe funcionar con todos los temas que ya hay. Usa la instrucción nuevo-juego.

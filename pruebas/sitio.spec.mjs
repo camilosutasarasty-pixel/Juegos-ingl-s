@@ -1,23 +1,8 @@
-// Portada, enlaces, memoria del celular y mala señal.
-import { CLAVE, JUEGOS, TEMAS, abrirTema, acertar, boton, empezar, fallar, expect, fotoDe, fotos, palabrasDe, pedida, test } from './ayuda.mjs';
+// Enlaces, créditos, memoria del celular y mala señal.
+import { CLAVE, TEMAS, creditosDe, abrirTema, acertar, boton, empezar, fallar, expect, fotoDe, fotos, palabrasDe, pedida, test } from './ayuda.mjs';
 
 test.describe.configure({ mode: 'parallel' });
 const TEMA = TEMAS[0], PALABRAS = palabrasDe(TEMA.id);
-
-test('la portada recuerda el programa y deja cambiarlo', async ({ page }) => {
-  const programa = TEMAS.find(t => t.grupo === 'programa').programa;
-  await page.goto('./');
-  await boton(page, programa).tap();
-  await page.reload();
-  await expect(page.locator('.miprograma')).toContainText(programa);
-  if (JUEGOS.length === 1) {
-    const mios = page.locator('section', { has: page.getByRole('heading', { name: 'Tu programa' }) });
-    await expect(mios.locator('a.tema')).toHaveCount(TEMAS.filter(t => t.programa === programa).length);
-  }
-  await page.getByRole('button', { name: 'Cambiar de programa' }).tap();
-  await boton(page, 'Vocabulario general').tap();
-  await expect(page.locator('.miprograma')).toContainText('Vocabulario general');
-});
 
 test('copiar enlace abre ese mismo tema', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -41,7 +26,12 @@ test('un enlace que no existe lleva a la portada con un aviso', async ({ page })
 
 test('los créditos muestran todas las fotos', async ({ page }) => {
   await page.goto('./#creditos');
-  await expect(page.locator('ul.fuentes li')).toHaveCount(TEMAS.reduce((n, t) => n + palabrasDe(t.id).length, 0));
+  const licencias = TEMAS.flatMap(t => Object.values(creditosDe(t.id)).map(c => c.license)), ia = licencias.filter(l => l === 'Canva AI').length;
+  await expect(page.locator('ul.fuentes li')).toHaveCount(licencias.length - ia);
+  await expect(page.locator('.hechas li')).toHaveCount(ia);
+  // Las hechas con inteligencia artificial lo dicen y no aparecen como foto de alguien.
+  for (const caja of await page.locator('.hechas').all()) await expect(caja).toContainText('No son fotos reales');
+  await expect(page.getByText('Foto de Canva AI')).toHaveCount(0);
 });
 
 test('con la memoria dañada la página abre y se puede jugar', async ({ page }) => {
@@ -50,7 +40,7 @@ test('con la memoria dañada la página abre y se puede jugar', async ({ page })
     await page.goto('./');
     await page.evaluate(([k, v]) => localStorage.setItem(k, v), [CLAVE, dato]);
     await page.reload();
-    await expect(page.locator('a.tema, a.carta').first()).toBeVisible();
+    await expect(page.locator('a.carta').first()).toBeVisible();
   }
   await abrirTema(page, TEMA.id);
   await expect(boton(page, 'Repasar 1 palabra')).toBeVisible();
@@ -152,7 +142,7 @@ test.describe('mala señal', () => {
     await expect(page.locator('.pf-aviso')).toContainText('Cargando más fotos');
     await expect(fotos(page)).toHaveCount(0);
     const reloj = page.locator('.pf-reloj'), antes = await reloj.textContent();
-    await page.clock.runFor(8000);
+    await page.clock.runFor(4000); // menos de los 15 segundos que se espera cada foto, contando las rondas de antes
     await expect(reloj).toHaveText(antes);
     abierto = true;
     for (const r of retenidas) await r.continue();

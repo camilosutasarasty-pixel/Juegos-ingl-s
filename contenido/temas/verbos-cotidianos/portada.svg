@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice">
+<path fill="#046e8f" d="M0 0h640v280H0z"/><path fill="#0090c1" d="M0 0h400L250 214H0z" opacity=".55"/>
+<path fill="#fff" d="M26 18h134v136H26z"/><linearGradient id="cielo-verbos-cotidianos" x2="0" y2="1"><stop stop-color="#38aecc"/><stop offset=".65" stop-color="#ffe3b0"/></linearGradient><path fill="url(#cielo-verbos-cotidianos)" d="M36 28h114v116H36z"/><circle cx="93" cy="104" r="22" fill="#ffb52e"/><path fill="#7ec7dc" d="M36 112c40-18 74-14 114-4v36H36Z"/><path fill="#2f9e78" d="M36 126c40-10 74-8 114 2v16H36Z"/><path fill="#fff" d="M89 28h8v116h-8zM18 150h150v10H18z"/>
+<path fill="#183446" d="M0 232h640v48H0z"/>
+<path fill="#8c5a3c" d="M172 232h296v16H172z"/><path fill="#6e4229" d="M172 244h296v36H172z"/><path fill="#ffb52e" d="M300 256h40v8h-40z"/>
+<path fill="#8c5a3c" d="M500 126h140v106H500z"/><path fill="#6e4229" d="M500 126h14v106h-14z"/><path fill="#fff" d="M522 172c0-20 118-20 118 0v34H522Z"/><path fill="#bfe6f0" d="M522 192h118v14H522z"/><path fill="#38aecc" d="M512 204h128v44H512z"/><path fill="#0090c1" d="M512 230h128v18H512z"/>
+<path fill="#c77a0a" d="m264 208 18 10-14 16h-14ZM376 208l-18 10 14 16h14Z"/>
+<path fill="none" stroke="#022f40" stroke-width="8" d="M296 46c4-24 44-24 48 0"/>
+<path fill="#ffb52e" d="M240 82c-14-32 22-62 52-42Z"/><path fill="#c77a0a" d="M400 82c14-32-22-62-52-42Z"/>
+<circle cx="320" cy="140" r="92" fill="#ffb52e"/><path fill="#c77a0a" d="M352 54a92 92 0 0 1-64 172 92 92 0 0 0 64-172Z"/>
+<circle cx="320" cy="140" r="72" fill="#fff"/><path fill="#bfe6f0" d="M346 73a72 72 0 0 1-52 134 80 80 0 0 0 52-134Z"/>
+<path stroke="#022f40" stroke-width="8" stroke-linecap="round" d="M320 80v8M320 192v8M260 140h8M372 140h8"/><path fill="none" stroke="#022f40" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M320 176v-36l-28-28"/><circle cx="320" cy="140" r="9" fill="#ffb52e"/>
+<path fill="none" stroke="#ffe3b0" stroke-width="8" stroke-linecap="round" d="M214 46c-14 14-20 30-18 48M194 32c-18 18-26 40-24 62M426 46c14 14 20 30 18 48M446 32c18 18 26 40 24 62"/>
+</svg>

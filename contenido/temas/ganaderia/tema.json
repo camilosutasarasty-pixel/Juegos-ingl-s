@@ -2,6 +2,7 @@
   "id": "ganaderia",
   "nombre": "Sistemas Ganaderos",
   "nombreEn": "Livestock Systems",
+  "tipo": "vocabulario",
   "grupo": "programa",
   "programa": "Gestión de Sistemas Ganaderos Sostenibles",
   "programaEn": "Sustainable Livestock Systems Management",

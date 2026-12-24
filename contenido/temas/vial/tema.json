@@ -2,6 +2,7 @@
   "id": "vial",
   "nombre": "Infraestructura Vial",
   "nombreEn": "Road Construction",
+  "tipo": "vocabulario",
   "grupo": "programa",
   "programa": "Construcción de Infraestructura Vial",
   "programaEn": "Road Infrastructure Construction",

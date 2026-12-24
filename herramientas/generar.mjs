@@ -1,4 +1,4 @@
-// Escribe contenido/indice.json y juegos/indice.json a partir de las carpetas.
+// Escribe contenido/indice.json, juegos/indice.json y lecciones/indice.json a partir de las carpetas.
 // Uso: npm run generar
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -11,29 +11,29 @@ export function leerJson(ruta) {
   try { return JSON.parse(texto); } catch { throw new Error(`${ruta} está mal escrito: revisa comas y comillas.`); }
 }
 
-export const carpetas = ruta => readdirSync(RAIZ + ruta, { withFileTypes: true })
+export const carpetas = ruta => !existsSync(RAIZ + ruta) ? [] : readdirSync(RAIZ + ruta, { withFileTypes: true })
   .filter(d => d.isDirectory()).map(d => d.name).sort();
 
-const texto = lista => '[\n' + lista.map(x => '  ' + JSON.stringify(x)).join(',\n') + '\n]\n';
+const texto = lista => !lista.length ? '[]\n' : '[\n' + lista.map(x => '  ' + JSON.stringify(x)).join(',\n') + '\n]\n';
 const porNombre = (a, b) => a.nombre.localeCompare(b.nombre, 'es') || (a.id < b.id ? -1 : 1);
 
-/** Devuelve { 'contenido/indice.json': texto, 'juegos/indice.json': texto } */
+/** Devuelve { 'contenido/indice.json': texto, 'juegos/indice.json': texto, 'lecciones/indice.json': texto } */
 export function calcularIndices() {
   const temas = carpetas('contenido/temas').map(c => {
     const base = `contenido/temas/${c}/`, t = leerJson(base + 'tema.json');
     if (!Array.isArray(t.words) || typeof t.nombre !== 'string') throw new Error(`${base}tema.json no tiene "nombre" o "words".`);
     const con = (dir, ext) => t.words.filter(w => existsSync(`${RAIZ}${base}${dir}/${w.slug}.${ext}`)).length;
     return {
-      id: t.id, nombre: t.nombre, nombreEn: t.nombreEn, grupo: t.grupo, programa: t.programa, programaEn: t.programaEn,
+      id: t.id, nombre: t.nombre, nombreEn: t.nombreEn, tipo: t.tipo, grupo: t.grupo, programa: t.programa, programaEn: t.programaEn,
       palabras: t.words.length, fotos: con('img', 'webp'), audios: con('audio', 'mp3'),
     };
   }).sort((a, b) => (a.grupo === 'programa') - (b.grupo === 'programa') || porNombre(a, b));
-  const juegos = carpetas('juegos').map(c => {
-    const f = leerJson(`juegos/${c}/ficha.json`);
-    if (typeof f.nombre !== 'string') throw new Error(`juegos/${c}/ficha.json no tiene "nombre".`);
+  const fichas = lugar => carpetas(lugar).map(c => {
+    const f = leerJson(`${lugar}/${c}/ficha.json`);
+    if (typeof f.nombre !== 'string') throw new Error(`${lugar}/${c}/ficha.json no tiene "nombre".`);
     return f;
   }).sort(porNombre);
-  return { 'contenido/indice.json': texto(temas), 'juegos/indice.json': texto(juegos) };
+  return { 'contenido/indice.json': texto(temas), 'juegos/indice.json': texto(fichas('juegos')), 'lecciones/indice.json': texto(fichas('lecciones')) };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

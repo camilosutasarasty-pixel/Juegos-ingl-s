@@ -2,6 +2,7 @@
   "id": "agricola",
   "nombre": "Producción Agrícola",
   "nombreEn": "Crop Production",
+  "tipo": "vocabulario",
   "grupo": "programa",
   "programa": "Gestión de la Producción Agrícola",
   "programaEn": "Crop Production Management",

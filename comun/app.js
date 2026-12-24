@@ -1,9 +1,9 @@
-// Arranque, portada, temas de un juego, créditos y cambio de pantalla.
+// Arranque, menú, páginas del sitio, créditos y cambio de pantalla.
 import * as audio from './audio.js';
-import { cargarCreditos, cargarIndices, cargarTema, prepararRecursos, rutaPortada, sirve } from './carga.js';
+import { cargarCreditos, cargarFrases, cargarIndices, cargarTema, carpetaLeccion, prepararRecursos, rutaPortada, sirve } from './carga.js';
 import { DIBUJOS, PORTADA } from './dibujos.js';
 import * as progreso from './progreso.js';
-import { leerRuta, nombreRuta } from './rutas.js';
+import { leerRuta, nombreRuta, rutaPrograma } from './rutas.js';
 import * as ui from './ui.js';
 
 const { el, icono, bi } = ui;
@@ -12,13 +12,44 @@ const TITULO_PORTADA = document.title;
 const pantalla = document.getElementById('pantalla');
 const deTexto = html => document.createRange().createContextualFragment(html);
 
-let indices = null;       // {temas, juegos}
+let indices = null;       // {temas, juegos, lecciones}
 let turno = 0;            // cambia con cada pantalla; lo que llegue tarde se descarta
-let desmontar = null, estiloJuego = null;
+let desmontar = null, estiloPropio = null;
 
-document.body.prepend(
+/* ---------- secciones, menú y pie ---------- */
+
+// Las páginas que agrupan contenido. El enlace es la clave.
+const SECCIONES = {
+  vocabulary: { en: 'Vocabulary', es: 'Vocabulario', textoEn: 'Everyday words with pictures and sound.', texto: 'Palabras de todos los días con imágenes y audio.' },
+  verbs: { en: 'Verbs', es: 'Verbos', textoEn: 'Actions you do every day.', texto: 'Acciones de todos los días.' },
+  grammar: { en: 'Grammar', es: 'Gramática', textoEn: 'Short lessons with examples and practice.', texto: 'Lecciones cortas con ejemplos y práctica.' },
+};
+const MENU = [['', 'Home', 'Inicio'], ...Object.entries(SECCIONES).map(([id, s]) => [id, s.en, s.es]), ['program', 'My program', 'Mi programa']];
+
+const menu = el('header', { class: 'sitio' }, el('div', { class: 'ancho' },
+  el('a', { class: 'marca', href: '#', lang: 'en', 'aria-hidden': 'true', tabindex: '-1' }, icono('delfin', 'delfin'), NOMBRE_SITIO),
+  el('nav', { 'aria-label': 'Menú del sitio' }, el('ul', {}, MENU.map(([id, en, es]) => el('li', {}, el('a', { href: '#' + id, 'data-menu': id }, bi(en, es))))))));
+const pie = el('footer', { class: 'pie-sitio' }, el('div', { class: 'ancho' },
+  el('p', {}, bi('An instructor made this page to help you practice English. It is not an official SENA page.', 'La hizo un instructor para que practiques inglés. No es una página oficial del SENA.')),
+  el('a', { class: 'enlace', href: '#creditos' }, bi('Credits', 'Créditos'))));
+
+pantalla.before(
   deTexto(`${DIBUJOS}<svg class="roca" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pared)"/></svg>`),
-  el('button', { class: 'saltar', type: 'button', on: () => pantalla.focus() }, bi('Skip to content', 'Saltar al contenido')));
+  el('button', { class: 'saltar', type: 'button', on: () => pantalla.focus() }, bi('Skip to content', 'Saltar al contenido')), menu);
+pantalla.after(pie);
+
+/** Marca en el menú la parte del sitio donde se está. "My program" abre el programa elegido. */
+function marcarMenu(activa) {
+  for (const a of menu.querySelectorAll('[data-menu]')) {
+    const id = a.getAttribute('data-menu');
+    if (id === 'program') a.setAttribute('href', '#' + (elegido() ? rutaPrograma(elegido().id) : 'program'));
+    if (id === activa) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  }
+}
+
+/** El enlace de la página donde está un tema. */
+const paginaDe = tema => (tema.grupo === 'programa' ? rutaPrograma(programaDe(tema).id) : tema.tipo === 'verbos' ? 'verbs' : 'vocabulary');
+const parteDelMenu = pagina => (pagina === 'program' || (elegido() && pagina === rutaPrograma(elegido().id)) ? 'program' : pagina);
 
 /* ---------- cambio de pantalla ---------- */
 
@@ -34,8 +65,8 @@ function limpiar() {
   desmontar = null;
   audio.callar();
   for (const d of document.querySelectorAll('dialog[open]')) d.close(''); // antes de mover el foco al título nuevo
-  if (estiloJuego) estiloJuego.remove();
-  estiloJuego = null;
+  if (estiloPropio) estiloPropio.remove();
+  estiloPropio = null;
 }
 
 /** Muestra lo que pide el enlace. `primera`: recién abierta la página, no se mueve el foco. */
@@ -45,23 +76,40 @@ async function mostrar({ primera = false } = {}) {
   limpiar();
   try {
     if (!indices) {
-      ponerCargando('Loading the games', 'Cargando los juegos');
+      ponerCargando('Loading the page', 'Cargando la página');
       const nuevos = await cargarIndices();
       if (!vigente()) return;
       indices = nuevos;
     }
-    const { juegos, temas } = indices;
-    const ruta = leerRuta(location.hash, juegos.map(j => j.id), temas.map(t => t.id));
+    const { juegos, temas, lecciones } = indices, ids = lista => lista.map(x => x.id);
+    const ruta = leerRuta(location.hash, { juegos: ids(juegos), temas: ids(temas), programas: ids(temas.filter(t => t.grupo === 'programa')), lecciones: ids(lecciones) });
     const juego = juegos.find(j => j.id === ruta.juego), tema = temas.find(t => t.id === ruta.tema);
 
-    if (ruta.tipo === 'creditos') await abrirCreditos(vigente);
-    else if (ruta.tipo === 'juego') poner(pantallaJuego(juego), `${juego.nombreEn} (${juego.nombre})`);
-    else if (ruta.tipo === 'partida' && sirve(juego, tema)) return await abrirPartida(juego, tema, vigente);
-    else {
-      const nota = ruta.tipo === 'desconocida' ? ['That link does not exist. Choose one from the list.', 'Ese enlace no existe. Elige uno de la lista.']
+    if (ruta.tipo === 'pagina') {
+      marcarMenu(ruta.pagina);
+      if (ruta.pagina === 'creditos') await abrirCreditos(vigente);
+      else if (ruta.pagina === 'program') poner(paginaElegir(), 'My program (Mi programa)');
+      else poner(paginaSeccion(ruta.pagina), `${SECCIONES[ruta.pagina].en} (${SECCIONES[ruta.pagina].es})`);
+    } else if (ruta.tipo === 'programa') {
+      const p = programaDe(tema);
+      if (!elegido()) progreso.ponerPrograma(p.nombre); // quien llega por el enlace de su instructor no tiene que elegir
+      marcarMenu(parteDelMenu(rutaPrograma(p.id)));
+      poner(paginaPrograma(p), `${p.nombreEn} (${p.nombre})`);
+    } else if (ruta.tipo === 'leccion') {
+      marcarMenu('grammar');
+      return await abrirLeccion(lecciones.find(l => l.id === ruta.leccion), vigente);
+    } else if (ruta.tipo === 'juego') {
+      marcarMenu();
+      poner(paginaJuego(juego), `${juego.nombreEn} (${juego.nombre})`);
+    } else if (ruta.tipo === 'partida' && sirve(juego, tema)) {
+      marcarMenu(parteDelMenu(paginaDe(tema)));
+      return await abrirPartida(juego, tema, vigente);
+    } else {
+      const nota = ruta.tipo === 'desconocida' ? ['That link does not exist. Choose an option on this page.', 'Ese enlace no existe. Elige una opción de esta página.']
         : ruta.tipo === 'partida' ? [`“${tema.nombreEn}” is not in this game yet. Choose another topic.`, `“${tema.nombre}” todavía no está en este juego. Elige otro tema.`] : null;
       if (nota) history.replaceState(null, '', location.pathname + location.search);
-      poner(portada({ nota }));
+      marcarMenu('');
+      poner(portada(nota));
     }
     if (vigente()) enfocar();
   } catch (e) {
@@ -80,26 +128,52 @@ function ponerSinConexion() {
   poner(el('div', { class: 'estado', role: 'alert' }, icono('delfin', 'delfin'),
     el('h1', { tabindex: '-1' }, bi('We could not load this', 'No se pudo cargar', { soloEs: true })),
     el('p', {}, bi('Check your data or Wi-Fi and try again.', 'Revisa tus datos o el wifi y vuelve a intentar.', { soloEs: true })),
-    el('button', { class: 'btn fuerte', type: 'button', on: () => mostrar() }, bi('Try again', 'Intentar de nuevo')),
-    leerRuta(location.hash, [], []).tipo !== 'inicio' && el('a', { class: 'enlace', href: '#' }, bi('Back to home', 'Volver al inicio'))));
+    el('button', { class: 'btn fuerte', type: 'button', on: () => mostrar() }, bi('Try again', 'Intentar de nuevo'))));
   ui.enfocarTitulo(pantalla);
 }
 
-/* ---------- portada ---------- */
+/* ---------- programas ---------- */
 
-const GENERAL = 'general';
-
-/** Programas que se pueden elegir. Salen de los temas; el vocabulario general va de último. */
+/** Los programas salen de los temas. El `id` es el de su tema de vocabulario: con él se arma su enlace. */
 function programas() {
   const lista = [];
-  for (const t of indices.temas) {
-    if (t.grupo === 'programa' && !lista.some(p => p.id === t.programa)) lista.push({ id: t.programa, nombre: t.programa, nombreEn: t.programaEn, foto: rutaPortada(t.id) });
+  for (const t of indices.temas.filter(x => x.grupo === 'programa')) {
+    let p = lista.find(x => x.nombre === t.programa);
+    if (!p) lista.push(p = { nombre: t.programa, nombreEn: t.programaEn, temas: [] });
+    p.temas.push(t);
   }
-  const general = indices.temas.find(t => t.grupo === GENERAL);
-  if (general) lista.push({ id: GENERAL, nombre: 'Vocabulario general', nombreEn: 'General vocabulary', foto: rutaPortada(general.id) });
-  return lista;
+  return lista.map(p => ({ ...p, id: (p.temas.find(t => t.tipo !== 'verbos') || p.temas[0]).id }));
 }
-const elegido = () => programas().find(p => p.id === progreso.programa());
+const elegido = () => (indices ? programas().find(p => p.nombre === progreso.programa()) : null);
+const programaDe = tema => programas().find(p => p.nombre === tema.programa);
+
+function listaProgramas() {
+  const mio = elegido();
+  return el('ul', { class: 'programas' }, programas().map(p => el('li', {},
+    el('a', { href: '#' + rutaPrograma(p.id), 'aria-current': p.nombre === mio?.nombre && 'true', on: () => progreso.ponerPrograma(p.nombre) },
+      imagen(rutaPortada(p.id), { width: 60, height: 60 }), bi(p.nombreEn, p.nombre), icono('i-si')))));
+}
+
+const cartaPrograma = p => carta('#' + rutaPrograma(p.id), rutaPortada(p.id), p.nombreEn, p.nombre, 'Vocabulary and verbs for your work.', 'Vocabulario y verbos para tu trabajo.');
+
+const paginaElegir = () => pagina('My program', 'Mi programa', null,
+  grupo('What do you study?', '¿Qué estudias?', listaProgramas()));
+
+function paginaPrograma(p) {
+  const mio = p.nombre === elegido()?.nombre;
+  const partes = [['Vocabulary', 'Vocabulario', p.temas.filter(t => t.tipo !== 'verbos')], ['Verbs', 'Verbos', p.temas.filter(t => t.tipo === 'verbos')]];
+  return pagina(p.nombreEn, p.nombre, null,
+    partes.map(([en, es, temas]) => grupoTemas(en, es, temas)),
+    el('p', { class: 'grupo acciones' },
+      !mio && el('button', { class: 'btn', type: 'button', on: () => {
+        progreso.ponerPrograma(p.nombre);
+        mostrar();
+        ui.anunciar(`Tu programa ahora es ${p.nombre}.`);
+      } }, bi('This is my program', 'Este es mi programa')),
+      el('a', { class: 'enlace', href: '#program' }, mio ? bi('Change program', 'Cambiar de programa') : bi('See all programs', 'Ver todos los programas'))));
+}
+
+/* ---------- piezas de las páginas ---------- */
 
 function imagen(src, atributos) {
   const img = el('img', { alt: '', ...atributos, src });
@@ -107,17 +181,58 @@ function imagen(src, atributos) {
   return img;
 }
 
-function portada({ nota, cambiando = false } = {}) {
+/** Una página del sitio: franja con el título y contenido que se desplaza. */
+function pagina(en, es, texto, ...contenido) {
+  return el('section', { class: 'pantalla' },
+    el('header', { class: 'franja' }, el('div', { class: 'ancho' }, el('h1', { tabindex: '-1' }, bi(en, es)))),
+    el('div', { class: 'ancho pagina' }, texto && el('p', {}, bi(...texto)), contenido));
+}
+
+const grupo = (en, es, ...contenido) => el('section', { class: 'grupo' }, el('h2', {}, bi(en, es)), contenido);
+
+/** Entrada a una parte del sitio: dibujo, nombre y una línea que dice qué hay. */
+const carta = (href, foto, nombreEn, nombre, textoEn, texto) => el('a', { class: 'carta', href },
+  imagen(foto, { width: 640, height: 280, loading: 'lazy' }),
+  el('span', { class: 'pie' }, el('b', {}, bi(nombreEn, nombre)), bi(textoEn, texto)));
+
+// Las tarjetas de tema abren este juego. Si algún día un tema no le sirve, abren el primero que pueda usarlo.
+const JUEGO_PRINCIPAL = 'palabra-y-foto';
+const juegoPara = tema => [...indices.juegos].sort((a, b) => (b.id === JUEGO_PRINCIPAL) - (a.id === JUEGO_PRINCIPAL)).find(j => sirve(j, tema));
+
+/** Tarjetas de temas. Sin `juego`, cada una abre el principal. Un tema a medio hacer no sale. */
+function grupoTemas(en, es, temas, juego) {
+  const listos = temas.map(t => [juego || juegoPara(t), t]).filter(([j, t]) => j && sirve(j, t));
+  return listos.length > 0 && grupo(en, es, listaTemas(listos));
+}
+const listaTemas = pares => el('ul', { class: 'temas' }, pares.map(([juego, t]) => cartaTema(nombreRuta(juego.id, t.id), t, rutaPortada(t.id),
+  progreso.estrellas(juego.id, t.id), progreso.ganoDificil(juego.id, t.id))));
+
+/** Tarjeta de un tema o de una lección, con sus estrellas y el botón para compartirla. */
+function cartaTema(enlace, { nombre, nombreEn, descripcion, descripcionEn }, foto, estrellas, dificil) {
+  return el('li', {},
+    el('a', { class: 'tema', href: '#' + enlace }, imagen(foto, { loading: 'lazy', width: 640, height: 280 }),
+      el('b', {}, bi(nombreEn, nombre)), descripcion && el('span', { class: 'sobre' }, bi(descripcionEn, descripcion)),
+      el('span', { class: 'logros' }, ui.estrellas(estrellas), dificil && ui.insigniaDificil())),
+    el('button', { class: 'enlace', type: 'button', 'aria-label': `Copiar enlace de ${nombre}`,
+      on: e => copiarEnlace(enlace, { nombre, nombreEn }, e.currentTarget) }, bi('Copy link', 'Copiar enlace')));
+}
+
+/* ---------- portada ---------- */
+
+function portada(nota) {
   const { juegos } = indices, mio = elegido();
-  const secciones = el('div', { class: 'ancho' },
-    nota && seccionNota(nota),
-    mio && !cambiando ? seccionMiPrograma(mio) : seccionElegir(mio),
-    juegos.length === 1 ? seccionesTemas(juegos[0]) : seccionJuegos(juegos),
-    el('p', { class: 'grupo' }, el('a', { class: 'enlace', href: '#creditos' }, bi('Credits', 'Créditos'))));
   return el('div', { class: 'portada' },
     el('header', { class: 'poster' }, deTexto(PORTADA),
       el('div', { class: 'ancho' }, titular(), el('p', { lang: 'es' }, '¡Zambúllete en el inglés!'))),
-    secciones);
+    el('div', { class: 'ancho' },
+      nota && avisoNota(nota),
+      mio ? grupo('Your program', 'Tu programa', el('div', { class: 'juegos secciones' }, cartaPrograma(mio)),
+        el('a', { class: 'enlace', href: '#program' }, bi('Change program', 'Cambiar de programa')))
+        : grupo('What do you study?', '¿Qué estudias?', listaProgramas()),
+      grupo('English for everyone', 'Inglés para todos', el('ul', { class: 'juegos secciones' },
+        Object.entries(SECCIONES).map(([id, s]) => el('li', {}, carta('#' + id, fotoSeccion(id), s.en, s.es, s.textoEn, s.texto))))),
+      juegos.length > 1 && grupo('Games', 'Juegos', el('ul', { class: 'juegos' }, juegos.map(j => el('li', {},
+        carta('#' + nombreRuta(j.id), `juegos/${j.id}/portada.svg`, j.nombreEn, j.nombre, j.descripcionEn, j.descripcion)))))));
 }
 
 /** El nombre del sitio con las letras salpicadas. El lector de pantalla lo lee como una sola frase. */
@@ -128,77 +243,45 @@ function titular() {
       el('span', {}, [...palabra].map(letra => el('i', { style: `--n:${n++}` }, letra)))])));
 }
 
-function seccionNota([en, es]) {
+function avisoNota([en, es]) {
   const caja = el('div', { class: 'nota', role: 'status' }, el('p', {}, bi(en, es, { soloEs: true })),
     el('button', { class: 'redondo', type: 'button', 'aria-label': 'Cerrar aviso', on: () => { caja.remove(); ui.enfocarTitulo(pantalla); } }, icono('i-no')));
   return caja;
 }
 
-function seccionMiPrograma(mio) {
-  return el('section', { class: 'grupo' }, el('div', { class: 'miprograma' },
-    imagen(mio.foto, { width: 60, height: 60 }),
-    el('p', {}, bi(['You study ', el('b', {}, mio.nombreEn)], `Estudias ${mio.nombre}`)),
-    el('button', { class: 'enlace', type: 'button', 'aria-label': 'Cambiar de programa', on: () => {
-      poner(portada({ cambiando: true }));
-      pantalla.querySelector('.programas [aria-pressed="true"]').focus();
-    } }, bi('Change', 'Cambiar'))));
+/* ---------- secciones y temas de un juego ---------- */
+
+const temasGenerales = tipo => indices.temas.filter(t => t.grupo !== 'programa' && (t.tipo === 'verbos') === (tipo === 'verbos'));
+const temasDe = seccion => temasGenerales(seccion === 'verbs' ? 'verbos' : 'vocabulario');
+
+/** El dibujo de una sección es el de lo primero que tiene. */
+function fotoSeccion(id) {
+  const primero = id === 'grammar' ? indices.lecciones[0] : temasDe(id)[0];
+  return !primero ? 'juegos/palabra-y-foto/portada.svg' : id === 'grammar' ? carpetaLeccion(primero.id) + 'portada.svg' : rutaPortada(primero.id);
 }
 
-function seccionElegir(mio) {
-  return el('section', { class: 'grupo' }, el('h2', {}, bi('What do you study?', '¿Qué estudias?')),
-    el('ul', { class: 'programas' }, programas().map(p => el('li', {},
-      el('button', { type: 'button', 'aria-pressed': String(p === mio || p.id === mio?.id), on: () => {
-        progreso.ponerPrograma(p.id);
-        poner(portada());
-        pantalla.querySelector('.miprograma .enlace').focus();
-        ui.anunciar(`Elegiste ${p.nombre}.`);
-      } }, imagen(p.foto, { width: 60, height: 60 }), bi(p.nombreEn, p.nombre), icono('i-si'))))));
+function paginaSeccion(id) {
+  const s = SECCIONES[id], mio = elegido();
+  const lista = id === 'grammar'
+    ? indices.lecciones.length > 0 && el('ul', { class: 'temas' }, indices.lecciones.map(l => cartaTema(l.id, l, carpetaLeccion(l.id) + 'portada.svg', progreso.progresoDeLeccion(l.id).estrellas())))
+    : listaTemas(temasDe(id).map(t => [juegoPara(t), t]).filter(([j]) => j));
+  return pagina(s.en, s.es, [s.textoEn, s.texto],
+    lista || el('p', {}, bi('There is nothing here yet.', 'Todavía no hay nada aquí.')),
+    id !== 'grammar' && mio && grupo('For your program', 'Para tu programa', el('div', { class: 'juegos secciones' }, cartaPrograma(mio))));
 }
 
-function seccionJuegos(juegos) {
-  return el('section', { class: 'grupo' }, el('h2', {}, bi('Games', 'Juegos')),
-    el('ul', { class: 'juegos' }, juegos.map(j => el('li', {},
-      el('a', { class: 'carta', href: '#' + nombreRuta(j.id) },
-        imagen(`juegos/${j.id}/portada.svg`, { width: 640, height: 360, loading: 'lazy' }),
-        el('span', { class: 'pie' }, el('b', {}, bi(j.nombreEn, j.nombre)), bi(j.descripcionEn, j.descripcion)))))));
-}
-
-/* ---------- temas de un juego ---------- */
-
-/** Primero el programa elegido, luego el vocabulario general y al final los demás programas. */
-function seccionesTemas(juego) {
-  const mio = elegido(), temas = indices.temas.filter(t => sirve(juego, t));
-  const esMio = t => t.grupo === 'programa' && t.programa === mio?.id;
+/** Todos los temas de un juego. Con un solo juego ninguna página enlaza aquí, pero el enlace funciona. */
+function paginaJuego(juego) {
+  const mio = elegido(), suyos = p => indices.temas.filter(t => t.grupo === 'programa' && (t.programa === mio?.nombre) === p);
   const grupos = [
-    ['Your program', 'Tu programa', temas.filter(esMio)],
-    ['General vocabulary', 'Vocabulario general', temas.filter(t => t.grupo !== 'programa')],
-    [...(mio && mio.id !== GENERAL ? ['Other programs', 'Otros programas'] : ['Training programs', 'Programas de formación']), temas.filter(t => t.grupo === 'programa' && !esMio(t))],
-  ].filter(([, , lista]) => lista.length);
-  if (!grupos.length) return el('p', { class: 'grupo' }, bi('This game has no topics yet.', 'Este juego todavía no tiene temas.'));
-  return grupos.map(([en, es, lista]) => el('section', { class: 'grupo' }, el('h2', {}, bi(en, es)),
-    el('ul', { class: 'temas' }, lista.map(t => cartaTema(juego, t)))));
+    grupoTemas('Your program', 'Tu programa', suyos(true), juego),
+    grupoTemas('Vocabulary', 'Vocabulario', temasGenerales('vocabulario'), juego),
+    grupoTemas('Verbs', 'Verbos', temasGenerales('verbos'), juego),
+    grupoTemas(...(mio ? ['Other programs', 'Otros programas'] : ['Training programs', 'Programas de formación']), suyos(false), juego),
+  ].filter(Boolean);
+  return pagina(juego.nombreEn, juego.nombre, [juego.descripcionEn, juego.descripcion],
+    grupos.length ? grupos : el('p', {}, bi('This game has no topics yet.', 'Este juego todavía no tiene temas.')));
 }
-
-function cartaTema(juego, tema) {
-  const nombre = nombreRuta(juego.id, tema.id);
-  return el('li', {},
-    el('a', { class: 'tema', href: '#' + nombre }, imagen(rutaPortada(tema.id), { loading: 'lazy', width: 640, height: 280 }),
-      el('b', {}, bi(tema.nombreEn, tema.nombre)),
-      el('span', { class: 'logros' }, ui.estrellas(progreso.estrellas(juego.id, tema.id)), progreso.ganoDificil(juego.id, tema.id) && ui.insigniaDificil())),
-    el('button', { class: 'enlace', type: 'button', 'aria-label': `Copiar enlace de ${tema.nombre}`,
-      on: e => copiarEnlace(nombre, tema, e.currentTarget) }, bi('Copy link', 'Copiar enlace')));
-}
-
-function pantallaJuego(juego) {
-  return el('section', { class: 'pantalla' },
-    franja(juego.nombreEn, juego.nombre),
-    el('div', { class: 'ancho' }, el('p', { style: 'padding-top:20px' }, bi(juego.descripcionEn, juego.descripcion)), seccionesTemas(juego)),
-    el('p', { style: 'height:28px' }));
-}
-
-const franja = (en, es) => el('header', { class: 'franja' }, el('div', { class: 'ancho' },
-  el('a', { class: 'redondo', href: '#', 'aria-label': 'Volver al inicio' }, icono('i-casa')),
-  el('h1', { tabindex: '-1' }, bi(en, es))));
 
 /* ---------- compartir ---------- */
 
@@ -228,36 +311,47 @@ function mostrarEnlace(url, tema) {
   campo.select();
 }
 
-/* ---------- partida ---------- */
+/* ---------- juegos y lecciones ---------- */
 
 let intentos = 0; // tras una falla se pide con otra dirección: el navegador recuerda los módulos que fallaron
 
 function cargarEstilo(href) {
   return new Promise((listo, mal) => {
-    estiloJuego = el('link', { rel: 'stylesheet', href });
-    estiloJuego.addEventListener('load', listo);
-    estiloJuego.addEventListener('error', () => mal(new Error(`No llegó ${href}`)));
-    document.head.append(estiloJuego);
+    estiloPropio = el('link', { rel: 'stylesheet', href });
+    estiloPropio.addEventListener('load', listo);
+    estiloPropio.addEventListener('error', () => mal(new Error(`No llegó ${href}`)));
+    document.head.append(estiloPropio);
   });
 }
 
-async function abrirPartida(juego, temaIndice, vigente) {
-  ponerCargando(`Loading ${temaIndice.nombreEn}`, `Cargando ${temaIndice.nombre}`);
-  const base = `juegos/${juego.id}/`, otra = intentos ? `?intento=${intentos}` : '';
+/** Trae el código, el estilo y los datos de un juego o de una lección. Falla si en 30 segundos no han llegado. */
+async function traer(base, archivo, datos) {
   let tarde;
-  const partes = Promise.all([
-    import(new URL(`${base}juego.js${otra}`, document.baseURI).href),
-    cargarTema(temaIndice.id).then(tema => ({ tema, recursos: vigente() ? prepararRecursos(tema, progreso.segunTurno(tema.id, ui.mezclar(tema.words))) : null })),
-    cargarEstilo(base + 'juego.css'),
-  ]);
   const limite = new Promise((_, mal) => { tarde = setTimeout(() => mal(new Error('Tardó demasiado')), 30000); });
-  let modulo, tema, recursos;
   try {
-    [modulo, { tema, recursos }] = await Promise.race([partes, limite]);
+    return await Promise.race([limite, Promise.all([
+      import(new URL(`${base}${archivo}.js${intentos ? `?intento=${intentos}` : ''}`, document.baseURI).href),
+      datos,
+      cargarEstilo(`${base}${archivo}.css`),
+    ])]);
   } catch (e) {
     intentos++;
     throw e;
   } finally { clearTimeout(tarde); }
+}
+
+/** Lo de audio.js que usan juegos y lecciones. `fuente` dice de dónde sale el sonido de una palabra. */
+const audioPara = fuente => ({
+  desbloquear: audio.desbloquear,
+  decir: (palabra, { alSonar, alFallar } = {}) => audio.decir(palabra, { alSonar, alFallar, fuente: fuente(palabra) }),
+  callar: audio.callar,
+  acierto: audio.acierto,
+});
+
+async function abrirPartida(juego, temaIndice, vigente) {
+  ponerCargando(`Loading ${temaIndice.nombreEn}`, `Cargando ${temaIndice.nombre}`);
+  const [modulo, { tema, recursos }] = await traer(`juegos/${juego.id}/`, 'juego', cargarTema(temaIndice.id)
+    .then(t => ({ tema: t, recursos: vigente() ? prepararRecursos(t, progreso.segunTurno(t.id, ui.mezclar(t.words))) : null })));
   if (!vigente()) return;
 
   const contenedor = el('div', { class: `juego-${juego.id}` });
@@ -266,14 +360,28 @@ async function abrirPartida(juego, temaIndice, vigente) {
     ficha: juego,
     tema,
     recursos,
-    audio: {
-      desbloquear: audio.desbloquear,
-      decir: (palabra, { alSonar, alFallar } = {}) => audio.decir(palabra, { alSonar, alFallar, fuente: recursos.sonido(palabra) }),
-      callar: audio.callar,
-      acierto: audio.acierto,
-    },
+    audio: audioPara(recursos.sonido),
     progreso: progreso.progresoDe(juego.id, tema.id),
-    ir: { inicio: () => irA(''), juego: () => irA(nombreRuta(juego.id)) },
+    ir: { inicio: () => irA(''), juego: () => irA(indices.juegos.length > 1 ? nombreRuta(juego.id) : paginaDe(temaIndice)) },
+    ui,
+  });
+}
+
+async function abrirLeccion(leccion, vigente) {
+  ponerCargando(`Loading ${leccion.nombreEn}`, `Cargando ${leccion.nombre}`);
+  const base = carpetaLeccion(leccion.id);
+  const [modulo, frases] = await traer(base, 'leccion', cargarFrases(leccion.id));
+  if (!vigente()) return;
+
+  const contenedor = el('div', { class: `leccion-${leccion.id}` });
+  poner(contenedor, `${leccion.nombreEn} (${leccion.nombre})`);
+  desmontar = modulo.montar(contenedor, {
+    ficha: leccion,
+    base,
+    frases,
+    audio: audioPara(frase => frase.audio),
+    progreso: progreso.progresoDeLeccion(leccion.id),
+    ir: { inicio: () => irA(''), seccion: () => irA(leccion.seccion) },
     ui,
   });
 }
@@ -294,24 +402,33 @@ async function abrirCreditos(vigente) {
   const creditos = await cargarCreditos();
   if (!vigente()) return;
   const temas = [...new Set(creditos.map(c => c.tema))];
-  poner(el('section', { class: 'pantalla' }, franja('Credits', 'Créditos'),
-    el('div', { class: 'ancho cuerpo' },
-      el('section', {}, el('h2', {}, bi('Photos', 'Fotos')),
+  const ia = () => enlaceFuera('https://www.canva.com/ai-image-generator/', 'Canva AI');
+  const persona = c => el('li', {},
+    imagen(c.foto, { loading: 'lazy', width: 60, height: 60 }),
+    el('div', {}, el('b', { lang: 'en' }, c.slug.replaceAll('-', ' ')), enlaceFuera(c.url, c.title || bi('See the photo', 'Ver la foto')),
+      bi([`Photo by ${c.author || 'unknown author'}. License: `, licencia(c.license)], `Foto de ${c.author || 'autor desconocido'}. Licencia: ${c.license}`)));
+  // Las hechas con inteligencia artificial van juntas: todas dicen lo mismo y nadie las fotografió.
+  const hechas = lista => lista.length > 0 && el('div', { class: 'hechas' },
+    el('p', {}, bi(['AI-generated pictures, made with ', ia(), '. They are not real photos.'], 'Imágenes generadas con inteligencia artificial, hechas con Canva AI. No son fotos reales.')),
+    el('ul', {}, lista.map(c => el('li', {}, imagen(c.foto, { loading: 'lazy', width: 60, height: 60 }), el('b', { lang: 'en' }, c.slug.replaceAll('-', ' '))))));
+  poner(el('section', { class: 'pantalla' }, el('header', { class: 'franja' }, el('div', { class: 'ancho' }, el('h1', { tabindex: '-1' }, bi('Credits', 'Créditos')))),
+    el('div', { class: 'ancho cuerpo creditos' },
+      el('section', {}, el('h2', {}, bi('Pictures', 'Imágenes')),
         el('p', {}, bi('Thank you to the people who shared their photos. We cropped them all to a square and made them smaller for this page.',
-          'Gracias a quienes compartieron sus fotos. Todas se recortaron en forma cuadrada y se redujeron de tamaño para esta página.'))),
-      temas.map(t => el('section', {}, el('h2', {}, bi(t.nombreEn, t.nombre)),
-        el('ul', { class: 'fuentes' }, creditos.filter(c => c.tema === t).map(c => el('li', {},
-          imagen(c.foto, { loading: 'lazy', width: 60, height: 60 }),
-          el('div', {}, el('b', { lang: 'en' }, c.slug.replaceAll('-', ' ')), enlaceFuera(c.url, c.title || bi('See the photo', 'Ver la foto')),
-            bi([`Photo by ${c.author || 'unknown author'}. License: `, licencia(c.license)], `Foto de ${c.author || 'autor desconocido'}. Licencia: ${c.license}`))))))),
+          'Gracias a quienes compartieron sus fotos. Todas se recortaron en forma cuadrada y se redujeron de tamaño para esta página.')),
+        el('p', {}, bi(['Some pictures are not photos: we made them with artificial intelligence, with ', ia(), '. Each topic says which ones. The pictures in the grammar lessons are drawings for this page or pictures made with Canva AI.'],
+          'Algunas imágenes no son fotos: se hicieron con inteligencia artificial, con Canva AI. Cada tema dice cuáles. Las imágenes de las lecciones de gramática son dibujos para esta página o imágenes hechas con Canva AI.'))),
+      temas.map(t => {
+        const suyas = creditos.filter(c => c.tema === t), fotos = suyas.filter(c => c.license !== 'Canva AI');
+        return el('section', {}, el('h2', {}, bi(t.nombreEn, t.nombre)),
+          fotos.length > 0 && el('ul', { class: 'fuentes' }, fotos.map(persona)), hechas(suyas.filter(c => !fotos.includes(c))));
+      }),
       el('section', { class: 'fuentes' }, el('h2', {}, bi('Voice and fonts', 'Voz y letras')),
-        el('p', {}, bi(['We recorded the words with ', enlaceFuera('https://huggingface.co/hexgrad/Kokoro-82M', 'Kokoro'),
+        el('p', {}, bi(['We recorded the words and sentences with ', enlaceFuera('https://huggingface.co/hexgrad/Kokoro-82M', 'Kokoro'),
           ', a computer voice. License: ', enlaceFuera('https://www.apache.org/licenses/LICENSE-2.0', 'Apache 2.0'), '.'],
-        'Las palabras se grabaron con Kokoro, una voz hecha por computador. Licencia: Apache 2.0.')),
+        'Las palabras y las frases se grabaron con Kokoro, una voz hecha por computador. Licencia: Apache 2.0.')),
         el('p', {}, bi(['The fonts are Grandstander and Atkinson Hyperlegible. License: ', enlaceFuera('https://openfontlicense.org/', 'SIL Open Font License 1.1'), '.'],
-          'Las letras son Grandstander y Atkinson Hyperlegible. Licencia: SIL Open Font License 1.1.'))),
-      el('section', {}, el('h2', {}, bi('About this page', 'Sobre esta página')),
-        el('p', {}, bi('An instructor made it to help you practice English. It is not an official SENA page.', 'La hizo un instructor para que practiques inglés. No es una página oficial del SENA.'))))),
+          'Las letras son Grandstander y Atkinson Hyperlegible. Licencia: SIL Open Font License 1.1.'))))),
   'Credits (Créditos)');
 }
 

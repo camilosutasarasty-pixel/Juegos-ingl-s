@@ -1,10 +1,16 @@
 [
-  {"id":"acciones","nombre":"Acciones diarias","nombreEn":"Daily actions","grupo":"general","palabras":20,"fotos":20,"audios":20},
-  {"id":"comida","nombre":"Comida y bebida","nombreEn":"Food and drinks","grupo":"general","palabras":20,"fotos":20,"audios":20},
-  {"id":"casa","nombre":"Objetos de la casa","nombreEn":"Around the house","grupo":"general","palabras":20,"fotos":20,"audios":20},
-  {"id":"vial","nombre":"Infraestructura Vial","nombreEn":"Road Construction","grupo":"programa","programa":"Construcción de Infraestructura Vial","programaEn":"Road Infrastructure Construction","palabras":20,"fotos":20,"audios":20},
-  {"id":"mercadeo","nombre":"Mercadeo","nombreEn":"Marketing","grupo":"programa","programa":"Desarrollo de Procesos de Mercadeo","programaEn":"Marketing Process Development","palabras":20,"fotos":20,"audios":20},
-  {"id":"agricola","nombre":"Producción Agrícola","nombreEn":"Crop Production","grupo":"programa","programa":"Gestión de la Producción Agrícola","programaEn":"Crop Production Management","palabras":20,"fotos":20,"audios":20},
-  {"id":"ganaderia","nombre":"Sistemas Ganaderos","nombreEn":"Livestock Systems","grupo":"programa","programa":"Gestión de Sistemas Ganaderos Sostenibles","programaEn":"Sustainable Livestock Systems Management","palabras":20,"fotos":20,"audios":20},
-  {"id":"topografia","nombre":"Topografía","nombreEn":"Land Surveying","grupo":"programa","programa":"Levantamientos Topográficos y Georreferenciación","programaEn":"Land Surveying and Georeferencing","palabras":20,"fotos":20,"audios":20}
+  {"id":"acciones","nombre":"Acciones diarias","nombreEn":"Daily actions","tipo":"verbos","grupo":"general","palabras":20,"fotos":20,"audios":20},
+  {"id":"comida","nombre":"Comida y bebida","nombreEn":"Food and drinks","tipo":"vocabulario","grupo":"general","palabras":20,"fotos":20,"audios":20},
+  {"id":"casa","nombre":"Objetos de la casa","nombreEn":"Around the house","tipo":"vocabulario","grupo":"general","palabras":20,"fotos":20,"audios":20},
+  {"id":"verbos-cotidianos","nombre":"Verbos cotidianos","nombreEn":"Everyday Verbs","tipo":"verbos","grupo":"general","palabras":20,"fotos":20,"audios":20},
+  {"id":"vial","nombre":"Infraestructura Vial","nombreEn":"Road Construction","tipo":"vocabulario","grupo":"programa","programa":"Construcción de Infraestructura Vial","programaEn":"Road Infrastructure Construction","palabras":20,"fotos":20,"audios":20},
+  {"id":"mercadeo","nombre":"Mercadeo","nombreEn":"Marketing","tipo":"vocabulario","grupo":"programa","programa":"Desarrollo de Procesos de Mercadeo","programaEn":"Marketing Process Development","palabras":20,"fotos":20,"audios":20},
+  {"id":"agricola","nombre":"Producción Agrícola","nombreEn":"Crop Production","tipo":"vocabulario","grupo":"programa","programa":"Gestión de la Producción Agrícola","programaEn":"Crop Production Management","palabras":20,"fotos":20,"audios":20},
+  {"id":"ganaderia","nombre":"Sistemas Ganaderos","nombreEn":"Livestock Systems","tipo":"vocabulario","grupo":"programa","programa":"Gestión de Sistemas Ganaderos Sostenibles","programaEn":"Sustainable Livestock Systems Management","palabras":20,"fotos":20,"audios":20},
+  {"id":"topografia","nombre":"Topografía","nombreEn":"Land Surveying","tipo":"vocabulario","grupo":"programa","programa":"Levantamientos Topográficos y Georreferenciación","programaEn":"Land Surveying and Georeferencing","palabras":20,"fotos":20,"audios":20},
+  {"id":"verbos-vial","nombre":"Verbos de Infraestructura Vial","nombreEn":"Road Construction Verbs","tipo":"verbos","grupo":"programa","programa":"Construcción de Infraestructura Vial","programaEn":"Road Infrastructure Construction","palabras":20,"fotos":20,"audios":20},
+  {"id":"verbos-mercadeo","nombre":"Verbos de Mercadeo","nombreEn":"Marketing Verbs","tipo":"verbos","grupo":"programa","programa":"Desarrollo de Procesos de Mercadeo","programaEn":"Marketing Process Development","palabras":20,"fotos":20,"audios":20},
+  {"id":"verbos-agricola","nombre":"Verbos de Producción Agrícola","nombreEn":"Crop Production Verbs","tipo":"verbos","grupo":"programa","programa":"Gestión de la Producción Agrícola","programaEn":"Crop Production Management","palabras":20,"fotos":20,"audios":20},
+  {"id":"verbos-ganaderia","nombre":"Verbos de Sistemas Ganaderos","nombreEn":"Livestock Systems Verbs","tipo":"verbos","grupo":"programa","programa":"Gestión de Sistemas Ganaderos Sostenibles","programaEn":"Sustainable Livestock Systems Management","palabras":20,"fotos":20,"audios":20},
+  {"id":"verbos-topografia","nombre":"Verbos de Topografía","nombreEn":"Land Surveying Verbs","tipo":"verbos","grupo":"programa","programa":"Levantamientos Topográficos y Georreferenciación","programaEn":"Land Surveying and Georeferencing","palabras":20,"fotos":20,"audios":20}
 ]
