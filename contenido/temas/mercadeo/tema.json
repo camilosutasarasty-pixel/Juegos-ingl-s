@@ -1,0 +1,22 @@
+{
+  "id": "mercadeo",
+  "nombre": "Mercadeo",
+  "grupo": "programa",
+  "programa": "Desarrollo de Procesos de Mercadeo",
+  "ficha": "3424272",
+  "portada": "supermarket",
+  "words": [
+    {"slug": "billboard", "en": "billboard", "es": "valla publicitaria"},
+    {"slug": "cash", "en": "cash", "es": "dinero en efectivo"},
+    {"slug": "receipt", "en": "receipt", "es": "recibo"},
+    {"slug": "calculator", "en": "calculator", "es": "calculadora"},
+    {"slug": "shopping-cart", "en": "shopping cart", "es": "carrito de compras"},
+    {"slug": "supermarket", "en": "supermarket", "es": "supermercado"},
+    {"slug": "display-window", "en": "display window", "es": "vitrina"},
+    {"slug": "box", "en": "box", "es": "caja"},
+    {"slug": "warehouse", "en": "warehouse", "es": "bodega"},
+    {"slug": "handshake", "en": "handshake", "es": "apretón de manos"},
+    {"slug": "pie-chart", "en": "pie chart", "es": "gráfico circular"},
+    {"slug": "newspaper", "en": "newspaper", "es": "periódico"}
+  ]
+}

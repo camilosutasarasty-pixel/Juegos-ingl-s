@@ -1,0 +1,3 @@
+[
+  {"id":"palabra-y-foto","nombre":"Palabra y foto","descripcion":"Mira y escucha la palabra en inglés y toca la foto correcta.","necesita":{"palabras":12,"foto":true,"audio":true},"modos":[{"id":"aprender","nombre":"Aprender"},{"id":"jugar","nombre":"Jugar"},{"id":"solo-escuchar","nombre":"Solo escuchar"},{"id":"repasar","nombre":"Repasar"}]}
+]

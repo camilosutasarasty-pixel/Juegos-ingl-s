@@ -1,0 +1,13 @@
+{
+  "name": "juegos-ingles",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generar": "node herramientas/generar.mjs",
+    "validar": "node herramientas/validar.mjs",
+    "probar": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
