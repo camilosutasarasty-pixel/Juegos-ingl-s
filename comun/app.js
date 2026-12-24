@@ -248,7 +248,7 @@ async function abrirPartida(juego, temaIndice, vigente) {
   let tarde;
   const partes = Promise.all([
     import(new URL(`${base}juego.js${otra}`, document.baseURI).href),
-    cargarTema(temaIndice.id).then(tema => ({ tema, recursos: vigente() ? prepararRecursos(tema) : null })),
+    cargarTema(temaIndice.id).then(tema => ({ tema, recursos: vigente() ? prepararRecursos(tema, progreso.segunTurno(tema.id, ui.mezclar(tema.words))) : null })),
     cargarEstilo(base + 'juego.css'),
   ]);
   const limite = new Promise((_, mal) => { tarde = setTimeout(() => mal(new Error('Tardó demasiado')), 30000); });
@@ -269,7 +269,7 @@ async function abrirPartida(juego, temaIndice, vigente) {
     recursos,
     audio: {
       desbloquear: audio.desbloquear,
-      decir: (palabra, opciones = {}) => audio.decir(palabra, { alFallar: opciones.alFallar, fuente: recursos.sonido(palabra) }),
+      decir: (palabra, { alSonar, alFallar } = {}) => audio.decir(palabra, { alSonar, alFallar, fuente: recursos.sonido(palabra) }),
       callar: audio.callar,
       acierto: audio.acierto,
     },

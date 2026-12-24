@@ -3,7 +3,7 @@
 Para el programador del juego. Las reglas **[M1] a [M4]** llevan su porqué.
 
 ## Objetivo y nivel
-- Al terminar un tema, el aprendiz reconoce sus 12 palabras al oírlas y al leerlas, y las une con su significado sin pasar por el español.
+- Un tema tiene unas 20 palabras y cada partida practica 12. Cuando ya han salido todas y no quedan pendientes, el aprendiz reconoce las palabras del tema al oírlas y al leerlas, y las une con su significado sin pasar por el español.
 - Entrada A1, sin requisitos. El vocabulario de los programas es más técnico, pero la tarea sigue siendo A1: una palabra, una foto.
 - Es un juego de reconocimiento. No comprueba que el aprendiz sepa escribir, pronunciar ni usar la palabra en una frase.
 
@@ -16,11 +16,11 @@ Aprender, Jugar en Normal, Repasar lo fallado, Difícil, Solo escuchar. Es una s
 | 4 a 7 | 4 | Reconocer entre varias |
 | 8 a 12 | 6 | Distinguir de verdad |
 
-Cada palabra sale una sola vez por partida, en orden al azar. Si un tema llega a tener más de 12 palabras, entran primero las pendientes de repaso y el resto se elige al azar. Un tema necesita al menos 12 palabras.
+Cada palabra sale una sola vez por partida, en orden al azar. Entran primero las pendientes de repaso, luego las que nunca han salido y, si faltan, las que hace más tiempo no salen. Así, dos partidas bastan para conocer un tema de 20 si no hubo fallos. Un tema necesita al menos 12 palabras.
 
 ## Reglas por modo
 
-**Aprender.** Una tarjeta por palabra: foto, inglés, español y audio. El lector de pantalla dice la traducción y en cuál va (*vaca. 3 de 12*). Suena al llegar a la tarjeta y al tocar el altavoz. Sin reloj, corazones ni estrellas. La última tarjeta invita a jugar.
+**Aprender.** Una tarjeta por palabra: foto, inglés, español y audio. El lector de pantalla dice la traducción y en cuál va (*vaca. 3 de 20*). Suena al llegar a la tarjeta y al tocar el altavoz. Sin reloj, corazones ni estrellas. Son unas 20 tarjetas: *Play* (Jugar) está siempre entre *Back* y *Next* para empezar cuando se quiera. La última tarjeta invita a jugar.
 
 **Jugar.** Se ve y se oye la palabra; se toca la foto. 12 rondas, reloj, barra y 3 corazones. Se puede repetir el audio sin castigo.
 
@@ -31,10 +31,10 @@ Cada palabra sale una sola vez por partida, en orden al azar. Si un tema llega a
 | Dificultad | Jugar | Solo escuchar | Para quién |
 |---|---|---|---|
 | Sin reloj | sin límite | sin límite | Quien lee despacio, usa lector de pantalla o se angustia con el tiempo |
-| Normal | 120 s | 150 s | El punto de partida |
-| Difícil | 60 s | 75 s | Quien ya reconoce las palabras y quiere rapidez |
+| Normal | 60 s | 75 s | El punto de partida |
+| Difícil | 30 s | 45 s | Quien ya reconoce las palabras y quiere rapidez |
 
-En Difícil, el reloj late en los últimos 15 segundos (con "menos movimiento" solo cambia de color). Ganar en Difícil, con cualquier número de estrellas, deja una insignia junto a las estrellas del tema: es la razón para intentarlo, sin quitarle nada a quien juega en Normal.
+El reloj cambia de color en los últimos 15 segundos en Normal y en los últimos 10 en Difícil, donde además late (con "menos movimiento" solo cambia de color). Ganar en Difícil, con cualquier número de estrellas, deja una insignia junto a las estrellas del tema: es la razón para intentarlo, sin quitarle nada a quien juega en Normal.
 
 **Repasar.** Solo las palabras pendientes del tema, siempre con 4 fotos. Reglas en M1. Respeta la opción "Solo escuchar" si está activa.
 
@@ -69,9 +69,10 @@ En Difícil, el reloj late en los últimos 15 segundos (con "menos movimiento" s
 - Si el primer fallo quita el último corazón, se muestra la correcta 2,6 segundos, mientras suena la palabra, y termina.
 - *Por qué:* se aprende también la palabra confundida, y los corazones miden palabras no sabidas, no toques.
 
-### [M4] Más tiempo
-- En Normal: **120 segundos** y, en Solo escuchar, **150**. En Difícil, la mitad: **60** y **75**. El reloj sigue detenido durante los mensajes de acierto y mientras faltan fotos.
-- *Por qué:* en 90 segundos hay 7,5 por palabra, contando oírla y mirar 6 fotos en una pantalla pequeña. Con prisa, un principiante toca por adivinar. Son 10 segundos por palabra: un punto de partida por ajustar al ver jugar al primer grupo, no una medida comprobada. En Difícil son 5 por palabra, y es justo porque el aprendiz lo elige y ya conoce las palabras.
+### [M4] Poco tiempo, pero solo cuenta el de pensar
+- En Normal: **60 segundos** y, en Solo escuchar, **75**. En Difícil: **30** y **45**. Lo pidió el instructor.
+- El reloj está detenido durante los mensajes de acierto, mientras faltan fotos y al comienzo de cada ronda: arranca cuando la palabra empieza a sonar y ya se puede tocar (entre 0,25 y 0,4 segundos después de salir las fotos).
+- *Por qué:* son 5 segundos por palabra en Normal y 2,5 en Difícil. Si el reloj contara también los mensajes, en Difícil quedaría menos de 1,5 segundos por palabra. En una prueba simulada, tocar la foto correcta 1,8 segundos después de que sale deja 11 segundos de sobra en Difícil; con 2,6 segundos se gana por poco. Falta ajustarlo al ver jugar al primer grupo: con prisa, un principiante toca por adivinar. Para ese aprendiz está *Sin reloj*.
 
 ## Mensajes
 - **Idioma:** inglés sencillo y, debajo y más pequeña, la traducción. La de la palabra pedida solo sale al responder.

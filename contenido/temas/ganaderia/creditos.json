@@ -82,5 +82,61 @@
     "title": "lovely cheese board",
     "license": "CC BY 2.0",
     "src": "463fee182be30bbe"
+  },
+  "goat": {
+    "author": "rykerstribe",
+    "url": "https://www.flickr.com/photos/rykerstribe/3309669234",
+    "title": "Bumpy goat",
+    "license": "CC BY 2.0",
+    "src": "15151cd3fbdac4dc"
+  },
+  "sheep": {
+    "author": "Singh",
+    "url": "https://www.flickr.com/photos/singhmv/5122747253",
+    "title": "Sheep",
+    "license": "CC BY 2.0",
+    "src": "149be979ae52977c"
+  },
+  "chicken": {
+    "author": "Marie Sahlén",
+    "url": "https://www.flickr.com/photos/q120/9310137374",
+    "title": "Rooster",
+    "license": "CC BY 2.0",
+    "src": "6ef87829f5302fad"
+  },
+  "tractor": {
+    "author": "Dan Davison",
+    "url": "https://www.flickr.com/photos/dannyboymalinga/4876911776",
+    "title": "new holland tractor",
+    "license": "CC BY 2.0",
+    "src": "690801e66ad9ecb9"
+  },
+  "hat": {
+    "author": "H.L.I.T.",
+    "url": "https://www.flickr.com/photos/29311691@N05/4572897554/",
+    "title": "At Freshkills Park",
+    "license": "CC BY 2.0",
+    "src": "21bf3a99e1062d37"
+  },
+  "boots": {
+    "author": "innercity51",
+    "url": "https://www.flickr.com/photos/95907734@N00/3421198684",
+    "title": "Boots",
+    "license": "CC BY 2.0",
+    "src": "a3345a29d8ec76f6"
+  },
+  "syringe": {
+    "author": "Ralph Aichinger",
+    "url": "https://www.flickr.com/photos/sooperkuh/4572048565",
+    "title": "147",
+    "license": "CC BY 2.0",
+    "src": "c7962f4c24e15b00"
+  },
+  "pig": {
+    "author": "Emmanuel Eragne",
+    "url": "https://www.flickr.com/photos/emmanueleragne/7907274494",
+    "title": "IMG_1912AUG_",
+    "license": "CC BY 2.0",
+    "src": "3df160e841d3a5c8"
   }
 }

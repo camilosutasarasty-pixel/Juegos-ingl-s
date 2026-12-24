@@ -44,10 +44,10 @@ Lo que más se olvida:
 - Lo de `comun/` llega por `contexto`. El juego no usa `localStorage`, no cambia `location` y no toca nada fuera de `contenedor`.
 - `audio.desbloquear()` va dentro del toque que inicia la partida: sin eso el iPhone no suena.
 - `desmontar` detiene relojes y todo lo que escucha en `document` o `window`.
-- Ningún texto ni regla depende de un tema.
+- Ningún texto ni regla depende de un tema ni de cuántas palabras tenga: la meta es 20 y el mínimo es 12. Si una partida usa menos, toma las primeras de `progreso.segunTurno(recursos.orden)`, adelanta su descarga con `recursos.adelantar` y no digas que se terminó el tema.
 - Solo se usan palabras con `recursos.lista(p)`; el juego sigue aunque falle una foto o un audio.
 - Todo texto visible se escribe con `ui.bi(inglés, español)`; `aria-label` y `anunciar`, solo en español. No muestres la traducción si con eso das la respuesta.
-- Si hay reloj, respeta `progreso.dificultad()`: sin reloj, normal o difícil, con las piezas `.eleccion` y `ui.insigniaDificil()`. Al ganar en difícil, envía `dificil: true` en `registrarPartida`. Las letras van en `rem`.
+- Si hay reloj, respeta `progreso.dificultad()`: sin reloj, normal o difícil, con las piezas `.eleccion` y `ui.insigniaDificil()`. Que cuente solo el tiempo para pensar. Al ganar en difícil, envía `dificil: true` en `registrarPartida`. Las letras van en `rem`.
 - `registrarPartida` se llama una sola vez, al terminar.
 
 Cuando haya dos juegos, la portada muestra los juegos y los temas pasan a la pantalla de cada uno. `comun/app.js` ya lo hace; con el segundo juego, compruébalo y revisa las pruebas y la guía que supongan uno solo.

@@ -82,5 +82,61 @@
     "title": "Homemade cookies",
     "license": "CC BY 2.0",
     "src": "87068fa7c59bad4a"
+  },
+  "orange": {
+    "author": "jaspernoordam",
+    "url": "https://www.flickr.com/photos/128448932@N03/15875154862",
+    "title": "DSC_3121",
+    "license": "CC BY 2.0",
+    "src": "c066e1782a77c5d6"
+  },
+  "carrot": {
+    "author": "dogolaca",
+    "url": "https://www.flickr.com/photos/dongoldberg/4232490716",
+    "title": "Carrots",
+    "license": "CC BY 2.0",
+    "src": "836f1b4ac84d7263"
+  },
+  "pizza": {
+    "author": "silvershadowkaiphotography",
+    "url": "https://www.flickr.com/photos/afteritends/7707894090",
+    "title": "Chorizo pizza from Lorca",
+    "license": "CC BY 2.0",
+    "src": "c8e6b593d252704f"
+  },
+  "ice-cream": {
+    "author": "Yoko Nekonomania",
+    "url": "https://www.flickr.com/photos/nekonomania/4813199164",
+    "title": "Kyoto, Arashi-yama, \"Japanese Tea Ice\"",
+    "license": "CC BY 2.0",
+    "src": "c765de3dcb1579ce"
+  },
+  "cake": {
+    "author": "Visit Finger Lakes",
+    "url": "https://www.flickr.com/photos/visitfingerlakes/5140286297",
+    "title": "Food & Wine Pairing",
+    "license": "CC BY 2.0",
+    "src": "b6b037debfc89798"
+  },
+  "fish": {
+    "author": "Secretaria de Agricultura e Abastecimento",
+    "url": "https://www.flickr.com/photos/agriculturasp/6022013542",
+    "title": "Oreochromis niloticus (GIFT) -2",
+    "license": "CC BY 2.0",
+    "src": "f24a8ac5cdb71490"
+  },
+  "pineapple": {
+    "author": "Robert Couse-Baker",
+    "url": "https://www.flickr.com/photos/29233640@N07/3670045191",
+    "title": "ananas",
+    "license": "CC BY 2.0",
+    "src": "a092ccb7f4da3638"
+  },
+  "potato": {
+    "author": "kanenas.net",
+    "url": "https://www.flickr.com/photos/kanenas-net/5431974444",
+    "title": "Πατάτες",
+    "license": "CC BY 2.0",
+    "src": "244e751b30925b92"
   }
 }

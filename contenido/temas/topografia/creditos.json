@@ -82,5 +82,61 @@
     "title": "VRSS-1 - Satélite Miranda a 1:25 (-X, -Y, -Z)",
     "license": "CC BY 2.0",
     "src": "4316e4cea7a3d84d"
+  },
+  "calculator": {
+    "author": "trenttsd",
+    "url": "https://www.flickr.com/photos/84335369@N00/7623991980",
+    "title": "Know the Total Cost of the Move Before You Jump (235/365)",
+    "license": "CC BY 2.0",
+    "src": "4e36c305ad063f7b"
+  },
+  "backpack": {
+    "author": "slifex",
+    "url": "https://www.flickr.com/photos/slifex/36289207",
+    "title": "Vollgepackter Rucksack",
+    "license": "CC BY 2.0",
+    "src": "c5a63dc05121e7d4"
+  },
+  "bridge": {
+    "author": "Matthias Mueller",
+    "url": "https://www.flickr.com/photos/trendscout/16180309739",
+    "title": "#manhattan #bridge",
+    "license": "CC BY 2.0",
+    "src": "8c8490ef3c506dac"
+  },
+  "road": {
+    "author": "David Stanley",
+    "url": "https://www.flickr.com/photos/davidstanleytravel/11670320324",
+    "title": "Kenya-Ethiopia Highway",
+    "license": "CC BY 2.0",
+    "src": "c1f1c8ba748a4d43"
+  },
+  "pencil": {
+    "author": "Dan Foy",
+    "url": "https://www.flickr.com/photos/orangeacid/204163563",
+    "title": "Pencil  macro \"close up\"",
+    "license": "CC BY 2.0",
+    "src": "9bee26161fe58983"
+  },
+  "boots": {
+    "author": "allispossible.org.uk",
+    "url": "https://www.flickr.com/photos/wheatfields/3382638825",
+    "title": "Steaming boots",
+    "license": "CC BY 2.0",
+    "src": "5d5d3a3290633813"
+  },
+  "laptop": {
+    "author": "Dudu Pontes",
+    "url": "https://www.flickr.com/photos/dudup/2606652998",
+    "title": "MacBook Air",
+    "license": "CC BY 2.0",
+    "src": "8b031007bf62947a"
+  },
+  "fence": {
+    "author": "Paul van de Velde",
+    "url": "https://www.flickr.com/photos/dordrecht-holland/14073303913",
+    "title": "Cirrocumulus and Sheep's wool-Schapenwolken en Schapenwol",
+    "license": "CC BY 2.0",
+    "src": "e18d928d78619887"
   }
 }

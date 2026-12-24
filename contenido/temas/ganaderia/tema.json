@@ -19,6 +19,14 @@
     {"slug": "gate", "en": "gate", "es": "portón"},
     {"slug": "rope", "en": "rope", "es": "lazo"},
     {"slug": "milk", "en": "milk", "es": "leche"},
-    {"slug": "cheese", "en": "cheese", "es": "queso"}
+    {"slug": "cheese", "en": "cheese", "es": "queso"},
+    {"slug": "goat", "en": "goat", "es": "cabra"},
+    {"slug": "sheep", "en": "sheep", "es": "oveja"},
+    {"slug": "pig", "en": "pig", "es": "cerdo"},
+    {"slug": "chicken", "en": "chicken", "es": "gallina"},
+    {"slug": "tractor", "en": "tractor", "es": "tractor"},
+    {"slug": "hat", "en": "hat", "es": "sombrero"},
+    {"slug": "boots", "en": "boots", "es": "botas"},
+    {"slug": "syringe", "en": "syringe", "es": "jeringa"}
   ]
 }

@@ -3,13 +3,15 @@
 
 const RONDAS = 12;
 const VIDAS = 3;
-const SEGUNDOS = {normal: {ver: 120, escuchar: 150}, dificil: {ver: 60, escuchar: 75}}; // en "sin-reloj" no hay límite
-const POCO = {normal: 10, dificil: 15}; // desde cuántos segundos avisa el reloj; en difícil, además, late
+const SEGUNDOS = {normal: {ver: 60, escuchar: 75}, dificil: {ver: 30, escuchar: 45}}; // en "sin-reloj" no hay límite
+const POCO = {normal: 15, dificil: 10}; // desde cuántos segundos avisa el reloj; en difícil, además, late
 const NIVELES = [
   {id: 'sin-reloj', nombre: ['No timer', 'Sin reloj']},
   {id: 'normal', nombre: ['Normal', 'Normal']},
   {id: 'dificil', nombre: ['Hard', 'Difícil']}
 ];
+const SIN_TOQUES = 250;     // al empezar una ronda, para que un toque doble no la responda
+const ESPERA_VOZ = 400;     // al empezar una ronda, lo máximo que el reloj espera a que suene la palabra
 const PAUSA_ACIERTO = 1100, PAUSA_FINAL = 2600;
 const MINIMO = 4, ESPERA_INICIO = 20000; // palabras listas para empezar, y cuánto se esperan
 const PAUSA_VOZ = 1200;     // tras un fallo, la palabra espera a que el lector de pantalla diga el aviso
@@ -17,6 +19,7 @@ const TOQUES_PERDIDOS = 600; // al terminar, para que un toque a una foto no cai
 const ELOGIOS = [['Great job!', '¡Muy bien!'], ['That’s it!', '¡Eso es!'], ['Correct!', '¡Correcto!'], ['Way to go!', '¡Así se hace!']];
 const TOCA = ['Tap the right photo', 'Toca la foto correcta'];
 
+const plural = (c, una, varias) => c + ' ' + (c === 1 ? una : varias);
 const cuantasFotos = ronda => ronda < 3 ? 2 : ronda < 7 ? 4 : 6;
 const cuantasParecidas = ronda => ronda < 3 ? 0 : ronda < 7 ? 1 : 3;
 
@@ -34,13 +37,6 @@ export function elegirOtras(palabra, palabras, cantidad, maxParecidas, mezclar) 
   return [...parecidas, ...no, ...si].slice(0, cantidad);
 }
 
-// Si el tema tiene más palabras que rondas, entran primero las pendientes de repaso.
-export function elegirPalabras(palabras, pendientes, mezclar) {
-  const van = mezclar(palabras.filter(w => pendientes.includes(w.slug)));
-  const resto = mezclar(palabras.filter(w => !pendientes.includes(w.slug)));
-  return mezclar([...van, ...resto].slice(0, RONDAS));
-}
-
 export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
   const {el, icono, bi, mezclar, anunciar} = ui;
   const palabras = tema.words;
@@ -48,6 +44,9 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
     const s = progreso.porRepasar();
     return palabras.filter(w => s.includes(w.slug));
   };
+  let proxima = null; // las palabras de la próxima partida: se eligen antes de jugar para descargarlas primero
+  // Parte de `recursos.orden` para que las que ya se están descargando sean las que salen.
+  const sortear = () => mezclar(progreso.segunTurno(recursos.orden).slice(0, RONDAS));
   const boton = (clase, en, es, on) => el('button', {class: clase, type: 'button', on}, bi(en, es));
   const redondo = (dibujo, nombre, on, clase = 'redondo') =>
     el('button', {class: clase, type: 'button', 'aria-label': nombre, on}, icono(dibujo));
@@ -90,9 +89,10 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
     const cuantoHay = el('p', {id: 'pf-tiempo'});
     const contarTiempo = () => {
       const s = SEGUNDOS[progreso.dificultad()]?.[progreso.soloEscuchar() ? 'escuchar' : 'ver'];
-      const min = s && Math.floor(s / 60), seg = s % 60;
+      const min = Math.floor(s / 60), seg = s % 60;
+      const partes = (minuto, segundo, y) => [min && plural(min, minuto, minuto + 's'), seg && plural(seg, segundo, segundo + 's')].filter(Boolean).join(y);
       const [en, es] = !s ? ['Take your time.', 'Juega a tu ritmo.']
-        : [`You have ${min} minute${min > 1 ? 's' : ''}${seg ? ` and ${seg} seconds` : ''}.`, `Tienes ${min} minuto${min > 1 ? 's' : ''}${seg ? ` y ${seg} segundos` : ''}.`];
+        : [`You have ${partes('minute', 'second', ' and ')}.`, `Tienes ${partes('minuto', 'segundo', ' y ')}.`];
       cuantoHay.replaceChildren(bi(en, es));
       return es;
     };
@@ -102,7 +102,9 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
       return el('label', {}, caja, bi(...nombre));
     });
     contarTiempo();
-    const cuadros = recursos.orden.slice(0, 8).map(w => [w, el('span')]);
+    proxima = sortear();
+    recursos.adelantar(proxima);
+    const cuadros = proxima.slice(0, 8).map(w => [w, el('span')]);
     const llenar = () => cuadros.forEach(([w, c]) => { if (!c.firstChild && recursos.hayFoto(w)) c.append(recursos.foto(w, '')); });
     mostrar('pf-tema',
       el('header', {class: 'franja'}, el('div', {class: 'ancho'},
@@ -138,12 +140,13 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
         boton('btn fuerte', 'Play', 'Jugar', () => jugar()))));
     const ant = el('button', {class: 'btn', type: 'button', on: () => mover(-1)}, icono('i-atras'), bi('Back', 'Anterior'));
     const sig = el('button', {class: 'btn', type: 'button', on: () => mover(1)}, bi('Next', 'Siguiente'), icono('i-sigue'));
+    const ya = boton('btn fuerte', 'Play', 'Jugar', () => jugar()); // desde cualquier tarjeta, sin verlas todas
 
     mostrar('fija pf-aprender',
       el('header', {class: 'franja'}, el('div', {class: 'ancho'},
         redondo('i-atras', 'Volver al tema', verTema), el('h1', {tabindex: '-1'}, bi(tema.nombreEn, tema.nombre)), cuenta)),
       carril,
-      el('div', {class: 'ancho pf-mando'}, ant, sig));
+      el('div', {class: 'ancho pf-mando'}, ant, ya, sig));
 
     const enmarcar = i => {
       const f = recursos.foto(palabras[i], palabras[i].es);
@@ -172,12 +175,12 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
       li.scrollTop = 0;
       // El foco no se pierde: pasa a la tarjeta nueva antes de apagar lo que lo tenía.
       if (carril.contains(foco) && foco !== carril && !li.contains(foco)) (altavoces.includes(foco) && altavoces[i] || li).focus({preventScroll: true});
-      if ((foco === ant && i === 0) || (foco === sig && i === n)) li.focus({preventScroll: true});
+      if ((foco === ant && i === 0) || ((foco === sig || foco === ya) && i === n)) li.focus({preventScroll: true});
       [...carril.children].forEach((otra, k) => { otra.inert = k !== i; });
       recursos.adelantar(palabras.slice(i, i + 3));
       cuenta.textContent = i < n ? (i + 1) + ' / ' + n : '';
       ant.disabled = i === 0;
-      sig.disabled = i === n;
+      sig.disabled = ya.disabled = i === n; // la última tarjeta trae su propio "Jugar"
     }
     function pasar(i) {
       marcar(i);
@@ -218,12 +221,12 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
     audio.desbloquear();
     const repaso = !!lista, solo = progreso.soloEscuchar(), nivel = progreso.dificultad();
     const conReloj = !repaso && nivel in SEGUNDOS, dificil = conReloj && nivel === 'dificil';
-    const cola = repaso ? mezclar(lista) : elegirPalabras(palabras, progreso.porRepasar(), mezclar);
+    const cola = repaso ? mezclar(lista) : [...(proxima || sortear())];
     const total = cola.length, tiempoTotal = conReloj ? SEGUNDOS[nivel][solo ? 'escuchar' : 'ver'] * 1000 : 0;
     const falladas = [], aciertos = [];
     let hechas = 0;             // rondas pasadas; en el repaso, palabras ya acertadas
     let vidas = VIDAS, quedan = tiempoTotal;
-    let palabra = null, fallos = 0, desde = 0;
+    let palabra = null, fallos = 0, desde = 0, cuentaDesde = 0;
     let empezo = false, quieta = true, enDialogo = false, acabo = false;
     let corre = false, antes = null, avisado = false;
     let temporizador, porDecir, pendiente = null;
@@ -323,6 +326,7 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
       if (conFoco) fotos.focus({preventScroll: true});
       quieta = false;
       desde = performance.now();
+      cuentaDesde = desde + ESPERA_VOZ; // antes, si la palabra ya suena: ver sonar()
       pintarMarcador();
       correr(true);
       sonar();
@@ -409,7 +413,9 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
       const w = palabra;
       clearTimeout(porDecir);
       repetir.classList.remove('pf-llama');
-      audio.decir(w, {alFallar: tipo => {
+      // El reloj solo cuenta el tiempo para pensar: arranca cuando la palabra ya suena y ya se puede tocar.
+      const alSonar = () => { if (palabra === w) cuentaDesde = Math.min(cuentaDesde, Math.max(desde + SIN_TOQUES, performance.now())); };
+      audio.decir(w, {alSonar, alFallar: tipo => {
         if (acabo || palabra !== w || quieta) return;
         if (tipo === 'bloqueado') {
           repetir.classList.add('pf-llama');
@@ -429,7 +435,7 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
 
     function elegir(w, b) {
       // el margen inicial evita que un toque doble responda la ronda siguiente
-      if (quieta || enDialogo || b.getAttribute('aria-disabled') || performance.now() - desde < 250) return;
+      if (quieta || enDialogo || b.getAttribute('aria-disabled') || performance.now() - desde < SIN_TOQUES) return;
       repetir.classList.remove('pf-llama');
       if (w.slug === palabra.slug) acertar(b); else fallar(w, b);
     }
@@ -498,12 +504,12 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
     function luego(ms, f) {
       temporizador = setTimeout(() => { if (enPausa()) pendiente = f; else f(); }, ms);
     }
-    function correr(si) { tic(); corre = si; antes = null; }
+    function correr(si) { tic(); corre = si; antes = si ? performance.now() : null; }
     function tic() {
       if (!conReloj || !corre || acabo) return;
       if (enPausa()) { antes = null; return; }
       const t = performance.now();
-      if (antes != null) quedan = Math.max(0, quedan - (t - antes));
+      if (antes != null) quedan = Math.max(0, quedan - Math.max(0, t - Math.max(antes, cuentaDesde)));
       antes = t;
       pintarMarcador();
       if (quedan <= POCO[nivel] * 1000 && !avisado) { avisado = true; anunciar(`Quedan ${POCO[nivel]} segundos.`); }
@@ -543,6 +549,7 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
       if (acabo) return;
       acabo = true;
       quieta = true;
+      proxima = null; // la siguiente partida se elige con lo que se guarda aquí
       const slugs = l => l.map(w => w.slug);
       const premio = como === 'gana' ? VIDAS - falladas.length : 0;
       // En el repaso toda palabra termina con un acierto al primer intento: ya no queda pendiente.
@@ -558,16 +565,15 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
     const titulo = como === 'vidas' ? ['Out of hearts!', '¡Se acabaron los corazones!'] : como === 'tiempo' ? ['Time’s up!', '¡Se acabó el tiempo!']
       : repaso ? ['Review complete!', '¡Repaso terminado!']
       : [['You did it!', '¡Lo lograste!'], ['Great job!', '¡Muy bien!'], ['No mistakes!', '¡Sin un solo error!']][premio - 1];
-    const plural = (c, una, varias) => c + ' ' + (c === 1 ? una : varias);
     const duro = (una, varias, minutos) => segundos < 60 ? plural(segundos, una, varias) : ui.tiempo(segundos) + ' ' + minutos;
     const resumen = repaso ? (total === 1 ? ['That word is off your review list.', 'Esa palabra ya salió de tu lista de repaso.']
         : [`Those ${total} words are off your review list.`, `Esas ${total} palabras ya salieron de tu lista de repaso.`])
-      : gana ? [`You finished all ${total} words${segundos == null ? '' : ' in ' + duro('second', 'seconds', 'minutes')}.`,
-        `Terminaste las ${total} palabras${segundos == null ? '' : ' en ' + duro('segundo', 'segundos', 'minutos')}.`]
+      : gana ? [`You practiced ${total} words${segundos == null ? '' : ' in ' + duro('second', 'seconds', 'minutes')}.`,
+        `Practicaste ${total} palabras${segundos == null ? '' : ' en ' + duro('segundo', 'segundos', 'minutos')}.`]
       : [`You got ${aciertos} of ${total} words right on the first try.`, `Acertaste ${aciertos} de ${total} palabras al primer intento.`];
     // Tras una partida perfecta se propone un solo reto: primero el reloj y después el oído.
     const reto = !gana || conLista || repaso ? null
-      : nivel === 'normal' ? {pregunta: ['Can you win in half the time?', '¿Puedes ganar con la mitad del tiempo?'], boton: ['Try Hard mode', 'Probar Difícil'], activar: () => progreso.ponerDificultad('dificil')}
+      : nivel === 'normal' ? {pregunta: solo ? ['Can you win in less time?', '¿Puedes ganar con menos tiempo?'] : ['Can you win in half the time?', '¿Puedes ganar con la mitad del tiempo?'], boton: ['Try Hard mode', 'Probar Difícil'], activar: () => progreso.ponerDificultad('dificil')}
       : !solo ? {pregunta: ['Can you play without reading the word?', '¿Puedes jugar sin leer la palabra?'], boton: ['Try Listen only', 'Probar Solo escuchar'], activar: () => progreso.ponerSoloEscuchar(true)}
       : null;
 

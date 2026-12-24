@@ -5,14 +5,14 @@ https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/
 
 ## Qué tiene
 - Un juego, **Word & Photo** (Palabra y foto): se ve y se oye una palabra en inglés, y se toca la foto correcta.
-- 8 temas de 12 palabras, cada una con foto, traducción y audio estadounidense.
+- 8 temas de 20 palabras, cada una con foto, traducción y audio estadounidense.
 - Todos los textos están en inglés sencillo y, debajo y más pequeño, en español. Así practican también al leer los botones.
 - No pide cuenta ni contraseña.
 
 ## Cómo la usa el aprendiz
 1. Abre el enlace en su celular y elige su programa o "General vocabulary" (Vocabulario general). La página recuerda la elección.
-2. Toca un tema y empieza por **Learn** (Aprender): ve cada foto con su palabra y oye el audio.
-3. Toca **Play** (Jugar): 12 rondas y 3 corazones.
+2. Toca un tema y empieza por **Learn** (Aprender): ve cada foto con su palabra y oye el audio. No tiene que ver las 20 tarjetas: el botón **Play** está en todas.
+3. Toca **Play** (Jugar): 12 rondas y 3 corazones. Cada partida practica 12 palabras del tema: primero las que falló y luego las que no le habían salido. Con dos partidas, si no falla, ya vio las 20.
 4. Al final ve sus estrellas. Si falló palabras, toca **Review** (Repasar), sin reloj ni corazones.
 5. Cuando ya le vaya bien, activa **Listen only** (Solo escuchar): oye la palabra, pero no la ve escrita.
 
@@ -22,10 +22,11 @@ Se elige en la pantalla de cada tema y la página la recuerda. Las palabras, los
 | Opción | Tiempo | Para quién |
 |---|---|---|
 | **No timer** (Sin reloj) | Sin límite | Quien lee despacio o se afana con el tiempo |
-| **Normal** | 2 minutos | Para empezar |
-| **Hard** (Difícil) | 1 minuto; el reloj late en los últimos 15 segundos | Quien ya gana en Normal |
+| **Normal** | 1 minuto | Para empezar |
+| **Hard** (Difícil) | 30 segundos; el reloj late en los últimos 10 | Quien ya gana en Normal |
 
-- Con **Listen only** hay un poco más de tiempo: 2 minutos y medio en Normal, y 1 minuto y 15 segundos en Hard.
+- Con **Listen only** hay 15 segundos más: 1 minuto y 15 segundos en Normal, y 45 segundos en Hard.
+- El reloj solo cuenta el tiempo para pensar. Se detiene en los mensajes de acierto y mientras sale la palabra siguiente, por eso una partida dura más de lo que dice el reloj.
 - Quien gana en Hard ve la insignia **Hard** junto a las estrellas de ese tema. Quien saca 3 estrellas en Normal recibe la invitación **Try Hard mode** (Probar Difícil).
 
 Si no suena, que suba el volumen, quite el modo silencio y toque el altavoz.

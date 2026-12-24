@@ -32,8 +32,9 @@
 .juego-palabra-y-foto .pf-fin{text-align:center}
 .juego-palabra-y-foto .pf-fin h2{font-size:2.125rem}
 .juego-palabra-y-foto .pf-fin .delfin{width:min(240px,60%)}
-.juego-palabra-y-foto .pf-mando{flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8rem,50% - 7px)),1fr));gap:14px;padding-block:8px 20px;max-width:560px}
-.juego-palabra-y-foto .pf-mando .btn{padding-inline:12px}
+.juego-palabra-y-foto .pf-mando{flex:none;display:flex;flex-wrap:wrap;gap:10px;padding-block:8px 20px;max-width:560px}
+.juego-palabra-y-foto .pf-mando .btn{flex:1 1 auto;padding-inline:8px;gap:6px}
+.juego-palabra-y-foto .pf-mando .btn.fuerte{flex-grow:0;padding-inline:18px}
 @media(max-width:340px){.juego-palabra-y-foto .pf-mando .btn{padding-inline:6px;gap:4px}}
 .juego-palabra-y-foto .pf-mando .btn:disabled{visibility:hidden}
 

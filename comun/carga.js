@@ -1,5 +1,5 @@
 // Todo lo que se descarga: índices, temas, fotos, audios y créditos.
-import { el, mezclar } from './ui.js';
+import { el } from './ui.js';
 
 const carpeta = temaId => `contenido/temas/${temaId}/`;
 export const rutaPortada = temaId => carpeta(temaId) + 'portada.jpg';
@@ -32,9 +32,9 @@ export async function cargarTema(id) {
   return tema;
 }
 
-/** Empieza a cargar fotos y audios del tema. Si ya se había pedido, solo repite lo que falló. */
-export function prepararRecursos(tema) {
-  if (!RECURSOS.has(tema.id)) RECURSOS.set(tema.id, crearRecursos(tema));
+/** Empieza a cargar fotos y audios del tema, en el `orden` dado. Si ya se había pedido, solo repite lo que falló. */
+export function prepararRecursos(tema, orden) {
+  if (!RECURSOS.has(tema.id)) RECURSOS.set(tema.id, crearRecursos(tema, orden));
   const { recursos, pedirFaltantes } = RECURSOS.get(tema.id);
   pedirFaltantes();
   return recursos;
@@ -42,7 +42,7 @@ export function prepararRecursos(tema) {
 
 const A_LA_VEZ = 3, ESPERA = 15000;
 
-function crearRecursos(tema) {
+function crearRecursos(tema, orden) {
   // Por palabra, foto y audio: 'no' (falta) | 'si' | 'mal'. Al reintentar siguen en 'mal' hasta que lleguen.
   const estado = new Map(tema.words.map(p => {
     const img = new Image();
@@ -83,8 +83,7 @@ function crearRecursos(tema) {
     .catch(() => { e.audio = 'mal'; });
 
   // Una sola fila para todo el tema: pocas palabras a la vez, cada una con su foto y su audio,
-  // para que las primeras lleguen completas pronto. El orden cambia en cada visita.
-  const orden = mezclar(tema.words);
+  // para que las primeras lleguen completas pronto.
   let fila = [], activas = 0;
   async function siguiente() {
     const p = fila.shift(), e = de(p), corte = new AbortController();
@@ -97,7 +96,7 @@ function crearRecursos(tema) {
     avisar();
   }
   function avanzar() { while (activas < A_LA_VEZ && fila.length) siguiente(); }
-  function adelantar(palabras) { fila = [...fila.filter(p => palabras.includes(p)), ...fila.filter(p => !palabras.includes(p))]; }
+  function adelantar(palabras) { fila = [...palabras.filter(p => fila.includes(p)), ...fila.filter(p => !palabras.includes(p))]; }
   function pedirFaltantes(primero = []) {
     fila.push(...orden.filter(p => (de(p).foto !== 'si' || de(p).audio !== 'si') && !de(p).corte && !fila.includes(p)));
     adelantar(primero);

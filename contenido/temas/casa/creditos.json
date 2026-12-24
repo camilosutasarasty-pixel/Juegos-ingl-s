@@ -82,5 +82,61 @@
     "title": "2015/7/11",
     "license": "CC BY 2.0",
     "src": "476e08ee2c5b4c91"
+  },
+  "chair": {
+    "author": "Jens karlsson",
+    "url": "https://www.flickr.com/photos/chapter3/3854975420",
+    "title": "2007 Movement Textures",
+    "license": "CC BY 2.0",
+    "src": "5a32768b5db94b4f"
+  },
+  "table": {
+    "author": "Me-Liss-A",
+    "url": "https://www.flickr.com/photos/lissjasmin/2057195551",
+    "title": "End table",
+    "license": "CC BY 2.0",
+    "src": "9e9a2d944fb9828b"
+  },
+  "door": {
+    "author": "Roman Boed",
+    "url": "https://www.flickr.com/photos/romanboed/14428521562",
+    "title": "Doors of Zanzibar 8",
+    "license": "CC BY 2.0",
+    "src": "2a751b5a2dbeac42"
+  },
+  "mirror": {
+    "author": "Jen B",
+    "url": "https://www.flickr.com/photos/evoljennifer/6005074601",
+    "title": "Self Portrait - Mirror",
+    "license": "CC BY 2.0",
+    "src": "7ca8fb57107d5c65"
+  },
+  "cup": {
+    "author": "Markus Grossalber",
+    "url": "https://www.flickr.com/photos/tschiae/8666057433",
+    "title": "It's tea time",
+    "license": "CC BY 2.0",
+    "src": "bff7108553d5ca53"
+  },
+  "knife": {
+    "author": "Johannes Freund",
+    "url": "https://www.flickr.com/photos/johannesfreund/5327081663",
+    "title": "Let the cooking begin",
+    "license": "CC BY 2.0",
+    "src": "e37b7c9eb6048c0a"
+  },
+  "fork": {
+    "author": "Creative Tools",
+    "url": "https://www.flickr.com/photos/creative_tools/5077909463",
+    "title": "CreativeTools.se - PackshotCreator - IKEA gaffel",
+    "license": "CC BY 2.0",
+    "src": "1c5263a9e48f0f08"
+  },
+  "television": {
+    "author": "Steve Nagata",
+    "url": "https://www.flickr.com/photos/stevenagata/3914072741",
+    "title": "Japanese TV",
+    "license": "CC BY 2.0",
+    "src": "84a1048891bb636c"
   }
 }

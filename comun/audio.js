@@ -25,14 +25,14 @@ export function desbloquear() {
   } catch { /* sin notas de acierto */ }
 }
 
-/** alFallar('bloqueado') = el navegador pide un toque; alFallar('sin-voz') = no hubo manera de oírla. */
-export function decir(palabra, { fuente = palabra.audio, alFallar } = {}) {
+/** alSonar() = la palabra empezó a sonar; alFallar('bloqueado') = el navegador pide un toque; alFallar('sin-voz') = no hubo manera de oírla. */
+export function decir(palabra, { fuente = palabra.audio, alSonar, alFallar } = {}) {
   callar();
   const yo = turno;
   const mal = tipo => { if (yo === turno) { callar(); if (alFallar) alFallar(tipo); } };
-  const respaldo = () => { if (yo === turno) { clearTimeout(guardia); audio.pause(); hablar(palabra, yo, mal); } };
+  const respaldo = () => { if (yo === turno) { clearTimeout(guardia); audio.pause(); hablar(palabra, yo, mal, alSonar); } };
   sonando = true;
-  audio.onplaying = () => { if (yo === turno) { clearTimeout(guardia); desbloqueado = true; } };
+  audio.onplaying = () => { if (yo === turno) { clearTimeout(guardia); desbloqueado = true; if (alSonar) alSonar(); } };
   audio.src = fuente;
   guardia = setTimeout(respaldo, 4000);
   const p = audio.play();
@@ -43,13 +43,13 @@ export function decir(palabra, { fuente = palabra.audio, alFallar } = {}) {
 }
 
 // Respaldo: la voz del celular, solo si es de EE. UU. Mejor callar que sonar con otro acento.
-function hablar(palabra, yo, mal) {
+function hablar(palabra, yo, mal, alSonar) {
   const us = sintesis ? sintesis.getVoices().filter(v => /^en[-_]US/i.test(v.lang)) : [];
   if (!us.length) return mal('sin-voz');
   const u = new SpeechSynthesisUtterance(palabra.en);
   u.lang = 'en-US'; u.rate = .9;
   u.voice = us.find(v => /samantha|google us|aria|jenny/i.test(v.name)) || us[0];
-  u.onstart = () => { if (yo === turno) clearTimeout(guardia); };
+  u.onstart = () => { if (yo === turno) { clearTimeout(guardia); if (alSonar) alSonar(); } };
   u.onend = () => { if (yo === turno) sonando = false; };
   u.onerror = () => mal('sin-voz');
   guardia = setTimeout(() => mal('sin-voz'), 3000);

@@ -31,7 +31,7 @@ Todo texto de la interfaz va en inglés sencillo (A1-A2, EE. UU.) con su tamaño
 - Foto cuadrada: `<div class="marco"><img alt=""></div>`; si falla, `<span class="sinfoto">vaca</span>` en lugar de la `img`. El tamaño lo da el juego.
 - Estrellas: `<span class="estrellas" role="img" aria-label="2 de 3 estrellas">` con tres `i-estrella`: ganada `class="ico si"`, vacía `class="ico"`.
 - Insignia: `ui.insigniaDificil()`, junto a las estrellas. En la tarjeta de un tema van juntas en `<span class="logros">`.
-- Elegir una de tres: `<fieldset class="eleccion"><legend>Difficulty / Dificultad</legend><div><label><input type="radio" name="…">Normal / Normal</label>…</div><p>You have 2 minutes. / Tienes 2 minutos.</p></fieldset>`. La elegida queda amarilla con borde blanco.
+- Elegir una de tres: `<fieldset class="eleccion"><legend>Difficulty / Dificultad</legend><div><label><input type="radio" name="…">Normal / Normal</label>…</div><p>You have 1 minute. / Tienes 1 minuto.</p></fieldset>`. La elegida queda amarilla con borde blanco.
 - Interruptor: `<label class="interruptor"><span><b>Listen only / Solo escuchar</b>Explanation. / Explicación.</span><input type="checkbox" role="switch"></label>`
 - Avance (río con delfín): `<div class="rio" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="12" aria-valuenow="3"><i style="width:25%"><svg viewBox="0 0 128 84" aria-hidden="true"><use href="#delfin"/></svg></i></div>`. Riel claro sobre franja; fuera de ella es oscuro.
 - Lista de palabras: `<ul class="repaso"><li><div class="marco"><img alt=""></div><span class="t"><strong lang="en">cow</strong>vaca</span><button class="redondo oir" aria-label="Oír cow" type="button">ICO</button></li></ul>`
