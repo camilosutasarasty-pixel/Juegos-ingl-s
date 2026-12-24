@@ -41,13 +41,6 @@
     "license": "CC BY 2.0",
     "src": "07a9fe4bd94b744b"
   },
-  "binoculars": {
-    "author": "Michael",
-    "url": "https://www.flickr.com/photos/mecookie/5668831705",
-    "title": "Hanimex binoculars",
-    "license": "CC BY 2.0",
-    "src": "7b014bddcf9fee59"
-  },
   "mountain": {
     "author": "karlnorling",
     "url": "https://www.flickr.com/photos/karlnorling/12352594893",
@@ -56,11 +49,11 @@
     "src": "52e40dd87b08609f"
   },
   "river": {
-    "author": "Henry Hagnäs",
-    "url": "https://www.flickr.com/photos/hagge/195260904",
-    "title": "River in Northern Finland",
+    "author": "Travelling Slacker",
+    "url": "https://www.flickr.com/photos/travellingslacker/9572599579",
+    "title": "Karsog (11)",
     "license": "CC BY 2.0",
-    "src": "688d2c5d60d49867"
+    "src": "7de665a6449f4bce"
   },
   "lake": {
     "author": "Peter",
@@ -82,5 +75,12 @@
     "title": "080701-1010723",
     "license": "CC BY 2.0",
     "src": "2a2166f508c0aad0"
+  },
+  "satellite": {
+    "author": "Cristóbal Alvarado Minic",
+    "url": "https://www.flickr.com/photos/ctam/8073536526",
+    "title": "VRSS-1 - Satélite Miranda a 1:25 (-X, -Y, -Z)",
+    "license": "CC BY 2.0",
+    "src": "4316e4cea7a3d84d"
   }
 }

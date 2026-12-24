@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <clipPath id="a"><rect x="0" y="0" width="172" height="172" rx="20"/></clipPath>
+  </defs>
+  <path fill="#0b7672" d="M0 0h640v360H0z"/>
+  <!-- pinturas al fondo -->
+  <g color="#0a6965" fill="none" stroke="#0a6965" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(14 126) scale(.9)" d="m2 14 12-10 12 10L38 4l12 10M2 28l12-10 12 10 12-10 12 10"/>
+    <path transform="translate(570 130)" d="M4 8l14 12c14-16 34-14 44 0-10 14-30 16-44 0L4 32M36 12v16M46 13v14"/>
+  </g>
+  <path fill="#ffcd38" d="M0 0h640v92c-110 14-210-8-330 0S90 104 0 92Z"/>
+  <!-- la palabra: bocina y una línea gruesa -->
+  <rect x="136" y="38" width="368" height="92" rx="46" fill="#075653"/>
+  <rect x="136" y="30" width="368" height="92" rx="46" fill="#fff"/>
+  <circle cx="182" cy="76" r="35" fill="#d3185f"/>
+  <g transform="translate(160 54) scale(1.85)"><path fill="#fff" d="M3 9.5v5c0 .6.4 1 1 1h3.2l4.7 4c.6.5 1.6.1 1.6-.8V5.3c0-.9-1-1.3-1.6-.8l-4.7 4H4c-.6 0-1 .4-1 1Z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" d="M16.5 9c1.3 1.7 1.3 4.3 0 6M19.2 6.300c2.7 3.2 2.7 8.2 0 11.4"/></g>
+  <path stroke="#06302f" stroke-width="20" stroke-linecap="round" d="M250 76h92M378 76h66"/>
+  <!-- foto 1: casa -->
+  <g transform="translate(24 158)">
+    <g clip-path="url(#a)">
+      <path fill="#bfe9e0" d="M0 0h172v172H0z"/><path fill="#5f9e4a" d="M0 126c50-14 110-14 172 0v46H0Z"/>
+      <path fill="#fff3c4" d="M44 78h84v62H44z"/><path fill="#c9643f" d="M30 82 86 36l56 46Z"/><path fill="#0b7672" d="M76 100h22v40H76z"/><path fill="#2aa69c" d="M52 94h16v16H52zM106 94h14v16h-14z"/>
+    </g>
+    <rect x="0" y="0" width="172" height="172" rx="20" fill="none" stroke="#fff" stroke-width="7"/>
+  </g>
+  <!-- foto 3: árbol -->
+  <g transform="translate(444 158)">
+    <g clip-path="url(#a)">
+      <path fill="#ffe28a" d="M0 0h172v172H0z"/><circle cx="136" cy="38" r="18" fill="#fff"/><path fill="#2f7d47" d="M0 134c50-10 110-10 172 0v38H0Z"/>
+      <g transform="translate(82 144) scale(1)"><path fill="#06403d" d="M-4 0c2-40 1-50-1-82h9c0 34 0 44 4 82Z"/><g transform="translate(0 30)"><path fill="#0d5e4c" d="M0-112c-14-22-34-30-54-22 20 2 34 12 54 22ZM0-112c14-22 34-30 54-22-20 2-34 12-54 22ZM0-112c-24-6-46 2-56 20 18-10 36-14 56-20ZM0-112c24-6 46 2 56 20-18-10-36-14-56-20Z"/><path fill="#127a5c" d="M0-112c-8-24-4-28 8-44 0 14 2 28-8 44ZM0-112c-20 6-32 20-32 38 10-16 20-26 32-38ZM0-112c20 6 32 20 32 38-10-16-20-26-32-38Z"/></g></g>
+    </g>
+    <rect x="0" y="0" width="172" height="172" rx="20" fill="none" stroke="#fff" stroke-width="7"/>
+  </g>
+  <!-- foto 2, la elegida: taza -->
+  <rect x="214" y="150" width="212" height="212" rx="28" fill="#075653"/>
+  <g transform="translate(218 144) scale(1.186)">
+    <g clip-path="url(#a)">
+      <path fill="#f3b27a" d="M0 0h172v172H0z"/><path fill="#c9643f" d="M0 124h172v48H0z"/>
+      <ellipse cx="78" cy="138" rx="58" ry="10" fill="#8f4329"/>
+      <path fill="none" stroke="#fff" stroke-width="12" d="M112 80c32-6 32 36-6 34"/>
+      <path fill="#fff" d="M36 68h82c0 40-8 68-26 68H62c-18 0-26-28-26-68Z"/><ellipse cx="77" cy="68" rx="41" ry="10" fill="#e6f3f1"/><ellipse cx="77" cy="69" rx="33" ry="6.5" fill="#5b2c1a"/>
+      <path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" d="M62 48c-8-10 8-16 0-28M88 48c-8-10 8-16 0-28"/>
+    </g>
+    <rect x="0" y="0" width="172" height="172" rx="20" fill="none" stroke="#ffcd38" stroke-width="11"/>
+  </g>
+  <circle cx="414" cy="308" r="38" fill="#075653"/><circle cx="414" cy="304" r="38" fill="#ffcd38"/>
+  <path fill="none" stroke="#06302f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="m397 305 12 12 22-26"/>
+</svg>

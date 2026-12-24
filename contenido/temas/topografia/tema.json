@@ -12,7 +12,7 @@
     {"slug": "gps", "en": "gps", "es": "GPS"},
     {"slug": "drone", "en": "drone", "es": "dron"},
     {"slug": "tape-measure", "en": "tape measure", "es": "cinta métrica"},
-    {"slug": "binoculars", "en": "binoculars", "es": "binoculares"},
+    {"slug": "satellite", "en": "satellite", "es": "satélite"},
     {"slug": "mountain", "en": "mountain", "es": "montaña"},
     {"slug": "river", "en": "river", "es": "río"},
     {"slug": "lake", "en": "lake", "es": "lago"},

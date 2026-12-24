@@ -6,6 +6,7 @@
   "modos": [
     { "id": "aprender", "nombre": "Aprender" },
     { "id": "jugar", "nombre": "Jugar" },
-    { "id": "solo-escuchar", "nombre": "Solo escuchar" }
+    { "id": "solo-escuchar", "nombre": "Solo escuchar" },
+    { "id": "repasar", "nombre": "Repasar" }
   ]
 }

@@ -35,10 +35,10 @@ Hoy se pierden al salir del resultado, y el repaso tiene reloj y corazones, así
 - Una palabra queda pendiente al fallarla en Jugar o Solo escuchar, o si el tiempo se acaba en ella. Se guarda en el celular, por tema.
 - Repasar se abre desde el resultado y desde la pantalla del tema (visible solo si hay pendientes, con la cantidad).
 - Sin reloj, sin corazones, sin estrellas. No se puede perder.
-- Cada palabra necesita **2 aciertos al primer intento** en ese repaso. Con el segundo sale de pendientes, y eso se guarda de inmediato.
-- Tras acertar una vez o fallar, la palabra vuelve después de otras 2 (o de las que queden, si son menos). Un fallo no borra el acierto anterior. Cada vez que vuelve, las fotos se sortean de nuevo.
-- La barra avanza con los aciertos reunidos: 2 por palabra. Un acierto en Jugar no quita pendientes.
-- *Por qué:* recordar algo varias veces, con una pausa en medio, lo fija mejor que verlo una vez. Un solo acierto entre 4 fotos puede ser suerte (1 de 4).
+- Cada palabra necesita **1 acierto al primer intento**, en ese repaso o en una partida posterior, para salir de pendientes. Se guarda al terminar; si el aprendiz sale antes, la lista queda como estaba.
+- Tras fallar, la palabra vuelve después de otras 2 (o de las que queden, si son menos), hasta acertarla al primer intento. Cada vez que vuelve, las fotos se sortean de nuevo.
+- La barra avanza con las palabras ya acertadas.
+- *Por qué:* recordar algo otra vez, con una pausa en medio, lo fija mejor que solo verlo. Un acierto entre 4 fotos puede ser suerte (1 de 4), pero si la palabra no quedó aprendida, volverá a la lista al fallarla en otra partida.
 
 ### [M2] Las fotos equivocadas se vuelven más difíciles
 Hoy salen al azar en todas las rondas.
