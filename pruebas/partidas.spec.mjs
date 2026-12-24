@@ -1,0 +1,149 @@
+// Palabra y foto: perder, quedarse sin tiempo, repasar, salir y toques torpes.
+import { TEMAS, abrirTema, acertar, empezar, expect, fallar, fotoDe, fotos, guardado, palabrasDe, pedida, test, vidas } from './ayuda.mjs';
+
+test.describe.configure({ mode: 'parallel' });
+const TEMA = TEMAS[0].id, OTRO = TEMAS[1], PALABRAS = palabrasDe(TEMA);
+const boton = (page, name) => page.getByRole('button', { name, exact: true });
+const reloj = page => page.locator('.pf-reloj');
+
+test('pierde los corazones, recarga y repasa hasta vaciar la lista', async ({ page }) => {
+  await abrirTema(page, TEMA);
+  await empezar(page);
+  const malas = [];
+  for (let i = 0; i < 3; i++) {
+    malas.push(await fallar(page, PALABRAS, i < 2));
+    await expect(vidas(page)).toHaveAttribute('aria-label', `${2 - i} de 3 corazones`);
+  }
+  await page.clock.runFor(2000);
+  await expect(page.getByRole('heading', { name: 'Se acabaron los corazones' })).toBeVisible();
+  await expect(page.locator('.repaso li')).toHaveCount(3);
+  expect((await guardado(page)).porRepasar[TEMA].sort()).toEqual([...malas].sort());
+
+  await page.reload();
+  await empezar(page, /^Repasar 3 palabras$/);
+  await expect(reloj(page)).toHaveCount(0);
+  const orden = [await fallar(page, PALABRAS)]; // vuelve después de las otras dos
+  for (let i = 0; i < 3; i++) orden.push(await acertar(page, PALABRAS));
+  expect(orden[3]).toBe(orden[0]);
+  expect(new Set(orden).size).toBe(3);
+  await expect(page.getByRole('heading', { name: '¡Repaso terminado!' })).toBeVisible();
+  await boton(page, 'Volver a este tema').tap();
+  await expect(page.getByRole('button', { name: /^Repasar/ })).toHaveCount(0);
+  expect((await guardado(page)).porRepasar[TEMA]).toEqual([]);
+});
+
+test('se acaba el tiempo: la palabra queda por repasar', async ({ page }) => {
+  await abrirTema(page, TEMA);
+  await empezar(page);
+  await acertar(page, PALABRAS);
+  const p = await pedida(page, PALABRAS);
+  await page.clock.runFor(121_000);
+  await expect(page.getByRole('heading', { name: 'Se acabó el tiempo' })).toBeVisible();
+  expect((await guardado(page)).porRepasar[TEMA]).toEqual([p.slug]);
+});
+
+test('un toque a una foto justo al acabarse el tiempo no abre otra cosa', async ({ page }) => {
+  await abrirTema(page, TEMA);
+  await empezar(page);
+  for (let i = 0; i < 3; i++) await acertar(page, PALABRAS);
+  const cajas = await Promise.all([0, 1, 2, 3].map(i => fotos(page).nth(i).boundingBox()));
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+  const [min, seg] = (await reloj(page).textContent()).split(':').map(Number);
+  await page.clock.runFor((min * 60 + seg - 2) * 1000);
+  const titulo = page.getByRole('heading', { name: 'Se acabó el tiempo' });
+  for (let i = 0; i < 20 && !await titulo.count(); i++) await page.clock.runFor(200);
+  await expect(titulo).toBeVisible();
+  for (const c of cajas) await page.touchscreen.tap(c.x + c.width / 2, c.y + c.height / 2);
+  await page.clock.runFor(100);
+  await expect(titulo).toBeVisible();
+});
+
+test('Solo escuchar: la palabra aparece al acertar y la opción se recuerda', async ({ page }) => {
+  await abrirTema(page, TEMA);
+  await page.getByRole('switch').tap();
+  await empezar(page);
+  await expect(reloj(page)).toHaveText(/^2:(30|29)$/);
+  await expect(page.locator('.pf-palabra')).toHaveText('Escucha la palabra');
+  // En la primera ronda hay dos fotos: si la primera no es, es la otra.
+  await page.clock.runFor(300);
+  await fotos(page).nth(0).tap();
+  if (await page.locator('.pf-aviso.pf-mal').count()) await fotos(page).nth(1).tap();
+  const escrita = await page.locator('.pf-palabra').textContent();
+  expect(PALABRAS.map(p => p.en)).toContain(escrita);
+  await page.reload();
+  await expect(page.getByRole('switch')).toBeChecked();
+});
+
+test('toques repetidos cuentan una sola vez', async ({ page }) => {
+  await abrirTema(page, TEMA);
+  await empezar(page);
+  const p = await pedida(page, PALABRAS), caja = await fotoDe(page, p.slug).boundingBox();
+  const tocar = () => page.touchscreen.tap(caja.x + caja.width / 2, caja.y + caja.height / 2);
+  for (let i = 0; i < 5; i++) await tocar();
+  const avance = page.getByRole('progressbar');
+  await expect(avance).toHaveAttribute('aria-valuenow', '1');
+  await expect(vidas(page)).toHaveAttribute('aria-label', '3 de 3 corazones');
+  await page.clock.runFor(1200);
+  // En la ronda siguiente, tres fallos seguidos de la misma palabra cuestan un solo corazón.
+  for (let i = 0; i < 2; i++) await acertar(page, PALABRAS);
+  const q = await pedida(page, PALABRAS);
+  const malas = page.locator(`.pf-op:not(:has(img[src$="/${q.slug}.jpg"]))`);
+  await malas.nth(0).tap();
+  await malas.nth(1).tap();
+  await malas.nth(2).tap({ force: true });
+  await expect(vidas(page)).toHaveAttribute('aria-label', '2 de 3 corazones');
+  await acertar(page, PALABRAS);
+  await expect(avance).toHaveAttribute('aria-valuenow', '4');
+});
+
+test('salir pausa el reloj; una partida abandonada no se guarda ni sigue corriendo', async ({ page }) => {
+  await page.goto('./');
+  await page.locator(`a.tema[href$="-${TEMA}"]`).tap();
+  await empezar(page);
+  await boton(page, 'Salir del juego').tap();
+  const antes = await reloj(page).textContent();
+  await page.clock.runFor(60_000);
+  await expect(reloj(page)).toHaveText(antes);
+  await boton(page, 'Seguir jugando').tap();
+  await acertar(page, PALABRAS);
+
+  await boton(page, 'Salir del juego').tap();
+  await page.goBack(); // Atrás del celular con la pregunta abierta
+  await expect(page.locator('.portada')).toBeVisible();
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await page.goForward();
+  await empezar(page);
+  await page.evaluate(h => { location.hash = h; }, `palabra-y-foto-${OTRO.id}`);
+  await expect(page.getByRole('heading', { name: OTRO.nombre })).toBeVisible();
+  await page.clock.runFor(130_000);
+  await expect(page.getByRole('heading', { name: OTRO.nombre })).toBeVisible();
+  expect(await guardado(page)).toBeNull();
+});
+
+test('en segundo plano el tiempo no corre', async ({ page }) => {
+  await abrirTema(page, TEMA);
+  await empezar(page);
+  const ocultar = si => page.evaluate(v => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => v });
+    document.dispatchEvent(new Event('visibilitychange'));
+  }, si);
+  await ocultar(true);
+  await page.clock.runFor(130_000);
+  await ocultar(false);
+  await expect(reloj(page)).toHaveText(/^(2:00|1:5\d)$/);
+  await acertar(page, PALABRAS);
+});
+
+for (const [nombre, viewport] of Object.entries({ 'celular pequeño': { width: 360, height: 640 }, 'celular acostado': { width: 740, height: 320 }, computador: { width: 900, height: 800 } })) {
+  test(`las 6 fotos caben en la pantalla: ${nombre}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await abrirTema(page, TEMA);
+    await empezar(page);
+    for (let i = 0; i < 7; i++) await acertar(page, PALABRAS);
+    await expect(fotos(page)).toHaveCount(6);
+    for (const f of await fotos(page).all()) {
+      await expect(f).toBeInViewport({ ratio: 0.99 });
+      expect((await f.boundingBox()).width).toBeGreaterThan(80);
+    }
+  });
+}

@@ -2,9 +2,9 @@
   {"id":"acciones","nombre":"Acciones diarias","grupo":"general","palabras":12,"fotos":12,"audios":12},
   {"id":"comida","nombre":"Comida y bebida","grupo":"general","palabras":12,"fotos":12,"audios":12},
   {"id":"casa","nombre":"Objetos de la casa","grupo":"general","palabras":12,"fotos":12,"audios":12},
-  {"id":"vial","nombre":"Infraestructura Vial","grupo":"programa","programa":"Construcción de Infraestructura Vial","ficha":"3638852","palabras":12,"fotos":12,"audios":12},
-  {"id":"mercadeo","nombre":"Mercadeo","grupo":"programa","programa":"Desarrollo de Procesos de Mercadeo","ficha":"3424272","palabras":12,"fotos":12,"audios":12},
-  {"id":"agricola","nombre":"Producción Agrícola","grupo":"programa","programa":"Gestión de la Producción Agrícola","ficha":"3423418","palabras":12,"fotos":12,"audios":12},
-  {"id":"ganaderia","nombre":"Sistemas Ganaderos","grupo":"programa","programa":"Gestión de Sistemas Ganaderos Sostenibles","ficha":"3499045","palabras":12,"fotos":12,"audios":12},
-  {"id":"topografia","nombre":"Topografía","grupo":"programa","programa":"Levantamientos Topográficos y Georreferenciación","ficha":"3555802","palabras":12,"fotos":12,"audios":12}
+  {"id":"vial","nombre":"Infraestructura Vial","grupo":"programa","programa":"Construcción de Infraestructura Vial","palabras":12,"fotos":12,"audios":12},
+  {"id":"mercadeo","nombre":"Mercadeo","grupo":"programa","programa":"Desarrollo de Procesos de Mercadeo","palabras":12,"fotos":12,"audios":12},
+  {"id":"agricola","nombre":"Producción Agrícola","grupo":"programa","programa":"Gestión de la Producción Agrícola","palabras":12,"fotos":12,"audios":12},
+  {"id":"ganaderia","nombre":"Sistemas Ganaderos","grupo":"programa","programa":"Gestión de Sistemas Ganaderos Sostenibles","palabras":12,"fotos":12,"audios":12},
+  {"id":"topografia","nombre":"Topografía","grupo":"programa","programa":"Levantamientos Topográficos y Georreferenciación","palabras":12,"fotos":12,"audios":12}
 ]

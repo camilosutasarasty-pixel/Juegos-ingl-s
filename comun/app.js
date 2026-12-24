@@ -297,7 +297,9 @@ async function abrirCreditos(vigente) {
       el('section', { class: 'fuentes' }, el('h2', {}, 'Voces y letras'),
         el('p', {}, 'Las palabras se grabaron con ', enlaceFuera('https://huggingface.co/hexgrad/Kokoro-82M', 'Kokoro'),
           ', una voz hecha por computador. Licencia: ', enlaceFuera('https://www.apache.org/licenses/LICENSE-2.0', 'Apache 2.0'), '.'),
-        el('p', {}, 'Las letras son Grandstander y Atkinson Hyperlegible. Licencia: ', enlaceFuera('https://openfontlicense.org/', 'SIL Open Font License 1.1'), '.')))),
+        el('p', {}, 'Las letras son Grandstander y Atkinson Hyperlegible. Licencia: ', enlaceFuera('https://openfontlicense.org/', 'SIL Open Font License 1.1'), '.')),
+      el('section', {}, el('h2', {}, 'Sobre esta página'),
+        el('p', {}, 'La hizo un instructor para practicar inglés. No es una página oficial del SENA.')))),
   'Créditos');
 }
 

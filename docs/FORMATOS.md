@@ -122,7 +122,7 @@ export function montar(contenedor, contexto) { /* … */ return function desmont
 ```
 type Palabra  = { slug, en, es, foto: url, audio: url }
 type Tema     = { id, nombre, grupo, programa?, ficha?, portada, words: Palabra[] }
-type TemaIndice = { id, nombre, grupo, programa?, ficha?, palabras: number, fotos: number, audios: number }
+type TemaIndice = { id, nombre, grupo, programa?, palabras: number, fotos: number, audios: number }
 type Recursos = {
   total: number,
   hechas(): number,                    // fotos terminadas, bien o mal
