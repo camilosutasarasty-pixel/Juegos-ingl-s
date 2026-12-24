@@ -1,10 +1,9 @@
 // Revisa que todo el contenido esté completo. Uso: npm run validar
-import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { NOMBRE_VALIDO, rutasRepetidas } from '../comun/rutas.js';
 import { RAIZ, calcularIndices, carpetas, leerJson } from './generar.mjs';
 
-const MIN_PALABRAS = 12, MAX_FOTO = 80, MAX_PORTADA = 30, MAX_AUDIO = 40; // tamaños en KB
+const MIN_PALABRAS = 12, MAX_FOTO = 80, MAX_PORTADA = 12, MAX_AUDIO = 40; // tamaños en KB
 const LICENCIAS = /^(CC BY(-SA)? [1-4]\.\d|CC0( 1\.0)?|Dominio público)$/; // sin NC ni ND: las fotos se recortan
 const problemas = [];
 const mal = m => problemas.push(m);
@@ -23,7 +22,7 @@ function claves(ruta, obj, permitidas) {
 function medio(ruta, tipo, maxKB) { // existe, es de verdad del tipo que dice y no pesa de más
   if (!existsSync(RAIZ + ruta)) return mal(`Falta ${ruta}.`);
   const b = buffer(ruta);
-  const ok = tipo === 'jpg' ? b[0] === 0xff && b[1] === 0xd8
+  const ok = tipo === 'svg' ? /^<svg [^>]*viewBox="0 0 640 280"/.test(b) && /<\/svg>\s*$/.test(b)
     : tipo === 'webp' ? b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP'
     : b.toString('latin1', 0, 3) === 'ID3' || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0);
   if (!ok) mal(`${ruta} está dañado o no es ${tipo}.`);
@@ -36,7 +35,7 @@ function revisarTema(id) {
   const base = `contenido/temas/${id}`, ruta = `${base}/tema.json`;
   if (!NOMBRE_VALIDO.test(id)) mal(`La carpeta ${base} solo puede tener minúsculas sin tilde, números y guiones.`);
   const t = leerJson(ruta), creditos = leerJson(`${base}/creditos.json`);
-  claves(ruta, t, ['id', 'nombre', 'nombreEn', 'grupo', 'programa', 'programaEn', 'ficha', 'portada', 'words']);
+  claves(ruta, t, ['id', 'nombre', 'nombreEn', 'grupo', 'programa', 'programaEn', 'ficha', 'words']);
   if (t.id !== id) mal(`${ruta}: "id" debe ser "${id}", igual que la carpeta.`);
   for (const k of ['nombre', 'nombreEn']) if (!lleno(t[k])) mal(`${ruta}: falta "${k}".`);
   if (t.grupo === 'programa') {
@@ -50,7 +49,7 @@ function revisarTema(id) {
   if (!Array.isArray(t.words)) return mal(`${ruta}: falta la lista "words".`);
   if (t.words.length < MIN_PALABRAS) mal(`El tema ${id} tiene ${t.words.length} palabras; el mínimo es ${MIN_PALABRAS}.`);
 
-  const esperados = new Set(['tema.json', 'creditos.json', 'portada.jpg'].map(a => `${base}/${a}`));
+  const esperados = new Set(['tema.json', 'creditos.json', 'portada.svg'].map(a => `${base}/${a}`));
   const vistos = { slug: new Set(), en: new Set(), es: new Set() };
   for (const w of t.words) {
     claves(`${ruta}, palabra "${w.en}"`, w, ['slug', 'en', 'es']);
@@ -74,13 +73,9 @@ function revisarTema(id) {
   for (const s of Object.keys(creditos)) if (!vistos.slug.has(s)) mal(`Sobra el crédito "${s}" en el tema ${id}: esa palabra no existe.`);
   for (const a of archivos(base)) if (!esperados.has(a)) mal(`Sobra el archivo ${a}.`);
 
-  if (!vistos.slug.has(t.portada)) return mal(`${ruta}: "portada" debe ser el "slug" de una de sus palabras.`);
-  const portada = `${base}/portada.jpg`, origen = `${base}/img/${t.portada}.webp`;
-  medio(portada, 'jpg', MAX_PORTADA);
-  if (existsSync(RAIZ + portada) && existsSync(RAIZ + origen)) {
-    const huella = createHash('sha256').update(buffer(origen)).digest('hex');
-    if (!buffer(portada).includes('origen:' + huella)) mal(`${portada} no corresponde a la foto actual. Ejecuta: python3 herramientas/portadas.py ${id}`);
-  }
+  const portada = `${base}/portada.svg`;
+  medio(portada, 'svg', MAX_PORTADA);
+  if (existsSync(RAIZ + portada) && /<(text|image|filter|script|style|foreignObject)\b|href=/.test(buffer(portada))) mal(`${portada} es solo un dibujo: sin texto, imágenes, filtros ni enlaces.`);
 }
 
 function revisarJuego(id) {

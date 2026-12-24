@@ -3,7 +3,6 @@
   "nombre": "Objetos de la casa",
   "nombreEn": "Around the house",
   "grupo": "general",
-  "portada": "bed",
   "words": [
     {"slug": "bed", "en": "bed", "es": "cama"},
     {"slug": "couch", "en": "couch", "es": "sofá"},

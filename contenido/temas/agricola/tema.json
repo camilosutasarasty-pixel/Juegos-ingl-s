@@ -6,7 +6,6 @@
   "programa": "Gestión de la Producción Agrícola",
   "programaEn": "Crop Production Management",
   "ficha": "3423418",
-  "portada": "tractor",
   "words": [
     {"slug": "soil", "en": "soil", "es": "suelo"},
     {"slug": "seeds", "en": "seeds", "es": "semillas"},

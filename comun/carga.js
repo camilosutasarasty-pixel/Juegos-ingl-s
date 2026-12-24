@@ -2,7 +2,7 @@
 import { el } from './ui.js';
 
 const carpeta = temaId => `contenido/temas/${temaId}/`;
-export const rutaPortada = temaId => carpeta(temaId) + 'portada.jpg';
+export const rutaPortada = temaId => carpeta(temaId) + 'portada.svg';
 
 /** Pide un archivo. Falla si no llega en `ms` o si llegó una página de error (wifi con registro). */
 async function pedir(url, leer, ms = 20000, corte = new AbortController()) {

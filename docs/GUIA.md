@@ -72,6 +72,12 @@ Abre Claude con este repositorio, copia un mensaje y cambia lo que está entre c
 **Cambiar una foto**
 > En el tema [Sistemas Ganaderos], la foto de [calf] no se entiende porque [parece una vaca adulta]. Busca una más clara con licencia libre.
 
+**Cambiar el dibujo de un tema**
+> El dibujo de la tarjeta del tema [Mercadeo] debe mostrar [una tienda con clientes]. Que siga el mismo estilo de los demás.
+
+**Cambiar los colores**
+> Cambia los colores de la página por estos: [#022F40, #38AECC, #0090C1, #183446, #046E8F]. Cambia también los dibujos y revisa que todo se lea bien.
+
 **Corregir una palabra**
 > En el tema [Mercadeo], la traducción de [pie chart] debe ser [diagrama de torta]. Revisa también que el audio diga bien la palabra.
 

@@ -6,7 +6,6 @@
   "programa": "Gestión de Sistemas Ganaderos Sostenibles",
   "programaEn": "Sustainable Livestock Systems Management",
   "ficha": "3499045",
-  "portada": "cow",
   "words": [
     {"slug": "cow", "en": "cow", "es": "vaca"},
     {"slug": "calf", "en": "calf", "es": "ternero"},

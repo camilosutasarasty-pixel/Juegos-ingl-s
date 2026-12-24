@@ -19,9 +19,10 @@ juegos/
 contenido/
   indice.json              generado, no editar a mano
   temas/<tema>/tema.json                                               vocabulario-*
-  temas/<tema>/creditos.json  img/<slug>.webp  portada.jpg             fotos
+  temas/<tema>/creditos.json  img/<slug>.webp                          fotos
+  temas/<tema>/portada.svg dibujo de la tarjeta del tema               disenador
   temas/<tema>/audio/<slug>.mp3                                        audio
-herramientas/              generar.mjs, validar.mjs, portadas.py       arquitecto
+herramientas/              generar.mjs, validar.mjs, audio.py          arquitecto
 pruebas/                   *.spec.mjs de Playwright                    probador
 ```
 
@@ -43,14 +44,12 @@ pruebas/                   *.spec.mjs de Playwright                    probador
   "programa": "Gestión de Sistemas Ganaderos Sostenibles",
   "programaEn": "Sustainable Livestock Systems Management",
   "ficha": "3499045",
-  "portada": "cow",
   "words": [ {"slug": "cow", "en": "cow", "es": "vaca"} ]
 }
 ```
 
 - `grupo`: `"general"` o `"programa"`. Solo los de programa llevan `programa`, `programaEn` y `ficha` (texto de 7 números). Varios temas pueden ser del mismo programa: repiten los mismos textos en `programa` y `programaEn`.
 - `nombreEn` y `programaEn`: el nombre en inglés natural de EE. UU. Son obligatorios (`validar` lo revisa) y `generar` los copia al índice. `programa` en español sigue siendo lo que identifica al programa.
-- `portada`: `slug` de la palabra cuya foto representa el tema.
 - La meta es 20 palabras; el mínimo es 12. Dentro del tema no se repiten `slug`, `en` ni `es`. `en` en minúsculas (salvo siglas, como `GPS`) e inglés de EE. UU.; `es` natural en Colombia.
 - Acciones: verbos en infinitivo sin "to" (`eat`, no `to eat` ni `eating`), y el español también en infinitivo (`comer`). Lo pidió el instructor.
 
@@ -62,7 +61,7 @@ pruebas/                   *.spec.mjs de Playwright                    probador
 
 - Licencias permitidas: `CC BY x.x`, `CC BY-SA x.x`, `CC0`, `Dominio público`. No NC ni ND. `title` puede estar vacío; `src` es el código de la foto en su fuente y es opcional.
 
-Archivos: foto cuadrada 480×480 en WebP, calidad cercana a 76, máximo 80 KB. Audio MP3, máximo 40 KB (los actuales: Kokoro, voz `af_bella`, inglés de EE. UU., licencia Apache 2.0; "gps" se grabó como letras). `portada.jpg` sigue en JPG: se crea con `python3 herramientas/portadas.py <tema>`; repítelo si cambia esa foto.
+Archivos: foto cuadrada 480×480 en WebP, calidad cercana a 76, máximo 80 KB. Audio MP3, máximo 40 KB (los actuales: Kokoro, voz `af_bella`, inglés de EE. UU., licencia Apache 2.0; "gps" se grabó como letras). `portada.svg`: dibujo de 640×280, máximo 12 KB, sin texto, imágenes ni filtros; cómo hacerlo está en `ESTILO.md`.
 
 ## 3. Juego
 
@@ -133,7 +132,7 @@ export function montar(contenedor, contexto) { /* … */ return function desmont
 ### `carga.js`
 ```
 type Palabra  = { slug, en, es, foto: url, audio: url }
-type Tema     = { id, nombre, nombreEn, grupo, programa?, programaEn?, ficha?, portada, words: Palabra[] }
+type Tema     = { id, nombre, nombreEn, grupo, programa?, programaEn?, ficha?, words: Palabra[] }
 type TemaIndice = { id, nombre, nombreEn, grupo, programa?, programaEn?, palabras: number, fotos: number, audios: number }
 type Recursos = {
   total: number,
@@ -218,7 +217,7 @@ Quien lea `porRepasar` ignora los `slug` que ya no estén en el tema; `segunTurn
 ## 6. Estilos
 
 - `comun/estilo.css` define variables, etiquetas básicas y estas clases, que cualquier juego puede usar: `.ancho .pantalla .fija .franja .cuerpo .btn .btn.fuerte .redondo .redondo.oir .enlace .ico .sr .marco .sinfoto .estrellas .insignia .bi .eleccion .interruptor .rio .repaso .acciones`, y `dialog`. También las clases de la portada y los créditos.
-- Variables: `--rio --hondo --tinta --sol --flor --blanco --titulo --texto`.
+- Variables: `--tinta --noche --hondo --rio --cielo --blanco --espuma --niebla --sol --acierto --error --titulo --texto`. Qué significa cada una está en `ESTILO.md`; ningún juego escribe colores propios.
 - Los tamaños de letra van en `rem`, no en `px`: con la letra al doble nada se corta ni se monta. Lo que lleva texto usa altura mínima, no fija.
 - `juego.css`: todos los selectores empiezan por `.juego-<id>` y los `@keyframes` por `<id>-`. Solo está cargado mientras se juega. No cambia las clases comunes fuera del juego.
 - `app.js` carga `juego.css` antes de llamar a `montar`.
@@ -226,6 +225,6 @@ Quien lea `porRepasar` ignora los `slug` que ya no estén en el tema; `segunTurn
 
 ## 7. Qué se descarga y cuándo
 
-1. Portada: página, `comun/`, los dos `indice.json` (anunciados en `index.html` para que lleguen pronto), y las `portada.jpg` y `portada.svg` que se ven (`loading="lazy"`).
+1. Portada: página, `comun/`, los dos `indice.json` (anunciados en `index.html` para que lleguen pronto), y las `portada.svg` que se ven (`loading="lazy"`).
 2. Al abrir un juego: `juego.js`, `juego.css`, y el `tema.json`, las fotos y los audios de ese tema, 3 palabras a la vez. Primero van las de la próxima partida. Se puede jugar desde que hay 4 listas; el resto sigue llegando y sirve también para las fotos equivocadas.
 3. Al abrir créditos: los `creditos.json` y sus fotos, con `loading="lazy"`.

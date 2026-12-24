@@ -3,7 +3,6 @@
   "nombre": "Acciones diarias",
   "nombreEn": "Daily actions",
   "grupo": "general",
-  "portada": "read",
   "words": [
     {"slug": "eat", "en": "eat", "es": "comer"},
     {"slug": "drink", "en": "drink", "es": "beber"},
@@ -24,6 +23,6 @@
     {"slug": "paint", "en": "paint", "es": "pintar"},
     {"slug": "fish", "en": "fish", "es": "pescar"},
     {"slug": "call", "en": "call", "es": "llamar"},
-    {"slug": "ride", "en": "ride", "es": "montar en bicicleta"}
+    {"slug": "ride-a-bike", "en": "ride a bike", "es": "montar en bicicleta"}
   ]
 }

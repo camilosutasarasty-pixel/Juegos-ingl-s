@@ -6,7 +6,6 @@
   "programa": "Construcción de Infraestructura Vial",
   "programaEn": "Road Infrastructure Construction",
   "ficha": "3638852",
-  "portada": "excavator",
   "words": [
     {"slug": "bulldozer", "en": "bulldozer", "es": "buldócer"},
     {"slug": "excavator", "en": "excavator", "es": "excavadora"},

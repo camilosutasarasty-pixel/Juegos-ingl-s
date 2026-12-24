@@ -6,7 +6,6 @@
   "programa": "Levantamientos Topográficos y Georreferenciación",
   "programaEn": "Land Surveying and Georeferencing",
   "ficha": "3555802",
-  "portada": "compass",
   "words": [
     {"slug": "surveyor", "en": "surveyor", "es": "topógrafo"},
     {"slug": "map", "en": "map", "es": "mapa"},

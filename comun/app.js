@@ -136,7 +136,7 @@ function seccionNota([en, es]) {
 
 function seccionMiPrograma(mio) {
   return el('section', { class: 'grupo' }, el('div', { class: 'miprograma' },
-    imagen(mio.foto, { width: 52, height: 52 }),
+    imagen(mio.foto, { width: 60, height: 60 }),
     el('p', {}, bi(['You study ', el('b', {}, mio.nombreEn)], `Estudias ${mio.nombre}`)),
     el('button', { class: 'enlace', type: 'button', 'aria-label': 'Cambiar de programa', on: () => {
       poner(portada({ cambiando: true }));
@@ -152,7 +152,7 @@ function seccionElegir(mio) {
         poner(portada());
         pantalla.querySelector('.miprograma .enlace').focus();
         ui.anunciar(`Elegiste ${p.nombre}.`);
-      } }, imagen(p.foto, { width: 52, height: 52 }), bi(p.nombreEn, p.nombre), icono('i-si'))))));
+      } }, imagen(p.foto, { width: 60, height: 60 }), bi(p.nombreEn, p.nombre), icono('i-si'))))));
 }
 
 function seccionJuegos(juegos) {
@@ -181,13 +181,12 @@ function seccionesTemas(juego) {
 
 function cartaTema(juego, tema) {
   const nombre = nombreRuta(juego.id, tema.id);
-  return el('li', { style: 'display:flex;flex-direction:column' },
-    el('a', { class: 'tema', href: '#' + nombre, style: 'height:auto;flex:1' },
-      el('span', { class: 'foto' }, imagen(rutaPortada(tema.id), { loading: 'lazy', width: 280, height: 280 })),
-      el('span', { class: 'pie' }, el('b', {}, bi(tema.nombreEn, tema.nombre)), el('span', { class: 'logros' },
-        ui.estrellas(progreso.estrellas(juego.id, tema.id)), progreso.ganoDificil(juego.id, tema.id) && ui.insigniaDificil()))),
-    el('button', { class: 'enlace', type: 'button', style: 'align-self:center;margin-top:5px',
-      'aria-label': `Copiar enlace de ${tema.nombre}`, on: e => copiarEnlace(nombre, tema, e.currentTarget) }, bi('Copy link', 'Copiar enlace')));
+  return el('li', {},
+    el('a', { class: 'tema', href: '#' + nombre }, imagen(rutaPortada(tema.id), { loading: 'lazy', width: 640, height: 280 }),
+      el('b', {}, bi(tema.nombreEn, tema.nombre)),
+      el('span', { class: 'logros' }, ui.estrellas(progreso.estrellas(juego.id, tema.id)), progreso.ganoDificil(juego.id, tema.id) && ui.insigniaDificil())),
+    el('button', { class: 'enlace', type: 'button', 'aria-label': `Copiar enlace de ${tema.nombre}`,
+      on: e => copiarEnlace(nombre, tema, e.currentTarget) }, bi('Copy link', 'Copiar enlace')));
 }
 
 function pantallaJuego(juego) {

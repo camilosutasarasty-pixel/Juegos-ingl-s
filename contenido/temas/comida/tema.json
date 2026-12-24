@@ -3,7 +3,6 @@
   "nombre": "Comida y bebida",
   "nombreEn": "Food and drinks",
   "grupo": "general",
-  "portada": "bread",
   "words": [
     {"slug": "bread", "en": "bread", "es": "pan"},
     {"slug": "rice", "en": "rice", "es": "arroz"},
