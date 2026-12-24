@@ -7,7 +7,7 @@ Río turquesa, sabana amarilla, fucsia de acento, pinturas rupestres y delfín r
 Texto blanco solo sobre rio, hondo, tinta o flor. Texto tinta sobre blanco o sol. Nunca flor ni blanco como texto sobre sol. El error nunca se marca solo con color: lleva icono y palabra.
 
 ## Letras
-`--titulo` Grandstander, siempre 800: títulos, botones y la palabra en inglés. `--texto` Atkinson Hyperlegible 400 y 700: lo demás, 17px. Mínimo 13px. Sin mayúsculas sostenidas, sin espaciado entre letras, sin emojis: se usa `icono()`.
+`--titulo` Grandstander, siempre 800: títulos, botones y la palabra en inglés. `--texto` Atkinson Hyperlegible 400 y 700: lo demás, 17px. Mínimo 13px. En el CSS se escriben en `rem` (16px = 1rem) para que crezcan con la letra del celular. Sin mayúsculas sostenidas, sin espaciado entre letras, sin emojis: se usa `icono()`.
 En `index.html`: `<link rel="preload" href="comun/letras/grandstander-800.woff2" as="font" type="font/woff2" crossorigin>` y lo mismo con `atkinson-400.woff2`; `<meta name="theme-color" content="#ffcd38">`.
 
 ## Base de la página

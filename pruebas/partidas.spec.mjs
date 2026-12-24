@@ -1,5 +1,5 @@
 // Palabra y foto: perder, quedarse sin tiempo, repasar, salir y toques torpes.
-import { TEMAS, abrirTema, acertar, empezar, expect, fallar, fotoDe, fotos, guardado, palabrasDe, pedida, test, vidas } from './ayuda.mjs';
+import { CLAVE, TEMAS, abrirTema, acertar, empezar, expect, fallar, fotoDe, fotos, guardado, palabrasDe, pedida, test, vidas } from './ayuda.mjs';
 
 test.describe.configure({ mode: 'parallel' });
 const TEMA = TEMAS[0].id, OTRO = TEMAS[1], PALABRAS = palabrasDe(TEMA);
@@ -14,7 +14,7 @@ test('pierde los corazones, recarga y repasa hasta vaciar la lista', async ({ pa
     malas.push(await fallar(page, PALABRAS, i < 2));
     await expect(vidas(page)).toHaveAttribute('aria-label', `${2 - i} de 3 corazones`);
   }
-  await page.clock.runFor(2000);
+  await page.clock.runFor(2700);
   await expect(page.getByRole('heading', { name: 'Se acabaron los corazones' })).toBeVisible();
   await expect(page.locator('.repaso li')).toHaveCount(3);
   expect((await guardado(page)).porRepasar[TEMA].sort()).toEqual([...malas].sort());
@@ -27,6 +27,7 @@ test('pierde los corazones, recarga y repasa hasta vaciar la lista', async ({ pa
   expect(orden[3]).toBe(orden[0]);
   expect(new Set(orden).size).toBe(3);
   await expect(page.getByRole('heading', { name: '¡Repaso terminado!' })).toBeVisible();
+  await page.clock.runFor(700); // el resultado ignora los toques del primer medio segundo
   await boton(page, 'Volver a este tema').tap();
   await expect(page.getByRole('button', { name: /^Repasar/ })).toHaveCount(0);
   expect((await guardado(page)).porRepasar[TEMA]).toEqual([]);
@@ -60,7 +61,7 @@ test('un toque a una foto justo al acabarse el tiempo no abre otra cosa', async 
 
 test('Solo escuchar: la palabra aparece al acertar y la opción se recuerda', async ({ page }) => {
   await abrirTema(page, TEMA);
-  await page.getByRole('switch').tap();
+  await page.getByRole('switch', { name: /^Solo escuchar/ }).tap();
   await empezar(page);
   await expect(reloj(page)).toHaveText(/^2:(30|29)$/);
   await expect(page.locator('.pf-palabra')).toHaveText('Escucha la palabra');
@@ -71,7 +72,60 @@ test('Solo escuchar: la palabra aparece al acertar y la opción se recuerda', as
   const escrita = await page.locator('.pf-palabra').textContent();
   expect(PALABRAS.map(p => p.en)).toContain(escrita);
   await page.reload();
-  await expect(page.getByRole('switch')).toBeChecked();
+  await expect(page.getByRole('switch', { name: /^Solo escuchar/ })).toBeChecked();
+  await expect(page.getByRole('switch', { name: /^Sin reloj/ })).not.toBeChecked();
+});
+
+test('Sin reloj: no hay reloj ni límite; corazones y estrellas siguen igual, y se recuerda', async ({ page }) => {
+  // Datos guardados antes de que existiera la opción.
+  await page.addInitScript(k => { if (!localStorage.getItem(k)) localStorage.setItem(k, '{"programa":null,"soloEscuchar":false,"estrellas":{},"porRepasar":{}}'); }, CLAVE);
+  await abrirTema(page, TEMA);
+  const opcion = page.getByRole('switch', { name: /^Sin reloj/ });
+  await expect(opcion).not.toBeChecked();
+  await opcion.tap();
+  await empezar(page);
+  await expect(reloj(page)).toHaveCount(0);
+  await page.clock.runFor(400_000);
+  await fallar(page, PALABRAS);
+  await expect(vidas(page)).toHaveAttribute('aria-label', '2 de 3 corazones');
+  for (let i = 0; i < 11; i++) await acertar(page, PALABRAS);
+  await expect(page.getByRole('heading', { name: '¡Muy bien!' })).toBeVisible();
+  await expect(page.locator('.pf-podio')).toContainText('Terminaste las 12 palabras.');
+  expect((await guardado(page)).estrellas[`palabra-y-foto-${TEMA}`]).toBe(2);
+  await page.reload();
+  await expect(opcion).toBeChecked();
+});
+
+test('atajos del teclado: solo con el foco en el juego y sin teclas combinadas', async ({ page }) => {
+  await abrirTema(page, TEMA);
+  await empezar(page);
+  await page.clock.runFor(300);
+  const tocadas = page.locator('.pf-op[aria-disabled]');
+  await page.keyboard.press('Shift+1');
+  await page.keyboard.press('Control+1');
+  await page.locator('.saltar').focus();
+  await page.keyboard.press('1');
+  await expect(tocadas).toHaveCount(0);
+  await fotos(page).first().focus();
+  await page.keyboard.press('1');
+  await expect(tocadas).toHaveCount(1);
+});
+
+test('Aprender con teclado: el foco no se pierde en ninguna tarjeta', async ({ page }) => {
+  await abrirTema(page, TEMA);
+  await boton(page, 'Aprender').tap();
+  await expect(page.locator('.pf-cuenta')).toHaveText('1 de 12');
+  const conFoco = () => page.evaluate(() => { const a = document.activeElement; return a !== document.body && !a.closest('[inert]') && !a.disabled; });
+  await boton(page, 'Siguiente').focus();
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press('Enter');
+    expect(await conFoco()).toBe(true);
+    await page.clock.runFor(100);
+    if (i === 1) await expect(page.locator('p.sr[role="status"]')).toHaveText(`${PALABRAS[2].es}. 3 de 12`);
+    if (i < 11) await expect(page.locator('.pf-cuenta')).toHaveText(`${i + 2} de 12`);
+  }
+  for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowLeft');
+  expect(await conFoco()).toBe(true);
 });
 
 test('toques repetidos cuentan una sola vez', async ({ page }) => {
@@ -87,7 +141,7 @@ test('toques repetidos cuentan una sola vez', async ({ page }) => {
   // En la ronda siguiente, tres fallos seguidos de la misma palabra cuestan un solo corazón.
   for (let i = 0; i < 2; i++) await acertar(page, PALABRAS);
   const q = await pedida(page, PALABRAS);
-  const malas = page.locator(`.pf-op:not(:has(img[src$="/${q.slug}.jpg"]))`);
+  const malas = page.locator(`.pf-op:not(:has(img[src$="/${q.slug}.webp"]))`);
   await malas.nth(0).tap();
   await malas.nth(1).tap();
   await malas.nth(2).tap({ force: true });

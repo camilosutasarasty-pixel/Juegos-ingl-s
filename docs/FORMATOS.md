@@ -19,7 +19,7 @@ juegos/
 contenido/
   indice.json              generado, no editar a mano
   temas/<tema>/tema.json                                               vocabulario-*
-  temas/<tema>/creditos.json  img/<slug>.jpg  portada.jpg              fotos
+  temas/<tema>/creditos.json  img/<slug>.webp  portada.jpg             fotos
   temas/<tema>/audio/<slug>.mp3                                        audio
 herramientas/              generar.mjs, validar.mjs, portadas.py       arquitecto
 pruebas/                   *.spec.mjs de Playwright                    probador
@@ -59,7 +59,7 @@ pruebas/                   *.spec.mjs de Playwright                    probador
 
 - Licencias permitidas: `CC BY x.x`, `CC BY-SA x.x`, `CC0`, `Dominio público`. No NC ni ND. `title` puede estar vacío; `src` es el código de la foto en su fuente y es opcional.
 
-Archivos: foto cuadrada 480×480 JPG, máximo 120 KB. Audio MP3, máximo 40 KB (los actuales: Kokoro, voz `af_bella`, inglés de EE. UU., licencia Apache 2.0; "gps" se grabó como letras). `portada.jpg` se crea con `python3 herramientas/portadas.py <tema>`; repítelo si cambia esa foto.
+Archivos: foto cuadrada 480×480 en WebP, calidad cercana a 76, máximo 80 KB. Audio MP3, máximo 40 KB (los actuales: Kokoro, voz `af_bella`, inglés de EE. UU., licencia Apache 2.0; "gps" se grabó como letras). `portada.jpg` sigue en JPG: se crea con `python3 herramientas/portadas.py <tema>`; repítelo si cambia esa foto.
 
 ## 3. Juego
 
@@ -78,6 +78,8 @@ Archivos: foto cuadrada 480×480 JPG, máximo 120 KB. Audio MP3, máximo 40 KB (
 - Un tema sirve para un juego si tiene al menos `necesita.palabras` palabras y, si se piden, esa cantidad de fotos y de audios.
 - `modos` es informativo. El juego muestra y maneja sus propios modos.
 - Un juego futuro que necesite otro contenido (frases, diálogos) agrega un dato opcional a `tema.json` y a `necesita`. Ese cambio lo hace el arquitecto aquí, en `generar` y en `validar`; los juegos existentes no cambian.
+
+Un juego nuevo también agrega en `PARTIDAS`, dentro de `pruebas/ayuda.mjs`, cómo se juega una partida completa sin fallar. Sin eso, `npm run probar` falla: esa función se usa con todos los temas compatibles.
 
 ### Lo que exporta `juego.js`
 
@@ -98,7 +100,7 @@ export function montar(contenedor, contexto) { /* … */ return function desmont
 |---|---|
 | `ficha` | la `ficha.json` del juego |
 | `tema` | `Tema` (ver `carga.js`) |
-| `recursos` | `Recursos` del tema; las fotos ya empezaron a cargar |
+| `recursos` | `Recursos` del tema; las fotos y audios ya empezaron a cargar, de a pocos |
 | `audio.desbloquear()` | llamarla dentro del toque que inicia la partida |
 | `audio.decir(palabra, {alFallar})` | dice una palabra del tema |
 | `audio.callar()`, `audio.acierto()` | detener; dos notas de acierto |
@@ -106,6 +108,7 @@ export function montar(contenedor, contexto) { /* … */ return function desmont
 | `progreso.porRepasar()` | `slug[]` del tema, sin importar el juego |
 | `progreso.registrarPartida({estrellas, falladas, aciertos})` | guarda el resultado |
 | `progreso.soloEscuchar()`, `progreso.ponerSoloEscuchar(si)` | la preferencia del aprendiz |
+| `progreso.sinReloj()`, `progreso.ponerSinReloj(si)` | el aprendiz prefiere jugar sin límite de tiempo; todo juego con reloj la respeta |
 | `ir.inicio()` | portada |
 | `ir.juego()` | temas de este juego |
 | `ui` | todo lo que exporta `ui.js` |
@@ -125,17 +128,21 @@ type Tema     = { id, nombre, grupo, programa?, ficha?, portada, words: Palabra[
 type TemaIndice = { id, nombre, grupo, programa?, palabras: number, fotos: number, audios: number }
 type Recursos = {
   total: number,
-  hechas(): number,                    // fotos terminadas, bien o mal
-  listo(alAvanzar?: () => void): Promise<void>,  // nunca falla; vuelve a pedir lo que faltó
-  completo(): boolean,                 // todas las fotos cargadas
-  hayFoto(p: Palabra): boolean,
-  foto(p: Palabra, alt: string): HTMLElement, // siempre la misma <img> ya cargada; si falló, <span class="sinfoto"> con p.es
+  orden: Palabra[],                    // el orden de descarga, distinto en cada visita
+  lista(p: Palabra): boolean,          // su foto y su audio ya llegaron o ya fallaron
+  hayFoto(p: Palabra): boolean,        // la foto llegó bien
+  alLlegar(f: () => void): () => void, // llama a f cada vez que algo llega o falla; devuelve cómo dejar de escuchar
+  pedir(primero?: Palabra[]): void,    // vuelve a pedir lo que falló, sin quitar lo que ya está listo
+  adelantar(palabras: Palabra[]): void,   // las pone de primeras en la fila
+  reintentar(primero?: Palabra[]): void,  // para "Intentar de nuevo": corta lo que no avanza y empieza otra vez
+  foto(p: Palabra, alt: string): HTMLElement, // siempre la misma <img>; si falló, <span class="sinfoto"> con p.es
   sonido(p: Palabra): string           // dirección en memoria o, si no ha llegado, p.audio
 }
 ```
 - `cargarIndices() → Promise<{temas: TemaIndice[], juegos: Ficha[]}>`; falla si no hay conexión.
 - `cargarTema(id) → Promise<Tema>`; lee solo `tema.json` y agrega `foto` y `audio` como rutas relativas a la página.
-- `prepararRecursos(tema) → Recursos`; empieza a cargar las fotos y audios de ese tema y de ninguno más. Espera máxima: 20 s fotos, 8 s audios. Guarda el resultado mientras la página esté abierta.
+- `prepararRecursos(tema) → Recursos`; empieza a cargar las fotos y audios de ese tema y de ninguno más, en una fila de 3 palabras a la vez (foto y audio juntos). Cada archivo se espera 15 s; si no llega, cuenta como fallado. Guarda el resultado mientras la página esté abierta.
+- Un juego muestra solo palabras con `lista(p)`: así nunca queda un recuadro vacío. No espera a que llegue todo el tema.
 - `cargarCreditos() → Promise<{tema: TemaIndice, slug, foto: url, author, url, title, license}[]>`; solo al abrir los créditos.
 - `rutaPortada(temaId) → url`
 - `sirve(ficha: Ficha, tema: TemaIndice) → boolean`
@@ -149,13 +156,14 @@ type Recursos = {
 ### `progreso.js`
 Clave de `localStorage`: `juegos-ingles-v1`.
 ```json
-{ "programa": null, "soloEscuchar": false,
+{ "programa": null, "soloEscuchar": false, "sinReloj": false,
   "estrellas": {"palabra-y-foto-ganaderia": 2}, "porRepasar": {"ganaderia": ["cow"]} }
 ```
-Si no existe, está dañada o el navegador no deja guardar, se usan estos valores vacíos y la página sigue; cada dato se revisa por separado. Si el formato cambia, la clave pasa a `v2` y se copian los datos.
+Si no existe, está dañada o el navegador no deja guardar, se usan estos valores vacíos y la página sigue; cada dato se revisa por separado. Un dato nuevo que pueda faltar (como `sinReloj`) no cambia la clave. Si el formato cambia, la clave pasa a `v2` y se copian los datos.
 
 - `programa() → string|null`, `ponerPrograma(p: string|null)`; vale `"general"` o el texto `programa` de un tema. Si ese programa ya no existe, la portada lo trata como `null`.
 - `soloEscuchar() → boolean`, `ponerSoloEscuchar(si: boolean)`
+- `sinReloj() → boolean`, `ponerSinReloj(si: boolean)`
 - `estrellas(juegoId, temaId) → 0|1|2|3`
 - `porRepasar(temaId) → string[]`, la más reciente primero
 - `registrarPartida(juegoId, temaId, {estrellas?: number, falladas?: string[], aciertos?: string[]})`; una vez, al terminar (gane o pierda). Conserva el mejor número de estrellas. Suma `falladas` a las por repasar y quita `aciertos`, que son las acertadas al primer intento. Si una palabra viene en las dos listas, cuenta como fallada. Un repaso no envía `estrellas`.
@@ -196,12 +204,13 @@ Quien lea `porRepasar` ignora los `slug` que ya no estén en el tema.
 
 - `comun/estilo.css` define variables, etiquetas básicas y estas clases, que cualquier juego puede usar: `.ancho .pantalla .fija .franja .cuerpo .btn .btn.fuerte .redondo .redondo.oir .enlace .ico .sr .marco .sinfoto .estrellas .interruptor .rio .repaso .acciones`, y `dialog`. También las clases de la portada y los créditos.
 - Variables: `--rio --hondo --tinta --sol --flor --blanco --titulo --texto`.
+- Los tamaños de letra van en `rem`, no en `px`: con la letra al doble nada se corta ni se monta. Lo que lleva texto usa altura mínima, no fija.
 - `juego.css`: todos los selectores empiezan por `.juego-<id>` y los `@keyframes` por `<id>-`. Solo está cargado mientras se juega. No cambia las clases comunes fuera del juego.
 - `app.js` carga `juego.css` antes de llamar a `montar`.
 - `<main id="pantalla">` es el único `main`; dentro va el `contenedor` de cada juego, con altura completa.
 
 ## 7. Qué se descarga y cuándo
 
-1. Portada: página, `comun/`, los dos `indice.json`, y las `portada.jpg` y `portada.svg` que se ven (`loading="lazy"`).
-2. Al abrir un juego: `juego.js`, `juego.css`, y el `tema.json`, las fotos y los audios de ese tema.
+1. Portada: página, `comun/`, los dos `indice.json` (anunciados en `index.html` para que lleguen pronto), y las `portada.jpg` y `portada.svg` que se ven (`loading="lazy"`).
+2. Al abrir un juego: `juego.js`, `juego.css`, y el `tema.json`, las fotos y los audios de ese tema, 3 palabras a la vez. Se puede jugar desde que hay 4 listas; el resto sigue llegando.
 3. Al abrir créditos: los `creditos.json` y sus fotos, con `loading="lazy"`.

@@ -29,7 +29,7 @@ Lee antes `CLAUDE.md` y las secciones 1 y 2 de `docs/FORMATOS.md`. No se toca `j
 ```
 contenido/temas/<tema>/
   tema.json            formato en docs/FORMATOS.md
-  img/<slug>.jpg       480×480, máximo 120 KB
+  img/<slug>.webp      480×480, calidad 76, máximo 80 KB
   creditos.json        un crédito por palabra
   audio/<slug>.mp3     máximo 40 KB
   portada.jpg          la crea portadas.py
@@ -41,6 +41,8 @@ contenido/temas/<tema>/
 - Una sola cosa evidente, clara a 150 px. Dentro del tema, ninguna foto sirve para dos palabras.
 - Personas adultas y anónimas. Sin logo del SENA, marcas dominantes ni textos que delaten la respuesta.
 - Mira cada foto con tus propios ojos antes y después de recortarla. La etiqueta del banco se equivoca.
+
+Ya recortada en cuadro, se guarda con Pillow desde la foto original, no desde otra ya comprimida: `foto.convert('RGB').resize((480, 480), Image.LANCZOS).save(ruta, 'WEBP', quality=76, method=6)`.
 
 **Dónde buscarlas: Open Images.** Funciona aunque la red esté restringida, y trae autor y licencia (CC BY 2.0).
 1. Clases: `https://storage.googleapis.com/openimages/v7/oidv7-class-descriptions.csv` (código y nombre).

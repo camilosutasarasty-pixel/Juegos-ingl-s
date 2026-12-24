@@ -25,7 +25,7 @@ export function calcularIndices() {
     const con = (dir, ext) => t.words.filter(w => existsSync(`${RAIZ}${base}${dir}/${w.slug}.${ext}`)).length;
     return {
       id: t.id, nombre: t.nombre, grupo: t.grupo, programa: t.programa,
-      palabras: t.words.length, fotos: con('img', 'jpg'), audios: con('audio', 'mp3'),
+      palabras: t.words.length, fotos: con('img', 'webp'), audios: con('audio', 'mp3'),
     };
   }).sort((a, b) => (a.grupo === 'programa') - (b.grupo === 'programa') || porNombre(a, b));
   const juegos = carpetas('juegos').map(c => {

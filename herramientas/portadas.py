@@ -10,7 +10,7 @@ TEMAS = Path(__file__).resolve().parent.parent / 'contenido' / 'temas'
 for nombre in sys.argv[1:] or sorted(p.name for p in TEMAS.iterdir() if p.is_dir()):
     carpeta = TEMAS / nombre
     slug = json.loads((carpeta / 'tema.json').read_text(encoding='utf-8'))['portada']
-    datos = (carpeta / 'img' / f'{slug}.jpg').read_bytes()
+    datos = (carpeta / 'img' / f'{slug}.webp').read_bytes()
     foto = Image.open(io.BytesIO(datos)).convert('RGB').resize((280, 280), Image.LANCZOS)
     salida = carpeta / 'portada.jpg'
     foto.save(salida, quality=68, optimize=True, progressive=True,

@@ -14,6 +14,7 @@ https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/
 3. Toca **Jugar**: 12 rondas, 2 minutos y 3 corazones.
 4. Al final ve sus estrellas. Si falló palabras, toca **Repasar**, sin reloj ni corazones.
 5. Cuando ya le vaya bien, activa **Solo escuchar**: oye la palabra, pero no la ve escrita.
+6. Si el tiempo lo afana, activa **Sin reloj**: juega sin límite, con los mismos corazones y estrellas.
 
 Si no suena, que suba el volumen, quite el modo silencio y toque el altavoz.
 

@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { NOMBRE_VALIDO, rutasRepetidas } from '../comun/rutas.js';
 import { RAIZ, calcularIndices, carpetas, leerJson } from './generar.mjs';
 
-const MIN_PALABRAS = 12, MAX_FOTO = 120, MAX_PORTADA = 30, MAX_AUDIO = 40; // tamaños en KB
+const MIN_PALABRAS = 12, MAX_FOTO = 80, MAX_PORTADA = 30, MAX_AUDIO = 40; // tamaños en KB
 const LICENCIAS = /^(CC BY(-SA)? [1-4]\.\d|CC0( 1\.0)?|Dominio público)$/; // sin NC ni ND: las fotos se recortan
 const problemas = [];
 const mal = m => problemas.push(m);
@@ -24,6 +24,7 @@ function medio(ruta, tipo, maxKB) { // existe, es de verdad del tipo que dice y 
   if (!existsSync(RAIZ + ruta)) return mal(`Falta ${ruta}.`);
   const b = buffer(ruta);
   const ok = tipo === 'jpg' ? b[0] === 0xff && b[1] === 0xd8
+    : tipo === 'webp' ? b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP'
     : b.toString('latin1', 0, 3) === 'ID3' || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0);
   if (!ok) mal(`${ruta} está dañado o no es ${tipo}.`);
   if (b.length > maxKB * 1024) mal(`${ruta} pesa ${Math.ceil(b.length / 1024)} KB; el máximo es ${maxKB} KB.`);
@@ -54,9 +55,9 @@ function revisarTema(id) {
       else vistos[k].add(w[k].toLowerCase());
     }
     if (!NOMBRE_VALIDO.test(w.slug)) { mal(`${ruta}: "${w.slug}" solo puede tener minúsculas sin tilde, números y guiones.`); continue; }
-    const foto = `${base}/img/${w.slug}.jpg`, audio = `${base}/audio/${w.slug}.mp3`;
+    const foto = `${base}/img/${w.slug}.webp`, audio = `${base}/audio/${w.slug}.mp3`;
     esperados.add(foto).add(audio);
-    medio(foto, 'jpg', MAX_FOTO);
+    medio(foto, 'webp', MAX_FOTO);
     medio(audio, 'mp3', MAX_AUDIO);
     const c = Object.hasOwn(creditos, w.slug) && creditos[w.slug];
     if (!c) { mal(`La foto "${w.slug}" del tema ${id} no tiene crédito.`); continue; }
@@ -69,7 +70,7 @@ function revisarTema(id) {
   for (const a of archivos(base)) if (!esperados.has(a)) mal(`Sobra el archivo ${a}.`);
 
   if (!vistos.slug.has(t.portada)) return mal(`${ruta}: "portada" debe ser el "slug" de una de sus palabras.`);
-  const portada = `${base}/portada.jpg`, origen = `${base}/img/${t.portada}.jpg`;
+  const portada = `${base}/portada.jpg`, origen = `${base}/img/${t.portada}.webp`;
   medio(portada, 'jpg', MAX_PORTADA);
   if (existsSync(RAIZ + portada) && existsSync(RAIZ + origen)) {
     const huella = createHash('sha256').update(buffer(origen)).digest('hex');

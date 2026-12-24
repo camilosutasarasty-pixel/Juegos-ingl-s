@@ -5,60 +5,67 @@
 .juego-palabra-y-foto .pf-mosaico img{width:100%;height:100%;object-fit:cover}
 @media(min-width:640px){.juego-palabra-y-foto .pf-mosaico{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:639px){.juego-palabra-y-foto .pf-mosaico span:nth-child(n+7){display:none}}
-.juego-palabra-y-foto .pf-opciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.juego-palabra-y-foto .pf-opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8rem,50% - 7px)),1fr));gap:14px}
 .juego-palabra-y-foto .pf-opciones .btn{min-height:64px;padding-inline:12px}
 .juego-palabra-y-foto .pf-opciones .pf-ancha{grid-column:1/-1;min-height:56px}
 
-/* aprender: ocupa justo una pantalla */
-.juego-palabra-y-foto .pf-cuenta{margin-left:auto;font:800 20px/1 var(--titulo);padding-top:4px;white-space:nowrap}
+/* aprender: ocupa justo una pantalla; con letra grande, cada tarjeta se desplaza */
+.juego-palabra-y-foto .pf-aprender .franja .ancho{flex-wrap:wrap}
+.juego-palabra-y-foto .pf-aprender .franja h1{flex:1 1 7rem}
+.juego-palabra-y-foto .pf-cuenta{margin-left:auto;font:800 1.25rem/1 var(--titulo);padding-top:4px;white-space:nowrap}
 .juego-palabra-y-foto .pf-carril{flex:1;min-height:0;margin:0;padding:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .juego-palabra-y-foto .pf-carril::-webkit-scrollbar{display:none}
-.juego-palabra-y-foto .pf-carril>li{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;list-style:none;container-type:size;overflow:hidden}
-.juego-palabra-y-foto .pf-tarjeta{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 16px 8px}
-.juego-palabra-y-foto .pf-tarjeta .marco{width:min(100%,460px,100cqh - 176px);flex:none}
+.juego-palabra-y-foto .pf-carril>li{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;list-style:none;container-type:size;overflow:hidden auto}
+.juego-palabra-y-foto .pf-carril>li:focus-visible{outline-offset:-4px;box-shadow:none}
+.juego-palabra-y-foto .pf-tarjeta{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 16px 8px}
+.juego-palabra-y-foto .pf-tarjeta .marco{width:min(100%,460px,max(130px,100cqh - 11rem));flex:none}
 .juego-palabra-y-foto .pf-dicho{display:flex;align-items:center;gap:14px;max-width:100%}
-.juego-palabra-y-foto .pf-dicho strong{display:block;font:800 clamp(30px,9.4cqw,52px)/1.05 var(--titulo);overflow-wrap:break-word}
-.juego-palabra-y-foto .pf-dicho em{display:block;font-style:normal;font-size:20px;line-height:1.25;margin-top:2px}
+.juego-palabra-y-foto .pf-dicho strong{display:block;font:800 clamp(min(1.875rem,11cqw),9.4cqw,3.25rem)/1.05 var(--titulo);overflow-wrap:break-word}
+.juego-palabra-y-foto .pf-dicho em{display:block;font-style:normal;font-size:1.25rem;line-height:1.25;margin-top:2px}
 .juego-palabra-y-foto .pf-dicho .redondo{width:64px;height:64px}
 .juego-palabra-y-foto .pf-dicho .ico{width:32px;height:32px}
 @container (min-aspect-ratio:5/4){
   .juego-palabra-y-foto .pf-tarjeta{flex-direction:row;gap:36px}
-  .juego-palabra-y-foto .pf-tarjeta .marco{width:min(48%,500px,100cqh - 32px)}
-  .juego-palabra-y-foto .pf-dicho strong{font-size:clamp(30px,5.6cqw,64px)}
+  .juego-palabra-y-foto .pf-tarjeta .marco{width:min(48%,500px,max(130px,100cqh - 32px))}
+  .juego-palabra-y-foto .pf-dicho strong{font-size:clamp(1.875rem,5.6cqw,4rem)}
 }
 .juego-palabra-y-foto .pf-fin{text-align:center}
-.juego-palabra-y-foto .pf-fin h2{font-size:34px}
+.juego-palabra-y-foto .pf-fin h2{font-size:2.125rem}
 .juego-palabra-y-foto .pf-fin .delfin{width:min(240px,60%)}
-.juego-palabra-y-foto .pf-mando{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-block:8px 20px;max-width:560px}
+.juego-palabra-y-foto .pf-mando{flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8rem,50% - 7px)),1fr));gap:14px;padding-block:8px 20px;max-width:560px}
 .juego-palabra-y-foto .pf-mando .btn{padding-inline:12px}
+@media(max-width:340px){.juego-palabra-y-foto .pf-mando .btn{padding-inline:6px;gap:4px}}
 .juego-palabra-y-foto .pf-mando .btn:disabled{visibility:hidden}
 
 /* jugar y repasar */
-.juego-palabra-y-foto .pf-jugar .franja .ancho{gap:12px;min-height:64px;padding-block:8px}
-.juego-palabra-y-foto .pf-reloj{font:800 24px/1 var(--titulo);font-variant-numeric:tabular-nums;padding:9px 8px 5px;border-radius:12px;min-width:62px;text-align:center}
+.juego-palabra-y-foto .pf-jugar .franja .ancho{flex-wrap:wrap;gap:12px;min-height:64px;padding-block:8px}
+.juego-palabra-y-foto .pf-reloj{font:800 1.5rem/1 var(--titulo);font-variant-numeric:tabular-nums;padding:9px 8px 5px;border-radius:12px;min-width:62px;text-align:center}
 .juego-palabra-y-foto .pf-reloj.pf-poco{background:var(--flor);color:var(--blanco)}
-.juego-palabra-y-foto .pf-modo{font:800 22px/1 var(--titulo);padding-top:4px}
-.juego-palabra-y-foto .pf-repasando .franja .rio{margin-left:18px}
+.juego-palabra-y-foto .pf-modo{font:800 1.375rem/1 var(--titulo);padding-top:4px}
+.juego-palabra-y-foto .pf-jugar .franja .rio{flex:1 1 30px}
+.juego-palabra-y-foto .pf-sinreloj .franja .rio{margin-left:18px}
 .juego-palabra-y-foto .pf-vidas{display:flex;gap:3px;flex:none}
 .juego-palabra-y-foto .pf-vidas .ico{width:27px;height:27px;fill:var(--flor);stroke:var(--tinta);stroke-width:1.8}
 .juego-palabra-y-foto .pf-vidas .pf-gastada{fill:none;stroke-dasharray:3 2.4}
-.juego-palabra-y-foto .pf-jugada{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 14px 14px}
+.juego-palabra-y-foto .pf-jugada{flex:1;min-height:0;overflow:hidden auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 14px 14px}
 .juego-palabra-y-foto .pf-pildora{flex:none;display:flex;align-items:center;gap:8px;width:100%;max-width:520px;min-height:64px;padding:8px;border-radius:32px;background:var(--blanco);color:var(--tinta)}
-.juego-palabra-y-foto .pf-palabra{flex:1;text-align:center;font:800 32px/1.05 var(--titulo);padding:5px 48px 0 0;overflow-wrap:break-word}
-.juego-palabra-y-foto .pf-palabra.pf-larga{font-size:25px;padding-right:12px}
-.juego-palabra-y-foto .pf-palabra.pf-oculta{font:700 18px/1.2 var(--texto);padding-top:0}
+.juego-palabra-y-foto .pf-palabra{flex:1;text-align:center;font:800 min(2rem,11.5vw)/1.05 var(--titulo);padding:5px max(0px,208px - 10rem) 0 0;overflow-wrap:break-word}
+.juego-palabra-y-foto .pf-palabra.pf-larga{font-size:min(1.5625rem,9.5vw);padding-right:max(0px,172px - 10rem)}
+.juego-palabra-y-foto .pf-palabra.pf-oculta{font:700 1.125rem/1.2 var(--texto);padding-top:0}
 .juego-palabra-y-foto .pf-llama{animation:palabra-y-foto-llama 1s infinite}
 @keyframes palabra-y-foto-llama{50%{transform:scale(1.12)}}
-.juego-palabra-y-foto .pf-aviso{flex:none;height:46px;margin:0;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:16px;font-weight:700;font-size:15px;line-height:1.25;max-width:100%}
+/* reserva el espacio del aviso más largo, también con letra grande: así las fotos no se mueven al fallar */
+.juego-palabra-y-foto .pf-aviso{flex:none;min-height:max(46px,4.2rem - 21.2px);margin:0;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:16px;font-weight:700;font-size:.9375rem;line-height:1.25;max-width:100%}
 .juego-palabra-y-foto .pf-aviso .ico{width:20px;height:20px}
 .juego-palabra-y-foto .pf-aviso.pf-bien{background:var(--sol);color:var(--tinta)}
 .juego-palabra-y-foto .pf-aviso.pf-mal{background:var(--blanco);color:var(--tinta)}
-.juego-palabra-y-foto .pf-fotos{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:repeat(var(--c,2),var(--l,120px));grid-auto-rows:var(--l,120px);gap:12px;place-content:center}
+.juego-palabra-y-foto .pf-fotos{flex:1 0 0px;min-height:0;width:100%;display:grid;grid-template-columns:repeat(var(--c,2),var(--l,120px));grid-auto-rows:var(--l,120px);gap:12px;place-content:center}
 .juego-palabra-y-foto .pf-fotos:focus{outline:none;box-shadow:none}
 .juego-palabra-y-foto .pf-op{position:relative;border:4px solid var(--blanco);border-radius:24px;overflow:hidden;background:var(--hondo);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;animation:palabra-y-foto-llega .22s backwards}
 @keyframes palabra-y-foto-llega{from{transform:scale(.9);opacity:0}}
 .juego-palabra-y-foto .pf-op img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.juego-palabra-y-foto .pf-n{display:none;position:absolute;left:8px;top:8px;width:26px;height:26px;border-radius:13px;background:var(--blanco);color:var(--tinta);font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.juego-palabra-y-foto .pf-op .sinfoto{font-size:min(1.125rem,var(--l)/6)}
+.juego-palabra-y-foto .pf-n{display:none;position:absolute;left:8px;top:8px;width:1.75em;height:1.75em;border-radius:1em;background:var(--blanco);color:var(--tinta);font-weight:700;font-size:.9375rem;line-height:1.75em;text-align:center}
 @media(hover:hover) and (pointer:fine){.juego-palabra-y-foto .pf-n{display:block}.juego-palabra-y-foto .pf-op:not([aria-disabled]):hover{border-color:var(--sol)}}
 .juego-palabra-y-foto .pf-sello{position:absolute;inset:0;margin:auto;width:46%;height:46%;max-width:110px;max-height:110px;border-radius:50%;padding:9%}
 .juego-palabra-y-foto .pf-op.pf-si{border-color:var(--sol);border-width:8px}
@@ -68,15 +75,16 @@
 .juego-palabra-y-foto .pf-no .pf-sello{background:var(--blanco);color:var(--flor)}
 .juego-palabra-y-foto .pf-op.pf-aparte{border-color:var(--tinta);cursor:default}
 .juego-palabra-y-foto .pf-op.pf-marcada{border-color:var(--sol);border-width:8px}
-.juego-palabra-y-foto .pf-tocala{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);padding:7px 12px 3px;border-radius:14px;background:var(--sol);color:var(--tinta);font:800 18px/1.1 var(--titulo)}
+.juego-palabra-y-foto .pf-tocala{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);padding:7px 12px 3px;border-radius:14px;background:var(--sol);color:var(--tinta);font:800 min(1.125rem,24px)/1.1 var(--titulo)}
 .juego-palabra-y-foto .pf-si .pf-tocala{display:none}
 @keyframes palabra-y-foto-sello{from{transform:scale(.4)}}
 @keyframes palabra-y-foto-tiembla{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-.juego-palabra-y-foto .pf-carga{flex:1;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:16px}
-.juego-palabra-y-foto .pf-carga h2{font-size:28px}
+.juego-palabra-y-foto .pf-carga{flex:1;min-height:0;overflow-y:auto;display:grid;place-content:safe center;justify-items:center;gap:16px;text-align:center;padding:16px}
+.juego-palabra-y-foto .pf-carga h2{font-size:1.75rem}
+.juego-palabra-y-foto .pf-carga .delfin{width:150px}
 .juego-palabra-y-foto .pf-carga .rio{flex:none;width:min(280px,76vw);margin:0;background:var(--hondo)}
 @media(max-height:520px){
-  .juego-palabra-y-foto .pf-jugada{gap:4px;padding-block:6px}.juego-palabra-y-foto .pf-pildora{min-height:50px;padding:2px 6px}.juego-palabra-y-foto .pf-aviso{height:40px}
+  .juego-palabra-y-foto .pf-jugada{gap:4px;padding-block:6px}.juego-palabra-y-foto .pf-pildora{min-height:50px;padding:2px 6px}.juego-palabra-y-foto .pf-aviso{min-height:max(40px,4.2rem - 27.2px)}
   .juego-palabra-y-foto .pf-jugar .franja .ancho{min-height:54px;padding-block:3px}
 }
 
@@ -86,10 +94,10 @@
 .juego-palabra-y-foto .pf-podio .estrellas .ico{width:74px;height:74px;stroke-width:1.1}
 .juego-palabra-y-foto .pf-podio .estrellas .ico:nth-child(2){width:94px;height:94px;margin-top:-8px}
 .juego-palabra-y-foto .pf-podio .estrellas .ico.si{fill:var(--flor)}
-.juego-palabra-y-foto .pf-podio h1{font-size:clamp(32px,9vw,46px)}
-.juego-palabra-y-foto .pf-podio p{font-size:18px;margin-top:6px}
+.juego-palabra-y-foto .pf-podio h1{font-size:clamp(2rem,9vw,2.875rem)}
+.juego-palabra-y-foto .pf-podio p{font-size:1.125rem;margin-top:6px}
 .juego-palabra-y-foto .pf-podio .delfin{width:170px;margin:0 auto 6px;display:block}
 .juego-palabra-y-foto .pf-limpio .pf-podio{min-height:min(56vh,440px);display:flex;align-items:center}
 .juego-palabra-y-foto .pf-limpio .delfin{width:min(260px,60vw)}
-.juego-palabra-y-foto .pf-resultado h2{font-size:25px;margin-bottom:12px}
+.juego-palabra-y-foto .pf-resultado h2{font-size:1.5625rem;margin-bottom:12px}
 

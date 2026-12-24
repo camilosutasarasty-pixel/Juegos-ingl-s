@@ -12,6 +12,7 @@ function leer() {
   return {
     programa: typeof g.programa === 'string' && g.programa ? g.programa : null,
     soloEscuchar: g.soloEscuchar === true,
+    sinReloj: g.sinReloj === true, // no está en los datos guardados antes de esta opción
     estrellas: Object.fromEntries(Object.entries(objeto(g.estrellas)).map(([k, n]) => [k, limpiarEstrellas(n)])),
     porRepasar: Object.fromEntries(Object.entries(objeto(g.porRepasar)).map(([k, l]) => [k, textos(l)])),
   };
@@ -29,6 +30,8 @@ export const programa = () => datos.programa;
 export function ponerPrograma(p) { datos.programa = p || null; guardar(); }
 export const soloEscuchar = () => datos.soloEscuchar;
 export function ponerSoloEscuchar(si) { datos.soloEscuchar = !!si; guardar(); }
+export const sinReloj = () => datos.sinReloj;
+export function ponerSinReloj(si) { datos.sinReloj = !!si; guardar(); }
 export const estrellas = (juegoId, temaId) => limpiarEstrellas(datos.estrellas[clave(juegoId, temaId)]);
 export const porRepasar = temaId => textos(datos.porRepasar[temaId]);
 
@@ -46,4 +49,6 @@ export const progresoDe = (juegoId, temaId) => ({
   registrarPartida: partida => registrarPartida(juegoId, temaId, partida),
   soloEscuchar,
   ponerSoloEscuchar,
+  sinReloj,
+  ponerSinReloj,
 });

@@ -42,5 +42,5 @@ El dueño es instructor de inglés y no programa. Háblale en español, sin tér
 ## Dónde leer más
 - `docs/FORMATOS.md`: formatos y contrato de los juegos. Manda sobre los demás.
 - `docs/ESTILO.md`: diseño. `docs/pedagogia/`: reglas de cada juego y cuál sigue.
-- `docs/GUIA.md`: guía del instructor. Actualízala si cambia lo que él ve.
+- `docs/GUIA.md`: guía del instructor. Actualízala si cambia lo que ve quien enseña.
 - Para agregar un tema o un juego usa `.claude/skills/nuevo-tema` o `.claude/skills/nuevo-juego`.

@@ -21,7 +21,7 @@ Lee antes `CLAUDE.md`, `docs/FORMATOS.md` (sobre todo las secciones 3 a 6), `doc
 | 2 | `arquitecto`, solo si hace falta contenido o un formato nuevo | Dato opcional en `docs/FORMATOS.md`, `generar.mjs` y `validar.mjs` |
 | 3 | `vocabulario-*` y luego `revisor-ingles` y `audio`, solo si hay contenido nuevo | Los datos que falten en cada tema |
 | 4 | `programador-juegos` y `disenador`, a la vez | `ficha.json`, `juego.js` y `juego.css`; `portada.svg` |
-| 5 | `probador` | Pruebas en `pruebas/` y partidas completas |
+| 5 | `probador` | Cómo se juega en `PARTIDAS` (`pruebas/ayuda.mjs`), sus pruebas en `pruebas/` y partidas completas |
 | 6 | `accesibilidad`, `rendimiento`, `revisor-ingles` (textos) y `privacidad`, a la vez | Revisan y reportan |
 | 7 | `programador-juegos`, y otra vez quien encontró la falla | Corrige y se vuelve a revisar |
 | 8 | `documentador` | Actualiza `docs/GUIA.md` |
@@ -36,6 +36,7 @@ juegos/<id>/
   juego.css      todo empieza por .juego-<id>; los @keyframes, por <id>-
   portada.svg    640×360, menos de 15 KB, sin texto
 docs/pedagogia/<id>.md
+pruebas/ayuda.mjs   agrega en PARTIDAS cómo se juega una partida completa
 ```
 Usa `juegos/palabra-y-foto/` como ejemplo, sin copiar su mecánica ni importar sus archivos.
 
@@ -44,7 +45,8 @@ Lo que más se olvida:
 - `audio.desbloquear()` va dentro del toque que inicia la partida: sin eso el iPhone no suena.
 - `desmontar` detiene relojes y todo lo que escucha en `document` o `window`.
 - Ningún texto ni regla depende de un tema.
-- El juego sigue aunque falle una foto o un audio.
+- Solo se usan palabras con `recursos.lista(p)`; el juego sigue aunque falle una foto o un audio.
+- Si hay reloj, respeta `progreso.sinReloj()`. Las letras van en `rem`.
 - `registrarPartida` se llama una sola vez, al terminar.
 
 Cuando haya dos juegos, la portada muestra los juegos y los temas pasan a la pantalla de cada uno. `comun/app.js` ya lo hace; con el segundo juego, compruébalo y revisa las pruebas y la guía que supongan uno solo.
@@ -61,6 +63,7 @@ Si hay que grabar palabras: `python3 herramientas/audio.py <tema>`, que genera l
 - [ ] `validar` y `probar` terminan sin errores, con pruebas del juego nuevo y las anteriores.
 - [ ] Se jugó completo a 360 px de ancho: ganar, perder, salir a la mitad, botón Atrás, enlace directo y sin conexión.
 - [ ] Funciona con todos los temas compatibles, no solo con uno.
+- [ ] `PARTIDAS` en `pruebas/ayuda.mjs` tiene el juego nuevo: sin eso falla una prueba por cada tema.
 - [ ] Se puede jugar con teclado y con lector de pantalla.
 - [ ] No cambió ningún archivo de otro juego.
 - [ ] Los revisores aprobaron después de las correcciones.

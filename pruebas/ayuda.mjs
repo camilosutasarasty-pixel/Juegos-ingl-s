@@ -38,7 +38,7 @@ const boton = (page, name) => page.getByRole('button', { name, exact: true });
 
 export const fotos = page => page.locator('.pf-op');
 export const vidas = page => page.locator('.pf-vidas');
-export const fotoDe = (page, slug) => page.locator(`.pf-op:has(img[src$="/${slug}.jpg"])`);
+export const fotoDe = (page, slug) => page.locator(`.pf-op:has(img[src$="/${slug}.webp"])`);
 export const guardado = page => page.evaluate(k => JSON.parse(localStorage.getItem(k)), CLAVE);
 
 export async function abrirTema(page, tema) {
@@ -67,7 +67,7 @@ export async function acertar(page, palabras) {
 /** Un fallo y, si quedan corazones, el acierto que deja seguir. */
 export async function fallar(page, palabras, seguir = true) {
   const p = await pedida(page, palabras);
-  await page.locator(`.pf-op:not(:has(img[src$="/${p.slug}.jpg"]))`).first().tap();
+  await page.locator(`.pf-op:not(:has(img[src$="/${p.slug}.webp"]))`).first().tap();
   await expect(page.locator('.pf-aviso.pf-mal')).toBeVisible();
   if (seguir) await acertar(page, palabras);
   return p.slug;
