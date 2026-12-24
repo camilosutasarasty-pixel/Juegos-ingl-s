@@ -1,0 +1,67 @@
+{
+ "id": "topografia",
+ "nombre": "Topografía",
+ "grupo": "programa",
+ "words": [
+  {
+   "slug": "surveyor",
+   "en": "surveyor",
+   "es": "topógrafo"
+  },
+  {
+   "slug": "map",
+   "en": "map",
+   "es": "mapa"
+  },
+  {
+   "slug": "compass",
+   "en": "compass",
+   "es": "brújula"
+  },
+  {
+   "slug": "gps",
+   "en": "gps",
+   "es": "GPS"
+  },
+  {
+   "slug": "drone",
+   "en": "drone",
+   "es": "dron"
+  },
+  {
+   "slug": "tape-measure",
+   "en": "tape measure",
+   "es": "cinta métrica"
+  },
+  {
+   "slug": "binoculars",
+   "en": "binoculars",
+   "es": "binoculares"
+  },
+  {
+   "slug": "mountain",
+   "en": "mountain",
+   "es": "montaña"
+  },
+  {
+   "slug": "river",
+   "en": "river",
+   "es": "río"
+  },
+  {
+   "slug": "lake",
+   "en": "lake",
+   "es": "lago"
+  },
+  {
+   "slug": "island",
+   "en": "island",
+   "es": "isla"
+  },
+  {
+   "slug": "waterfall",
+   "en": "waterfall",
+   "es": "cascada"
+  }
+ ]
+}
