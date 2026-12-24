@@ -31,7 +31,7 @@ pruebas/                   *.spec.mjs de Playwright                    probador
 
 - Módulos ES sin compilar ni librerías. Todas las rutas son relativas. El sitio no pide nada a otros dominios (las letras van en `comun/letras/`, no en Google Fonts).
 - Carpetas, `id` y `slug`: minúsculas sin tilde, números y guiones simples (`rice-field`).
-- Comandos: `npm run generar` (después de cambiar un tema o una ficha), `npm run validar`, `npm run probar`.
+- Comandos: `npm run generar` (después de cualquier cambio), `npm run validar`, `npm run probar`.
 - Agregar un tema = una carpeta en `contenido/temas/`. Agregar un juego = una carpeta en `juegos/`. Agregar una lección = una carpeta en `lecciones/`. Luego `generar` y `validar`. Nada más se toca.
 
 ## 2. Tema
@@ -246,6 +246,7 @@ Quien lea `porRepasar` ignora los `slug` que ya no estén en el tema; `segunTurn
 
 ## 7. Qué se descarga y cuándo
 
+0. Siempre: `version.json` (3 KB, sin guardar en el navegador). `generar` lo escribe junto con `comun/version.js`; la versión cambia cuando cambia cualquier archivo de la página, salvo fotos y audios. Si el celular tiene otra, `comun/actualizar.js` vuelve a pedir los archivos (solo bajan los que cambiaron) y recarga una vez en el mismo enlace, nunca en medio de una ronda. Por eso hay que correr `npm run generar` después de cualquier cambio, también de código; `validar` avisa si se olvidó. Una foto o un audio cambiados con el mismo nombre pueden tardar unos 10 minutos en verse.
 1. Portada: página, `comun/`, los tres `indice.json` (anunciados en `index.html` para que lleguen pronto), y las `portada.svg` que se ven (`loading="lazy"`).
 2. Al abrir un juego: `juego.js`, `juego.css`, y el `tema.json`, las fotos y los audios de ese tema, 3 palabras a la vez. Primero van las de la próxima partida. Se puede jugar desde que hay 4 listas; el resto sigue llegando y sirve también para las fotos equivocadas.
 3. Al abrir una lección: su `leccion.js`, `leccion.css` y `frases.json`; sus imágenes con `loading="lazy"` y cada audio al tocarlo.

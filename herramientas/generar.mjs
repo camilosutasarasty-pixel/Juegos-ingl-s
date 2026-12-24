@@ -1,5 +1,7 @@
-// Escribe contenido/indice.json, juegos/indice.json y lecciones/indice.json a partir de las carpetas.
+// Escribe contenido/indice.json, juegos/indice.json y lecciones/indice.json a partir de las carpetas,
+// y version.json con comun/version.js, que cambian cuando cambia la página: así cada celular sabe que debe actualizarse.
 // Uso: npm run generar
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -17,7 +19,16 @@ export const carpetas = ruta => !existsSync(RAIZ + ruta) ? [] : readdirSync(RAIZ
 const texto = lista => !lista.length ? '[]\n' : '[\n' + lista.map(x => '  ' + JSON.stringify(x)).join(',\n') + '\n]\n';
 const porNombre = (a, b) => a.nombre.localeCompare(b.nombre, 'es') || (a.id < b.id ? -1 : 1);
 
-/** Devuelve { 'contenido/indice.json': texto, 'juegos/indice.json': texto, 'lecciones/indice.json': texto } */
+/** Los archivos que forman la página, sin fotos ni audios. Son los que un celular vuelve a pedir cuando hay cambios. */
+function archivosDeLaPagina() {
+  const de = (dir, tipo) => readdirSync(RAIZ + dir).filter(a => tipo.test(a)).sort().map(a => `${dir}/${a}`);
+  return ['index.html', ...de('comun', /\.(js|css)$/),
+    ...carpetas('juegos').flatMap(c => de(`juegos/${c}`, /\.(js|css)$/)),
+    ...carpetas('lecciones').flatMap(c => de(`lecciones/${c}`, /\.(js|css)$|^frases\.json$/)),
+    ...carpetas('contenido/temas').map(c => `contenido/temas/${c}/tema.json`)].filter(a => a !== 'comun/version.js');
+}
+
+/** Devuelve { archivo: texto } de todo lo que se genera. */
 export function calcularIndices() {
   const temas = carpetas('contenido/temas').map(c => {
     const base = `contenido/temas/${c}/`, t = leerJson(base + 'tema.json');
@@ -33,7 +44,16 @@ export function calcularIndices() {
     if (typeof f.nombre !== 'string') throw new Error(`${lugar}/${c}/ficha.json no tiene "nombre".`);
     return f;
   }).sort(porNombre);
-  return { 'contenido/indice.json': texto(temas), 'juegos/indice.json': texto(fichas('juegos')), 'lecciones/indice.json': texto(fichas('lecciones')) };
+  const indices = { 'contenido/indice.json': texto(temas), 'juegos/indice.json': texto(fichas('juegos')), 'lecciones/indice.json': texto(fichas('lecciones')) };
+  const archivos = archivosDeLaPagina(), huella = createHash('sha256');
+  for (const a of archivos) huella.update(a).update(readFileSync(RAIZ + a));
+  for (const t of Object.values(indices)) huella.update(t);
+  const version = huella.digest('base64url').slice(0, 10);
+  return {
+    ...indices,
+    'comun/version.js': `// Lo escribe \`npm run generar\`. No se edita a mano.\nexport const VERSION = '${version}';\n`,
+    'version.json': JSON.stringify({ version, archivos: [...archivos, ...Object.keys(indices), 'comun/version.js'] }) + '\n',
+  };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

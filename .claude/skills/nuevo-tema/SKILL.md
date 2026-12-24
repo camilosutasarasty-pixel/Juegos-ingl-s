@@ -72,7 +72,7 @@ Para rehacer un audio, borra su MP3 y vuelve a ejecutar `audio.py`. Las siglas s
 - [ ] `validar` y `probar` terminan sin errores.
 - [ ] Alguien distinto de quien las eligió miró todas las fotos y ninguna se confunde.
 - [ ] El tema sale en su página (Vocabulary, Verbs o la del programa) y su enlace `#<juego>-<tema>` abre en cada juego compatible.
-- [ ] `git status` muestra solo la carpeta del tema y `contenido/indice.json` (y `docs/GUIA.md`, con el tema nuevo en su tabla de enlaces).
+- [ ] `git status` muestra solo la carpeta del tema y `contenido/indice.json`, `version.json` y `comun/version.js` (y `docs/GUIA.md`, con el tema nuevo en su tabla de enlaces).
 
 ## 6. Entregar
 Abre un pull request hacia `main`. No lo apruebes tú. Escribe al dueño, sin términos técnicos: las palabras con su traducción, el enlace que tendrá el tema, qué quedó dudoso, el enlace del pull request y los botones que debe tocar (**Merge pull request** y **Confirm merge**). La página se actualiza unos minutos después.
