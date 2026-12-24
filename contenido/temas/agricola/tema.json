@@ -1,0 +1,22 @@
+{
+  "id": "agricola",
+  "nombre": "Producción Agrícola",
+  "grupo": "programa",
+  "programa": "Gestión de la Producción Agrícola",
+  "ficha": "3423418",
+  "portada": "tractor",
+  "words": [
+    {"slug": "soil", "en": "soil", "es": "suelo"},
+    {"slug": "seeds", "en": "seeds", "es": "semillas"},
+    {"slug": "roots", "en": "roots", "es": "raíces"},
+    {"slug": "corn", "en": "corn", "es": "maíz"},
+    {"slug": "rice-field", "en": "rice field", "es": "arrozal"},
+    {"slug": "caterpillar", "en": "caterpillar", "es": "oruga"},
+    {"slug": "tractor", "en": "tractor", "es": "tractor"},
+    {"slug": "plow", "en": "plow", "es": "arado"},
+    {"slug": "combine-harvester", "en": "combine harvester", "es": "cosechadora"},
+    {"slug": "wheelbarrow", "en": "wheelbarrow", "es": "carretilla"},
+    {"slug": "irrigation", "en": "irrigation", "es": "riego"},
+    {"slug": "greenhouse", "en": "greenhouse", "es": "invernadero"}
+  ]
+}

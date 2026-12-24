@@ -1,0 +1,49 @@
+// Escribe contenido/indice.json y juegos/indice.json a partir de las carpetas.
+// Uso: npm run generar
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+export const RAIZ = fileURLToPath(new URL('..', import.meta.url));
+
+export function leerJson(ruta) {
+  let texto;
+  try { texto = readFileSync(RAIZ + ruta, 'utf8'); } catch { throw new Error(`Falta el archivo ${ruta}.`); }
+  try { return JSON.parse(texto); } catch { throw new Error(`${ruta} está mal escrito: revisa comas y comillas.`); }
+}
+
+export const carpetas = ruta => readdirSync(RAIZ + ruta, { withFileTypes: true })
+  .filter(d => d.isDirectory()).map(d => d.name).sort();
+
+const texto = lista => '[\n' + lista.map(x => '  ' + JSON.stringify(x)).join(',\n') + '\n]\n';
+const porNombre = (a, b) => a.nombre.localeCompare(b.nombre, 'es') || (a.id < b.id ? -1 : 1);
+
+/** Devuelve { 'contenido/indice.json': texto, 'juegos/indice.json': texto } */
+export function calcularIndices() {
+  const temas = carpetas('contenido/temas').map(c => {
+    const base = `contenido/temas/${c}/`, t = leerJson(base + 'tema.json');
+    if (!Array.isArray(t.words) || typeof t.nombre !== 'string') throw new Error(`${base}tema.json no tiene "nombre" o "words".`);
+    const con = (dir, ext) => t.words.filter(w => existsSync(`${RAIZ}${base}${dir}/${w.slug}.${ext}`)).length;
+    return {
+      id: t.id, nombre: t.nombre, grupo: t.grupo, programa: t.programa, ficha: t.ficha,
+      palabras: t.words.length, fotos: con('img', 'jpg'), audios: con('audio', 'mp3'),
+    };
+  }).sort((a, b) => (a.grupo === 'programa') - (b.grupo === 'programa') || porNombre(a, b));
+  const juegos = carpetas('juegos').map(c => {
+    const f = leerJson(`juegos/${c}/ficha.json`);
+    if (typeof f.nombre !== 'string') throw new Error(`juegos/${c}/ficha.json no tiene "nombre".`);
+    return f;
+  }).sort(porNombre);
+  return { 'contenido/indice.json': texto(temas), 'juegos/indice.json': texto(juegos) };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  try {
+    for (const [ruta, t] of Object.entries(calcularIndices())) {
+      writeFileSync(RAIZ + ruta, t);
+      console.log(`Listo: ${ruta}`);
+    }
+  } catch (e) {
+    console.error(e.message);
+    process.exit(1);
+  }
+}

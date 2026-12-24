@@ -1,0 +1,22 @@
+{
+  "id": "ganaderia",
+  "nombre": "Sistemas Ganaderos",
+  "grupo": "programa",
+  "programa": "Gestión de Sistemas Ganaderos Sostenibles",
+  "ficha": "3499045",
+  "portada": "cow",
+  "words": [
+    {"slug": "cow", "en": "cow", "es": "vaca"},
+    {"slug": "calf", "en": "calf", "es": "ternero"},
+    {"slug": "horse", "en": "horse", "es": "caballo"},
+    {"slug": "pasture", "en": "pasture", "es": "potrero"},
+    {"slug": "hay", "en": "hay", "es": "heno"},
+    {"slug": "barn", "en": "barn", "es": "establo"},
+    {"slug": "silo", "en": "silo", "es": "silo"},
+    {"slug": "barbed-wire", "en": "barbed wire", "es": "alambre de púas"},
+    {"slug": "gate", "en": "gate", "es": "portón"},
+    {"slug": "rope", "en": "rope", "es": "lazo"},
+    {"slug": "milk", "en": "milk", "es": "leche"},
+    {"slug": "cheese", "en": "cheese", "es": "queso"}
+  ]
+}
