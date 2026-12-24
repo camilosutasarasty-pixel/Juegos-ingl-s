@@ -3,12 +3,19 @@
 
 const RONDAS = 12;
 const VIDAS = 3;
-const SEGUNDOS = {normal: 120, soloEscuchar: 150};
+const SEGUNDOS = {normal: {ver: 120, escuchar: 150}, dificil: {ver: 60, escuchar: 75}}; // en "sin-reloj" no hay límite
+const POCO = {normal: 10, dificil: 15}; // desde cuántos segundos avisa el reloj; en difícil, además, late
+const NIVELES = [
+  {id: 'sin-reloj', nombre: ['No timer', 'Sin reloj']},
+  {id: 'normal', nombre: ['Normal', 'Normal']},
+  {id: 'dificil', nombre: ['Hard', 'Difícil']}
+];
 const PAUSA_ACIERTO = 1100, PAUSA_FINAL = 2600;
 const MINIMO = 4, ESPERA_INICIO = 20000; // palabras listas para empezar, y cuánto se esperan
 const PAUSA_VOZ = 1200;     // tras un fallo, la palabra espera a que el lector de pantalla diga el aviso
 const TOQUES_PERDIDOS = 600; // al terminar, para que un toque a una foto no caiga en un botón del resultado
-const ELOGIOS = ['¡Muy bien!', '¡Eso es!', '¡Correcto!', '¡Así se hace!'];
+const ELOGIOS = [['Great job!', '¡Muy bien!'], ['That’s it!', '¡Eso es!'], ['Correct!', '¡Correcto!'], ['Way to go!', '¡Así se hace!']];
+const TOCA = ['Tap the right photo', 'Toca la foto correcta'];
 
 const cuantasFotos = ronda => ronda < 3 ? 2 : ronda < 7 ? 4 : 6;
 const cuantasParecidas = ronda => ronda < 3 ? 0 : ronda < 7 ? 1 : 3;
@@ -35,13 +42,13 @@ export function elegirPalabras(palabras, pendientes, mezclar) {
 }
 
 export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
-  const {el, icono, mezclar, anunciar} = ui;
+  const {el, icono, bi, mezclar, anunciar} = ui;
   const palabras = tema.words;
   const pendientes = () => {
     const s = progreso.porRepasar();
     return palabras.filter(w => s.includes(w.slug));
   };
-  const boton = (clase, texto, on) => el('button', {class: clase, type: 'button', on}, texto);
+  const boton = (clase, en, es, on) => el('button', {class: clase, type: 'button', on}, bi(en, es));
   const redondo = (dibujo, nombre, on, clase = 'redondo') =>
     el('button', {class: clase, type: 'button', 'aria-label': nombre, on}, icono(dibujo));
 
@@ -77,28 +84,39 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
   /* ---------- inicio del tema ---------- */
   function verTema() {
     const porRepasar = pendientes().length;
-    const interruptor = (nombre, texto, si, poner) => {
-      const caja = el('input', {type: 'checkbox', role: 'switch'});
-      caja.checked = si;
-      caja.addEventListener('change', () => poner(caja.checked));
-      return el('label', {class: 'interruptor'}, el('span', {}, el('b', {}, nombre), texto), caja);
+    const escucharSolo = el('input', {type: 'checkbox', role: 'switch'});
+    escucharSolo.checked = progreso.soloEscuchar();
+    escucharSolo.addEventListener('change', () => { progreso.ponerSoloEscuchar(escucharSolo.checked); contarTiempo(); });
+    const cuantoHay = el('p', {id: 'pf-tiempo'});
+    const contarTiempo = () => {
+      const s = SEGUNDOS[progreso.dificultad()]?.[progreso.soloEscuchar() ? 'escuchar' : 'ver'];
+      const min = s && Math.floor(s / 60), seg = s % 60;
+      const [en, es] = !s ? ['Take your time.', 'Juega a tu ritmo.']
+        : [`You have ${min} minute${min > 1 ? 's' : ''}${seg ? ` and ${seg} seconds` : ''}.`, `Tienes ${min} minuto${min > 1 ? 's' : ''}${seg ? ` y ${seg} segundos` : ''}.`];
+      cuantoHay.replaceChildren(bi(en, es));
+      return es;
     };
+    const niveles = NIVELES.map(({id, nombre}) => {
+      const caja = el('input', {type: 'radio', name: 'pf-nivel', value: id, checked: id === progreso.dificultad(), 'aria-describedby': 'pf-tiempo'});
+      caja.addEventListener('change', () => { progreso.ponerDificultad(id); anunciar(contarTiempo()); });
+      return el('label', {}, caja, bi(...nombre));
+    });
+    contarTiempo();
     const cuadros = recursos.orden.slice(0, 8).map(w => [w, el('span')]);
     const llenar = () => cuadros.forEach(([w, c]) => { if (!c.firstChild && recursos.hayFoto(w)) c.append(recursos.foto(w, '')); });
     mostrar('pf-tema',
       el('header', {class: 'franja'}, el('div', {class: 'ancho'},
         redondo('i-atras', 'Volver a los temas', () => ir.juego()),
-        el('h1', {tabindex: '-1'}, tema.nombre))),
+        el('h1', {tabindex: '-1'}, bi(tema.nombreEn, tema.nombre)))),
       el('div', {class: 'ancho cuerpo'},
         el('div', {class: 'pf-mosaico', 'aria-hidden': 'true'}, ...cuadros.map(([, c]) => c)),
+        el('fieldset', {class: 'eleccion'}, el('legend', {}, bi('Difficulty', 'Dificultad')), el('div', {}, niveles), cuantoHay),
         el('div', {class: 'pf-opciones'},
-          boton('btn', 'Aprender', verAprender),
-          boton('btn fuerte', 'Jugar', () => jugar()),
-          ...(porRepasar ? [boton('btn pf-ancha', 'Repasar ' + porRepasar + (porRepasar === 1 ? ' palabra' : ' palabras'), () => jugar(pendientes()))] : [])),
-        interruptor('Solo escuchar', 'En el juego oyes la palabra, pero no la ves escrita. Si hay reloj, tienes 30 segundos más.',
-          progreso.soloEscuchar(), progreso.ponerSoloEscuchar),
-        interruptor('Sin reloj', 'Juegas sin límite de tiempo. Los corazones y las estrellas siguen igual.',
-          progreso.sinReloj(), progreso.ponerSinReloj)));
+          boton('btn', 'Learn', 'Aprender', verAprender),
+          boton('btn fuerte', 'Play', 'Jugar', () => jugar()),
+          ...(porRepasar ? [boton('btn pf-ancha', 'Review ' + porRepasar + (porRepasar === 1 ? ' word' : ' words'), 'Repasar ' + porRepasar + (porRepasar === 1 ? ' palabra' : ' palabras'), () => jugar(pendientes()))] : [])),
+        el('label', {class: 'interruptor'}, el('span', {}, el('b', {}, bi('Listen only', 'Solo escuchar')),
+          bi('You hear the word, but you do not see it.', 'Oyes la palabra, pero no la ves escrita.')), escucharSolo)));
     llenar();
     alLlegar(llenar);
   }
@@ -116,14 +134,14 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
           el('div', {class: 'pf-dicho'}, altavoces[i],
             el('p', {}, el('strong', {lang: 'en'}, w.en), el('em', {}, w.es)))))),
       el('li', {tabindex: '-1'}, el('div', {class: 'pf-tarjeta pf-fin'}, icono('delfin', 'delfin'),
-        el('div', {}, el('h2', {}, '¿Ya te las sabes?'), el('p', {}, 'Pon a prueba tu oído y tu memoria.')),
-        boton('btn fuerte', 'Jugar', () => jugar()))));
-    const ant = el('button', {class: 'btn', type: 'button', on: () => mover(-1)}, icono('i-atras'), 'Anterior');
-    const sig = el('button', {class: 'btn', type: 'button', on: () => mover(1)}, 'Siguiente', icono('i-sigue'));
+        el('div', {}, el('h2', {}, bi('Do you know them all?', '¿Ya te las sabes?')), el('p', {}, bi('Test your ears and your memory.', 'Pon a prueba tu oído y tu memoria.'))),
+        boton('btn fuerte', 'Play', 'Jugar', () => jugar()))));
+    const ant = el('button', {class: 'btn', type: 'button', on: () => mover(-1)}, icono('i-atras'), bi('Back', 'Anterior'));
+    const sig = el('button', {class: 'btn', type: 'button', on: () => mover(1)}, bi('Next', 'Siguiente'), icono('i-sigue'));
 
     mostrar('fija pf-aprender',
       el('header', {class: 'franja'}, el('div', {class: 'ancho'},
-        redondo('i-atras', 'Volver al tema', verTema), el('h1', {tabindex: '-1'}, tema.nombre), cuenta)),
+        redondo('i-atras', 'Volver al tema', verTema), el('h1', {tabindex: '-1'}, bi(tema.nombreEn, tema.nombre)), cuenta)),
       carril,
       el('div', {class: 'ancho pf-mando'}, ant, sig));
 
@@ -157,7 +175,7 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
       if ((foco === ant && i === 0) || (foco === sig && i === n)) li.focus({preventScroll: true});
       [...carril.children].forEach((otra, k) => { otra.inert = k !== i; });
       recursos.adelantar(palabras.slice(i, i + 3));
-      cuenta.textContent = i < n ? (i + 1) + ' de ' + n : '';
+      cuenta.textContent = i < n ? (i + 1) + ' / ' + n : '';
       ant.disabled = i === 0;
       sig.disabled = i === n;
     }
@@ -198,9 +216,10 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
   // hasta que se acierta al primer intento.
   function jugar(lista, desdeCero = false) {
     audio.desbloquear();
-    const repaso = !!lista, solo = progreso.soloEscuchar(), conReloj = !repaso && !progreso.sinReloj();
+    const repaso = !!lista, solo = progreso.soloEscuchar(), nivel = progreso.dificultad();
+    const conReloj = !repaso && nivel in SEGUNDOS, dificil = conReloj && nivel === 'dificil';
     const cola = repaso ? mezclar(lista) : elegirPalabras(palabras, progreso.porRepasar(), mezclar);
-    const total = cola.length, tiempoTotal = (solo ? SEGUNDOS.soloEscuchar : SEGUNDOS.normal) * 1000;
+    const total = cola.length, tiempoTotal = conReloj ? SEGUNDOS[nivel][solo ? 'escuchar' : 'ver'] * 1000 : 0;
     const falladas = [], aciertos = [];
     let hechas = 0;             // rondas pasadas; en el repaso, palabras ya acertadas
     let vidas = VIDAS, quedan = tiempoTotal;
@@ -214,7 +233,7 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
     const relleno = el('i', {}, icono('delfin', 'delfin'));
     const avance = el('div', {class: 'rio', role: 'progressbar', 'aria-label': 'Avance', 'aria-valuemin': '0', 'aria-valuemax': total}, relleno);
     const rellenoCarga = el('i', {}), textoCarga = el('p', {});
-    const carga = el('div', {class: 'pf-carga'}, el('h2', {role: 'status'}, 'Preparando las fotos'),
+    const carga = el('div', {class: 'pf-carga'}, el('h2', {role: 'status'}, bi('Getting the photos ready', 'Preparando las fotos', {soloEs: true})),
       el('div', {class: 'rio', 'aria-hidden': 'true'}, rellenoCarga), textoCarga);
     const repetir = redondo('i-oir', 'Oír la palabra otra vez', oirOtraVez, 'redondo oir');
     const escrita = el('span', {class: 'pf-palabra'});
@@ -226,7 +245,7 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
       el('h1', {class: 'sr', tabindex: '-1'}, (repaso ? 'Repasar: ' : 'Jugar: ') + tema.nombre),
       el('header', {class: 'franja'}, el('div', {class: 'ancho'},
         redondo('i-atras', repaso ? 'Salir del repaso' : 'Salir del juego', salir),
-        ...(repaso ? [el('b', {class: 'pf-modo'}, 'Repaso'), avance] : [...(conReloj ? [reloj] : []), avance, corazones]))),
+        ...(repaso ? [el('b', {class: 'pf-modo'}, bi('Review', 'Repaso')), avance] : [...(conReloj ? [reloj] : []), avance, corazones]))),
       carga, jugada);
 
     const {signal} = cierre;
@@ -257,7 +276,7 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
         else {
           const n = Math.min(listas(), MINIMO);
           rellenoCarga.style.width = n / MINIMO * 100 + '%';
-          textoCarga.textContent = n + ' de ' + MINIMO;
+          textoCarga.textContent = n + ' / ' + MINIMO;
         }
       };
       const quitar = alLlegar(revisar);
@@ -269,9 +288,9 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
 
     // Sin al menos dos fotos no hay partida: se avisa en vez de dejar recuadros vacíos.
     function sinConexion() {
-      carga.replaceChildren(icono('delfin', 'delfin'), el('h2', {}, 'No hay conexión'),
-        el('p', {role: 'alert'}, 'Las fotos no llegaron. Revisa tus datos o el wifi.'),
-        boton('btn fuerte', 'Intentar de nuevo', () => jugar(lista, true)));
+      carga.replaceChildren(icono('delfin', 'delfin'), el('h2', {}, bi('No connection', 'No hay conexión')),
+        el('p', {role: 'alert'}, bi('The photos did not load. Check your data or Wi-Fi.', 'Las fotos no llegaron. Revisa tus datos o el wifi.', {soloEs: true})),
+        boton('btn fuerte', 'Try again', 'Intentar de nuevo', () => jugar(lista, true)));
     }
 
     function empezar() {
@@ -290,7 +309,7 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
       const otras = elegirOtras(palabra, van, n - 1, repaso ? 1 : cuantasParecidas(hechas), mezclar);
       const conFoco = fotos.contains(document.activeElement);
       escribir(!solo);
-      avisar('', 'Toca la foto correcta');
+      avisar('', ...TOCA);
       fotos.replaceChildren(...mezclar([palabra, ...otras]).map((w, k) => {
         const nombre = 'Foto ' + (k + 1);
         const b = el('button', {class: 'pf-op', type: 'button', on: () => elegir(w, b)}, recursos.foto(w, nombre),
@@ -312,15 +331,13 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
     function alcanza(n) { return cola.some(recursos.lista) && listas() >= Math.min(n, palabras.length); }
     // Faltan fotos para la ronda: el reloj sigue quieto hasta que lleguen o fallen.
     function esperar(n) {
-      const texto = 'Cargando más fotos.' + (conReloj ? ' El reloj está en pausa.' : '');
+      const texto = ['Loading more photos.' + (conReloj ? ' The timer is paused.' : ''), 'Cargando más fotos.' + (conReloj ? ' El reloj está en pausa.' : '')];
       const conFoco = fotos.contains(document.activeElement);
-      escrita.textContent = 'Un momento';
-      escrita.lang = 'es';
-      escrita.className = 'pf-palabra pf-oculta';
-      avisar('', texto);
+      enVezDePalabra('One moment', 'Un momento');
+      avisar('', ...texto);
       fotos.replaceChildren();
       if (conFoco) fotos.focus({preventScroll: true});
-      anunciar(texto);
+      anunciar(texto[1]);
       const quitar = alLlegar(() => {
         if (!alcanza(n)) return;
         quitar();
@@ -358,20 +375,27 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
       if (repaso) return;
       const s = Math.ceil(quedan / 1000);
       reloj.textContent = ui.tiempo(s);
-      reloj.classList.toggle('pf-poco', s <= 10);
+      reloj.classList.toggle('pf-poco', conReloj && s <= POCO[nivel]);
+      reloj.classList.toggle('pf-late', dificil && s <= POCO[nivel]);
       if (corazones.dataset.n === String(vidas)) return;
       corazones.dataset.n = vidas;
       corazones.setAttribute('aria-label', vidas + ' de ' + VIDAS + ' corazones');
       corazones.replaceChildren(...[1, 2, 3].map(i => icono('i-vida', 'ico' + (i <= vidas ? '' : ' pf-gastada'))));
     }
     function escribir(visible) {
-      escrita.textContent = visible ? palabra.en : 'Escucha la palabra';
-      escrita.lang = visible ? 'en' : 'es';
-      escrita.className = 'pf-palabra' + (!visible ? ' pf-oculta' : palabra.en.length > 11 ? ' pf-larga' : '');
+      if (!visible) return enVezDePalabra('Listen to the word', 'Escucha la palabra');
+      escrita.textContent = palabra.en; // sola, sin su traducción: no se regala la respuesta
+      escrita.lang = 'en';
+      escrita.className = 'pf-palabra' + (palabra.en.length > 11 ? ' pf-larga' : palabra.en.split(' ').some(x => x.length > 9) ? ' pf-justa' : '');
     }
-    function avisar(clase, ...partes) {
+    function enVezDePalabra(en, es) {
+      escrita.replaceChildren(bi(en, es));
+      escrita.removeAttribute('lang');
+      escrita.className = 'pf-palabra pf-oculta';
+    }
+    function avisar(clase, en, es) {
       aviso.className = 'pf-aviso' + (clase ? ' pf-' + clase : '');
-      aviso.replaceChildren(...(clase ? [icono(clase === 'bien' ? 'i-si' : 'i-no')] : []), el('span', {}, ...partes));
+      aviso.replaceChildren(...(clase ? [icono(clase === 'bien' ? 'i-si' : 'i-no')] : []), bi(en, es));
     }
     function sellar(b, bien) {
       b.classList.remove('pf-marcada');
@@ -389,17 +413,17 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
         if (acabo || palabra !== w || quieta) return;
         if (tipo === 'bloqueado') {
           repetir.classList.add('pf-llama');
-          if (!fallos) avisar('', 'Toca el altavoz para oír');
+          if (!fallos) avisar('', 'Tap the speaker to listen', 'Toca el altavoz para oír');
         } else {
           escribir(true); // no se bloquea al aprendiz
-          if (!fallos) avisar('', 'No se pudo oír. Guíate por la palabra.');
+          if (!fallos) avisar('', 'No sound. Read the word.', 'No se pudo oír. Lee la palabra.');
           anunciar('No se pudo oír el audio. La palabra está escrita.');
         }
       }});
     }
     function oirOtraVez() {
       if (quieta) return;
-      if (!fallos) avisar('', 'Toca la foto correcta');
+      if (!fallos) avisar('', ...TOCA);
       sonar();
     }
 
@@ -414,12 +438,13 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
       quieta = true;
       clearTimeout(porDecir);
       correr(false);
+      if (acabo) return; // el tiempo se cumplió justo antes de este toque
       sellar(b, true);
       escribir(true);
       audio.acierto();
       const es = 'Es “' + palabra.es + '”.';
-      const elogio = fallos > 1 ? '' : ELOGIOS[Math.floor(Math.random() * ELOGIOS.length)] + ' ';
-      avisar('bien', elogio + es);
+      const [muyBien, elogio] = fallos > 1 ? ['', ''] : ELOGIOS[Math.floor(Math.random() * ELOGIOS.length)].map(t => t + ' ');
+      avisar('bien', `${muyBien}It’s “${palabra.en}”.`, elogio + es);
       anunciar(elogio + es);
       if (!fallos) aciertos.push(palabra);
       if (!repaso || !fallos) hechas++;
@@ -436,7 +461,8 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
       }
       sellar(b, false);
       pintarMarcador();
-      const era = ['Esa es “', el('span', {lang: 'en'}, w.en), '” (' + w.es + '). '];
+      // La palabra confundida se enseña completa: en inglés arriba y su significado abajo.
+      const corregir = (en, es) => avisar('mal', `That’s “${w.en}”. ${en}`, `Esa es “${w.es}”. ${es}`);
       const eraLeido = 'Esa es ' + w.es + '. '; // corto y sin inglés: la voz en español lo leería mal
       const buena = [...fotos.children].find(o => o.slug === palabra.slug);
       if (!repaso && !vidas) {
@@ -444,11 +470,11 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
         correr(false);
         escribir(true);
         sellar(buena, true);
-        avisar('mal', ...era, 'Era la marcada.');
+        corregir('It was the marked one.', 'Era la marcada.');
         anunciar(eraLeido + 'Era la ' + buena.nombre.toLowerCase() + '.');
         luego(PAUSA_FINAL, () => terminar('vidas'));
       } else if (fallos === 1) {
-        avisar('mal', ...era, 'Escucha otra vez.');
+        corregir('Listen again.', 'Escucha otra vez.');
         anunciar(eraLeido + (repaso ? '' : vidas > 1 ? 'Quedan ' + vidas + ' corazones.' : 'Queda 1 corazón.'));
       } else {
         // segundo fallo: se señala la correcta y hay que tocarla para seguir
@@ -456,8 +482,9 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
         for (const o of fotos.children) if (o !== buena) { o.setAttribute('aria-disabled', 'true'); o.classList.add('pf-aparte'); }
         buena.classList.add('pf-marcada');
         buena.setAttribute('aria-label', buena.nombre + ', es la correcta, tócala');
-        buena.append(el('span', {class: 'pf-tocala', 'aria-hidden': 'true'}, 'Tócala'));
-        avisar('mal', ...era, 'Toca la marcada.');
+        buena.append(el('span', {class: 'pf-tocala', 'aria-hidden': 'true'}, bi('Tap it!', '¡Tócala!')));
+        corregir('Tap the marked one.', 'Toca la marcada.');
+        buena.scrollIntoView({block: 'nearest'}); // con el celular acostado puede quedar cortada
         anunciar(eraLeido + 'Toca la ' + buena.nombre.toLowerCase() + '.');
       }
       if (acabo) return;
@@ -479,7 +506,7 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
       if (antes != null) quedan = Math.max(0, quedan - (t - antes));
       antes = t;
       pintarMarcador();
-      if (quedan <= 10000 && !avisado) { avisado = true; anunciar('Quedan 10 segundos.'); }
+      if (quedan <= POCO[nivel] * 1000 && !avisado) { avisado = true; anunciar(`Quedan ${POCO[nivel]} segundos.`); }
       if (quedan > 0) return;
       corre = false;
       if (!falladas.includes(palabra)) falladas.push(palabra);
@@ -501,9 +528,11 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
       clearTimeout(porDecir);
       audio.callar();
       const si = await ui.confirmar({
-        titulo: '¿Quieres salir?',
-        texto: repaso ? 'Si sales, este repaso no se guarda.' : (conReloj ? 'El reloj está en pausa. ' : '') + 'Si sales, pierdes esta partida.',
-        si: 'Salir', no: repaso ? 'Seguir repasando' : 'Seguir jugando'
+        titulo: ['Do you want to leave?', '¿Quieres salir?'],
+        texto: repaso ? ['If you leave, this review is not saved.', 'Si sales, este repaso no se guarda.']
+          : conReloj ? ['The timer is paused. If you leave, you lose this game.', 'El reloj está en pausa. Si sales, pierdes esta partida.']
+          : ['If you leave, you lose this game.', 'Si sales, pierdes esta partida.'],
+        si: ['Leave', 'Salir'], no: repaso ? ['Keep reviewing', 'Seguir repasando'] : ['Keep playing', 'Seguir jugando']
       });
       enDialogo = false;
       if (signal.aborted) return;
@@ -518,41 +547,49 @@ export function montar(contenedor, {tema, recursos, audio, progreso, ir, ui}) {
       const premio = como === 'gana' ? VIDAS - falladas.length : 0;
       // En el repaso toda palabra termina con un acierto al primer intento: ya no queda pendiente.
       progreso.registrarPartida(repaso ? {aciertos: slugs(aciertos)}
-        : {estrellas: premio, falladas: slugs(falladas), aciertos: slugs(aciertos)});
-      verResultado({como, repaso, solo, premio, total, falladas, aciertos: aciertos.length, segundos: conReloj ? Math.round((tiempoTotal - quedan) / 1000) : null});
+        : {estrellas: premio, dificil, falladas: slugs(falladas), aciertos: slugs(aciertos)});
+      verResultado({como, repaso, solo, nivel, premio, total, falladas, aciertos: aciertos.length, segundos: conReloj ? Math.round((tiempoTotal - quedan) / 1000) : null});
     }
   }
 
   /* ---------- resultado ---------- */
-  function verResultado({como, repaso, solo, premio, total, falladas, aciertos, segundos}) {
+  function verResultado({como, repaso, solo, nivel, premio, total, falladas, aciertos, segundos}) {
     const gana = como === 'gana', n = falladas.length, conLista = n > 0;
-    const plural = c => c + (c === 1 ? ' palabra' : ' palabras');
-    const titulo = como === 'vidas' ? 'Se acabaron los corazones' : como === 'tiempo' ? 'Se acabó el tiempo'
-      : repaso ? '¡Repaso terminado!' : ['¡Lo lograste!', '¡Muy bien!', '¡Sin un solo error!'][premio - 1];
-    const duro = segundos < 60 ? segundos + (segundos === 1 ? ' segundo.' : ' segundos.') : ui.tiempo(segundos) + ' minutos.';
-    const resumen = repaso ? (total === 1 ? 'Esa palabra ya salió' : 'Esas ' + total + ' palabras ya salieron') + ' de tu lista de repaso.'
-      : gana ? 'Terminaste las ' + plural(total) + (segundos == null ? '.' : ' en ' + duro)
-      : 'Acertaste ' + aciertos + ' de ' + plural(total) + ' al primer intento.';
-    const invitar = gana && !conLista && !repaso && !solo;
+    const titulo = como === 'vidas' ? ['Out of hearts!', '¡Se acabaron los corazones!'] : como === 'tiempo' ? ['Time’s up!', '¡Se acabó el tiempo!']
+      : repaso ? ['Review complete!', '¡Repaso terminado!']
+      : [['You did it!', '¡Lo lograste!'], ['Great job!', '¡Muy bien!'], ['No mistakes!', '¡Sin un solo error!']][premio - 1];
+    const plural = (c, una, varias) => c + ' ' + (c === 1 ? una : varias);
+    const duro = (una, varias, minutos) => segundos < 60 ? plural(segundos, una, varias) : ui.tiempo(segundos) + ' ' + minutos;
+    const resumen = repaso ? (total === 1 ? ['That word is off your review list.', 'Esa palabra ya salió de tu lista de repaso.']
+        : [`Those ${total} words are off your review list.`, `Esas ${total} palabras ya salieron de tu lista de repaso.`])
+      : gana ? [`You finished all ${total} words${segundos == null ? '' : ' in ' + duro('second', 'seconds', 'minutes')}.`,
+        `Terminaste las ${total} palabras${segundos == null ? '' : ' en ' + duro('segundo', 'segundos', 'minutos')}.`]
+      : [`You got ${aciertos} of ${total} words right on the first try.`, `Acertaste ${aciertos} de ${total} palabras al primer intento.`];
+    // Tras una partida perfecta se propone un solo reto: primero el reloj y después el oído.
+    const reto = !gana || conLista || repaso ? null
+      : nivel === 'normal' ? {pregunta: ['Can you win in half the time?', '¿Puedes ganar con la mitad del tiempo?'], boton: ['Try Hard mode', 'Probar Difícil'], activar: () => progreso.ponerDificultad('dificil')}
+      : !solo ? {pregunta: ['Can you play without reading the word?', '¿Puedes jugar sin leer la palabra?'], boton: ['Try Listen only', 'Probar Solo escuchar'], activar: () => progreso.ponerSoloEscuchar(true)}
+      : null;
 
     mostrar('pf-resultado' + (conLista ? '' : ' pf-limpio'),
       el('header', {class: 'pf-podio'}, el('div', {class: 'ancho'},
         el('div', {}, ...(gana && !repaso ? [ui.estrellas(premio)] : []), ...(gana && !repaso && n ? [] : [icono('delfin', 'delfin')])),
-        el('h1', {tabindex: '-1'}, titulo),
-        el('p', {}, resumen),
-        ...(invitar ? [el('p', {}, '¿Y si pruebas sin ver la palabra escrita?')] : []))),
+        gana && !repaso && nivel === 'dificil' && ui.insigniaDificil(),
+        el('h1', {tabindex: '-1'}, bi(...titulo)),
+        el('p', {}, bi(...resumen)),
+        reto && el('p', {}, bi(...reto.pregunta)))),
       el('div', {class: 'ancho cuerpo'},
         el('div', {class: 'acciones'},
-          ...(conLista && !repaso ? [boton('btn fuerte', 'Repasar', () => jugar(falladas))] : []),
-          boton(conLista && !repaso ? 'btn' : 'btn fuerte', repaso ? 'Jugar' : 'Jugar otra vez', () => jugar()),
-          ...(invitar ? [boton('btn', 'Probar Solo escuchar', () => { progreso.ponerSoloEscuchar(true); jugar(); })] : []),
-          boton('btn', 'Otro tema', () => ir.juego())),
-        ...(conLista ? [el('section', {}, el('h2', {}, repaso ? 'Las que más te costaron' : 'Palabras para repasar'),
+          conLista && !repaso && boton('btn fuerte', 'Review', 'Repasar', () => jugar(falladas)),
+          boton(conLista && !repaso ? 'btn' : 'btn fuerte', ...(repaso ? ['Play', 'Jugar'] : ['Play again', 'Jugar otra vez']), () => jugar()),
+          reto && boton('btn', ...reto.boton, () => { reto.activar(); jugar(); }),
+          boton('btn', 'Another topic', 'Otro tema', () => ir.juego())),
+        conLista && el('section', {}, el('h2', {}, repaso ? bi('Your hardest words', 'Las que más te costaron') : bi('Words to review', 'Palabras para repasar')),
           el('ul', {class: 'repaso'}, ...falladas.map(w => el('li', {},
             el('span', {class: 'marco'}, recursos.foto(w, '')),
             el('span', {class: 't'}, el('strong', {lang: 'en'}, w.en), w.es),
-            redondo('i-oir', 'Oír “' + w.es + '” en inglés', () => audio.decir(w), 'redondo oir')))))] : []),
-        el('p', {}, boton('enlace', 'Volver a este tema', verTema))));
+            redondo('i-oir', 'Oír “' + w.es + '” en inglés', () => audio.decir(w), 'redondo oir'))))),
+        el('p', {}, boton('enlace', 'Back to this topic', 'Volver a este tema', verTema))));
     escuchar(document, 'visibilitychange', () => { if (document.hidden) audio.callar(); });
     const llego = performance.now();
     escuchar(contenedor, 'click', e => {

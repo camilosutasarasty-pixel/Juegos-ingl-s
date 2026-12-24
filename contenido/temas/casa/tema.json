@@ -1,6 +1,7 @@
 {
   "id": "casa",
   "nombre": "Objetos de la casa",
+  "nombreEn": "Around the house",
   "grupo": "general",
   "portada": "bed",
   "words": [

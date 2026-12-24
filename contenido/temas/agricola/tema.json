@@ -1,8 +1,10 @@
 {
   "id": "agricola",
   "nombre": "Producción Agrícola",
+  "nombreEn": "Crop Production",
   "grupo": "programa",
   "programa": "Gestión de la Producción Agrícola",
+  "programaEn": "Crop Production Management",
   "ficha": "3423418",
   "portada": "tractor",
   "words": [

@@ -49,11 +49,14 @@ DECIR = {
 }
 
 # Palabras que solas salen confusas: se dicen dentro de una frase corta y se guarda solo
-# la última palabra. slug -> (frase, velocidad). Sirve si la última palabra empieza con
+# la última palabra. slug -> (frase, velocidad, segundos que se
+# quitan al comienzo si se cuela la palabra anterior; opcional). Sirve si la última palabra empieza con
 # un sonido cortante (k, p, t...), que deja un silencio pequeño antes.
 # "key" sola sonaba casi como la letra K.
 EN_FRASE = {
     "key": ("Car key.", 0.8),
+    "eat": ("I like to eat.", 0.8),
+    "read": ("I like to read.", 0.8, 0.15),  # 0.15 s: quita el "to"
 }
 
 
@@ -140,7 +143,7 @@ def crear(voz, palabra, destino):
     import numpy as np
     slug = palabra["slug"]
     if slug in EN_FRASE:
-        texto, velocidad = EN_FRASE[slug]
+        texto, velocidad, *quitar = EN_FRASE[slug]
     else:
         texto, velocidad = DECIR.get(slug, palabra["en"].strip()), VELOCIDAD
         texto = texto[0].upper() + texto[1:] + "."
@@ -152,6 +155,10 @@ def crear(voz, palabra, destino):
         x = ultima_palabra(x, a.sample_rate)
         if x is None:
             salir(f'no se pudo separar "{palabra["en"]}" de la frase. Cambia la frase en EN_FRASE.')
+        if quitar:
+            x = x[int(quitar[0] * a.sample_rate):].copy()
+            n = int(0.015 * a.sample_rate)
+            x[:n] *= np.linspace(0, 1, n)
 
     # Quita el silencio de los extremos, mide el volumen y lo lleva al nivel de los demás.
     fuerte = np.where(np.abs(x) > 0.004 * np.abs(x).max())[0]

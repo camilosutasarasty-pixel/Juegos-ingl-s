@@ -1,4 +1,4 @@
-# Plataforma de juegos de inglés
+# Word Splash! Plataforma de juegos de inglés
 
 Página estática de juegos para aprendices del SENA en San José del Guaviare (adultos y jóvenes, A1 a B1, casi todos en celular y con mala señal). El encargo completo está en docs/ENCARGO.md.
 
@@ -6,7 +6,9 @@ Página estática de juegos para aprendices del SENA en San José del Guaviare (
 El dueño es instructor de inglés y no programa. Háblale en español, sin términos técnicos, y decide tú lo técnico.
 
 ## Reglas que no cambian
-- Interfaz en español (de tú). Vocabulario en inglés ESTADOUNIDENSE, marcado con lang="en". Audio estadounidense, nunca británico.
+- Interfaz en inglés sencillo (A1-A2) y, debajo y pequeña, su traducción al español (de tú): así aprenden sin darse cuenta. Se escribe siempre con `bi(inglés, español)` de `comun/ui.js`. Lo que solo oye el lector de pantalla (`aria-label`, `anunciar`) va en español.
+- Durante una ronda no se muestra la traducción de la palabra pedida: sería dar la respuesta.
+- Inglés ESTADOUNIDENSE, marcado con lang="en". Audio estadounidense, nunca británico.
 - Página estática, sin servidor, sin cuentas, sin servicios de pago, sin compilación. Rutas relativas (GitHub Pages en /Juegos-ingl-s/).
 - El contenido vive aparte de los juegos. Agregar un tema no toca ningún juego; agregar un juego no toca los demás.
 - Repositorio público: nada de nombres, documentos, notas ni correos de aprendices, ni claves.

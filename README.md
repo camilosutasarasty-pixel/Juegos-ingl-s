@@ -1,6 +1,8 @@
-# Palabras en inglés
+# Word Splash!
 
-Página de juegos para practicar vocabulario en inglés con fotos y audio, pensada para el celular. Tiene temas generales y temas de programas de formación. Es gratis y no pide cuenta.
+*¡Zambúllete en el inglés!*
+
+Página de juegos para practicar vocabulario en inglés con fotos y audio, pensada para el celular. Tiene temas generales y temas de programas de formación. Los textos están en inglés sencillo, con la traducción pequeña debajo. Es gratis y no pide cuenta.
 
 - **Jugar:** https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/
 - **Guía para el instructor:** [docs/GUIA.md](docs/GUIA.md)

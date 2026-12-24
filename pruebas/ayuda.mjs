@@ -32,7 +32,9 @@ export const test = base.extend({
   },
 });
 
-const boton = (page, name) => page.getByRole('button', { name, exact: true });
+/** Un botón por su texto en español. Los que llevan texto dicen primero el inglés: "Play Jugar". */
+export const boton = (page, es) => page.getByRole('button', { name: new RegExp(`(^|[a-z0-9] )${es}$`) });
+export const nivel = (page, es) => page.getByRole('radio', { name: new RegExp(` ${es}$`) });
 
 /* ---------- Palabra y foto ---------- */
 
@@ -46,7 +48,7 @@ export async function abrirTema(page, tema) {
   await expect(boton(page, 'Jugar')).toBeVisible();
 }
 export async function empezar(page, name = 'Jugar') {
-  await page.getByRole('button', { name, exact: typeof name === 'string' }).tap();
+  await boton(page, name).tap();
   await expect(fotos(page).first()).toBeVisible();
 }
 /** La palabra de la ronda. El juego no acepta toques en el primer cuarto de segundo. */

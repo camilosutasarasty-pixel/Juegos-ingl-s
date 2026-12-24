@@ -24,7 +24,7 @@ export function calcularIndices() {
     if (!Array.isArray(t.words) || typeof t.nombre !== 'string') throw new Error(`${base}tema.json no tiene "nombre" o "words".`);
     const con = (dir, ext) => t.words.filter(w => existsSync(`${RAIZ}${base}${dir}/${w.slug}.${ext}`)).length;
     return {
-      id: t.id, nombre: t.nombre, grupo: t.grupo, programa: t.programa,
+      id: t.id, nombre: t.nombre, nombreEn: t.nombreEn, grupo: t.grupo, programa: t.programa, programaEn: t.programaEn,
       palabras: t.words.length, fotos: con('img', 'webp'), audios: con('audio', 'mp3'),
     };
   }).sort((a, b) => (a.grupo === 'programa') - (b.grupo === 'programa') || porNombre(a, b));

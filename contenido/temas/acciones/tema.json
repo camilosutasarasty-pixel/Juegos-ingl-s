@@ -1,20 +1,21 @@
 {
   "id": "acciones",
   "nombre": "Acciones diarias",
+  "nombreEn": "Daily actions",
   "grupo": "general",
-  "portada": "reading",
+  "portada": "read",
   "words": [
-    {"slug": "eating", "en": "eating", "es": "comiendo"},
-    {"slug": "drinking", "en": "drinking", "es": "bebiendo"},
-    {"slug": "sleeping", "en": "sleeping", "es": "durmiendo"},
-    {"slug": "reading", "en": "reading", "es": "leyendo"},
-    {"slug": "writing", "en": "writing", "es": "escribiendo"},
-    {"slug": "cooking", "en": "cooking", "es": "cocinando"},
-    {"slug": "running", "en": "running", "es": "corriendo"},
-    {"slug": "swimming", "en": "swimming", "es": "nadando"},
-    {"slug": "dancing", "en": "dancing", "es": "bailando"},
-    {"slug": "singing", "en": "singing", "es": "cantando"},
-    {"slug": "shopping", "en": "shopping", "es": "comprando"},
-    {"slug": "driving", "en": "driving", "es": "manejando"}
+    {"slug": "eat", "en": "eat", "es": "comer"},
+    {"slug": "drink", "en": "drink", "es": "beber"},
+    {"slug": "sleep", "en": "sleep", "es": "dormir"},
+    {"slug": "read", "en": "read", "es": "leer"},
+    {"slug": "write", "en": "write", "es": "escribir"},
+    {"slug": "cook", "en": "cook", "es": "cocinar"},
+    {"slug": "run", "en": "run", "es": "correr"},
+    {"slug": "swim", "en": "swim", "es": "nadar"},
+    {"slug": "dance", "en": "dance", "es": "bailar"},
+    {"slug": "sing", "en": "sing", "es": "cantar"},
+    {"slug": "shop", "en": "shop", "es": "ir de compras"},
+    {"slug": "drive", "en": "drive", "es": "manejar"}
   ]
 }

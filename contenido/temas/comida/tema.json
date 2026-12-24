@@ -1,6 +1,7 @@
 {
   "id": "comida",
   "nombre": "Comida y bebida",
+  "nombreEn": "Food and drinks",
   "grupo": "general",
   "portada": "bread",
   "words": [

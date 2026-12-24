@@ -1,7 +1,9 @@
 {
   "id": "palabra-y-foto",
   "nombre": "Palabra y foto",
+  "nombreEn": "Word & Photo",
   "descripcion": "Mira y escucha la palabra en inglés y toca la foto correcta.",
+  "descripcionEn": "See and hear the English word. Then tap the right photo.",
   "necesita": { "palabras": 12, "foto": true, "audio": true },
   "modos": [
     { "id": "aprender", "nombre": "Aprender" },

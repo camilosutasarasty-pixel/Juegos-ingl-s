@@ -36,6 +36,12 @@ a{color:inherit;text-underline-offset:3px}
 .saltar:focus{position:fixed;z-index:9}
 .saltar:not(:focus){clip-path:inset(50%);pointer-events:none}
 
+/* inglés grande y, debajo, la traducción pequeña: lo arma bi() de ui.js */
+.bi,.bi>span,.bi>small{display:block}
+.bi>small{font:400 max(.8125rem,.6em)/1.25 var(--texto);margin-top:2px;text-wrap:balance}
+p>.bi>small,h1 .bi>small,h2 .bi>small{font-size:max(.8125rem,.56em)}
+p>.bi>small{font-size:max(.875rem,.8em);margin-top:1px}
+
 /* pinturas de la roca, al fondo de todas las pantallas */
 .roca{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 
@@ -49,10 +55,10 @@ a{color:inherit;text-underline-offset:3px}
 .cuerpo{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-block:20px 36px;max-width:760px}
 .franja{background:var(--sol);color:var(--tinta)}
 .franja>.ancho{display:flex;align-items:center;gap:14px;min-height:72px;padding-block:12px}
-.franja h1{flex:1;font-size:clamp(1.5rem,6.4vw,2.125rem);padding-top:4px}
+.franja h1{flex:1;font-size:clamp(min(1.5rem,8vw),6.4vw,2.125rem);padding-top:4px}
 
 /* ---------- botones ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 24px;border-radius:28px;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:9px 24px 7px;border-radius:30px;
   font:800 1.3125rem/1.1 var(--titulo);text-align:center;text-decoration:none;background:var(--blanco);color:var(--tinta);
   box-shadow:0 5px 0 var(--hondo);transition:transform .1s,box-shadow .1s}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--hondo)}
@@ -61,7 +67,8 @@ a{color:inherit;text-underline-offset:3px}
 .btn:focus-visible{box-shadow:0 0 0 8px var(--blanco)}
 .redondo{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--tinta);color:var(--sol)}
 .redondo.oir{background:var(--flor);color:var(--blanco)}
-.enlace{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;font-size:1rem;color:inherit}
+.enlace{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-size:1rem;line-height:1.25;color:inherit}
+.enlace .bi>span{text-decoration:underline;text-underline-offset:3px}
 .acciones{display:flex;flex-wrap:wrap;gap:14px}
 .acciones .btn{flex:1 1 min(100%,200px)}
 
@@ -74,9 +81,24 @@ a{color:inherit;text-underline-offset:3px}
 .estrellas .ico{width:21px;height:21px;fill:none;stroke:var(--tinta);stroke-width:1.6}
 .estrellas .ico.si{fill:var(--sol)}
 
+.insignia{display:inline-block;padding:4px 9px 3px;border-radius:12px;background:var(--flor);color:var(--blanco);font:800 .9375rem/1 var(--titulo);text-align:center}
+.insignia .bi>small{margin-top:0;line-height:1}
+
+/* elegir una de tres: <fieldset class="eleccion"> con casillas de radio */
+.eleccion{border:0;margin:0;padding:0}
+.eleccion legend{padding:0;margin-bottom:8px;font:800 1.25rem/1.2 var(--titulo)}
+.eleccion>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,5.5rem),1fr));gap:8px}
+.eleccion label{position:relative;display:grid;place-items:center;min-height:64px;padding:8px 6px 6px;border-radius:20px;text-align:center;font:800 1.1875rem/1.1 var(--titulo);
+  background:var(--hondo);color:var(--blanco);border:3px solid var(--hondo);cursor:pointer}
+.eleccion input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:17px;cursor:pointer;font-size:1rem}
+.eleccion input:focus-visible{position:absolute;outline:4px solid var(--sol);outline-offset:5px;box-shadow:none}
+.eleccion label:has(input:checked){background:var(--sol);color:var(--tinta);border-color:var(--blanco)}
+.eleccion p{margin-top:10px}
+
 .interruptor{display:flex;align-items:center;gap:16px;min-height:56px;cursor:pointer}
 .interruptor b{display:block;font:800 1.25rem/1.2 var(--titulo)}
-.interruptor span{flex:1}
+.interruptor>span{flex:1}
+.interruptor b{margin-bottom:6px}
 .interruptor input{appearance:none;-webkit-appearance:none;margin:0;width:68px;height:44px;flex:none;border-radius:22px;background:var(--hondo);border:3px solid var(--blanco);position:relative;cursor:pointer;font-size:1rem}
 .interruptor input::before{content:"";position:absolute;left:4px;top:5px;width:28px;height:28px;border-radius:50%;background:var(--blanco);transition:transform .15s}
 .interruptor input:checked{background:var(--sol);border-color:var(--sol)}
@@ -106,10 +128,36 @@ dialog .btn:focus-visible{outline-offset:3px;box-shadow:none}
 .portada{min-height:100%;padding-bottom:34px}
 /* el dibujo va abajo con altura propia; el texto queda en el cielo y, si crece, el cielo crece */
 .poster{--dibujo:clamp(220px,38vh,360px);position:relative;min-height:var(--dibujo);overflow:hidden;background:var(--sol);color:var(--tinta)}
-.poster>svg{position:absolute;inset:auto 0 0;width:100%;height:var(--dibujo)}
+.poster>svg{position:absolute;inset:auto 0 -1px;width:100%;height:var(--dibujo)}
 .poster>.ancho{position:relative;padding-top:clamp(18px,4vh,34px);padding-bottom:calc(var(--dibujo)*.7)}
-.poster h1{font-size:clamp(2.125rem,9.6vw,3.375rem)}
-.poster p{margin-top:4px;max-width:28ch}
+.poster h1{font-size:clamp(min(2.6rem,19vw),12.6vw,5.25rem);line-height:1}
+.poster p{margin-top:8px;font-size:1.125rem;font-weight:700}
+.letras>span,.letras i{display:inline-block}
+.letras>span{white-space:nowrap}
+.letras i{font-style:normal;transform:rotate(-6deg);text-shadow:0 .055em 0 var(--blanco)}
+.letras i:nth-child(even){transform:translateY(.07em) rotate(5deg)}
+.letras i:nth-child(3n){transform:translateY(-.05em) rotate(-3deg)}
+.letras i:last-child{transform:rotate(9deg)}
+.letras i{animation:salpica .6s cubic-bezier(.3,.8,.4,1) calc(.35s + var(--n)*45ms) backwards}
+@keyframes salpica{from{transform:translateY(1.6em) scale(.3,.5) rotate(-30deg);opacity:0}55%{transform:translateY(-.32em) scale(.94,1.12) rotate(8deg);opacity:1}80%{transform:translateY(.08em) scale(1.08,.9)}}
+
+/* el delfín salta al abrir y cada 12 segundos; el recorte lo esconde bajo el agua */
+.salto{transform-box:fill-box;transform-origin:center;animation:salta 12s linear infinite}
+@keyframes salta{
+  0%{transform:translate(-170px,130px) rotate(-55deg)}
+  2%{transform:translate(-113px,4px) rotate(-42deg)}
+  4%{transform:translate(-57px,-71px) rotate(-22deg)}
+  6%{transform:translate(0,-96px)}
+  8%{transform:translate(57px,-71px) rotate(22deg)}
+  10%{transform:translate(113px,4px) rotate(42deg)}
+  12%{transform:translate(170px,130px) rotate(55deg);animation-timing-function:step-end}
+  15%{transform:translate(0,90px);animation-timing-function:ease-out}
+  22%,100%{transform:none}
+}
+.gotas{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:gotas 12s infinite}
+.gotas.sale{animation-name:gotas-sale}
+@keyframes gotas-sale{0%,1%{transform:translateY(20px) scale(.3);opacity:0}2%{opacity:1}7%,100%{transform:translateY(-16px) scale(1.15);opacity:0}}
+@keyframes gotas{0%,9%{transform:translateY(20px) scale(.3);opacity:0}10%{opacity:1}16%,100%{transform:translateY(-16px) scale(1.2);opacity:0}}
 @media(min-width:900px){.lejos{display:none}}
 .grupo{padding-block:26px 6px}
 .grupo>h2{margin-bottom:12px}
@@ -130,8 +178,7 @@ dialog .btn:focus-visible{outline-offset:3px;box-shadow:none}
 @media(min-width:900px){.programas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .miprograma{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:22px;background:var(--hondo)}
-.miprograma p{flex:1 1 8rem;font-size:.9375rem;line-height:1.25}
-.miprograma b{display:block;font-size:1.0625rem}
+.miprograma p{flex:1 1 8rem;font-size:1.0625rem;line-height:1.25}
 .miprograma .enlace{flex:none}
 .miprograma .enlace:focus-visible{outline-color:var(--sol);outline-offset:2px;box-shadow:none}
 
@@ -159,6 +206,7 @@ dialog .btn:focus-visible{outline-offset:3px;box-shadow:none}
 .tema{border-radius:22px}
 .tema .foto{display:block;width:100%;height:clamp(128px,38vw,210px);background:#bfe0dd;overflow:hidden}
 .tema img{width:100%;height:100%;object-fit:cover}
+.logros{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .tema .pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:12px;flex:1}
 .tema b{font:800 clamp(.9375rem,4.3vw,1.1875rem)/1.1 var(--titulo)}
 @media(min-width:640px){
@@ -187,7 +235,7 @@ dialog .btn:focus-visible{outline-offset:3px;box-shadow:none}
 .fuentes li{display:flex;gap:14px;align-items:center;padding-block:10px;border-top:2px solid var(--hondo)}
 .fuentes img{width:60px;height:60px;border-radius:12px;object-fit:cover;flex:none;background:var(--hondo)}
 .fuentes div{flex:1;overflow-wrap:anywhere;font-size:1rem}
-.fuentes b,.fuentes span{display:block}
+.fuentes b{display:block}
 .fuentes a{display:inline-flex;align-items:center;min-height:44px}
 .fuentes a:focus-visible{outline-color:var(--sol);box-shadow:none}
 

@@ -1,9 +1,8 @@
 // Portada, enlaces, memoria del celular y mala señal.
-import { CLAVE, JUEGOS, TEMAS, abrirTema, acertar, empezar, expect, fotoDe, fotos, palabrasDe, pedida, test } from './ayuda.mjs';
+import { CLAVE, JUEGOS, TEMAS, abrirTema, acertar, boton, empezar, fallar, expect, fotoDe, fotos, palabrasDe, pedida, test } from './ayuda.mjs';
 
 test.describe.configure({ mode: 'parallel' });
 const TEMA = TEMAS[0], PALABRAS = palabrasDe(TEMA.id);
-const boton = (page, name) => page.getByRole('button', { name, exact: true });
 
 test('la portada recuerda el programa y deja cambiarlo', async ({ page }) => {
   const programa = TEMAS.find(t => t.grupo === 'programa').programa;
@@ -79,7 +78,7 @@ test.describe('mala señal', () => {
   test('sin ninguna foto avisa que no hay conexión; con algunas se juega con texto', async ({ page }) => {
     await page.route(/\/(img|audio)\//, r => r.abort());
     await abrirTema(page, TEMA.id);
-    await page.getByRole('switch', { name: /^Solo escuchar/ }).tap(); // aun en Solo escuchar se muestra la palabra
+    await page.getByRole('switch', { name: /Solo escuchar/ }).tap(); // aun en Solo escuchar se muestra la palabra
     await boton(page, 'Jugar').tap();
     await expect(page.getByRole('heading', { name: 'No hay conexión' })).toBeVisible();
     await expect(fotos(page)).toHaveCount(0);

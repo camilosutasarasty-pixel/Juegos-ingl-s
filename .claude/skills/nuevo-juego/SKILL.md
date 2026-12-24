@@ -31,7 +31,7 @@ Quien construyó algo no lo aprueba. Si el juego necesita algo nuevo en `comun/`
 ## 2. Archivos
 ```
 juegos/<id>/
-  ficha.json     nombre, descripción, qué necesita y modos
+  ficha.json     nombre y descripción en español e inglés (nombreEn, descripcionEn), qué necesita y modos
   juego.js       exporta montar(contenedor, contexto) y devuelve desmontar
   juego.css      todo empieza por .juego-<id>; los @keyframes, por <id>-
   portada.svg    640×360, menos de 15 KB, sin texto
@@ -46,7 +46,8 @@ Lo que más se olvida:
 - `desmontar` detiene relojes y todo lo que escucha en `document` o `window`.
 - Ningún texto ni regla depende de un tema.
 - Solo se usan palabras con `recursos.lista(p)`; el juego sigue aunque falle una foto o un audio.
-- Si hay reloj, respeta `progreso.sinReloj()`. Las letras van en `rem`.
+- Todo texto visible se escribe con `ui.bi(inglés, español)`; `aria-label` y `anunciar`, solo en español. No muestres la traducción si con eso das la respuesta.
+- Si hay reloj, respeta `progreso.dificultad()`: sin reloj, normal o difícil, con las piezas `.eleccion` y `ui.insigniaDificil()`. Al ganar en difícil, envía `dificil: true` en `registrarPartida`. Las letras van en `rem`.
 - `registrarPartida` se llama una sola vez, al terminar.
 
 Cuando haya dos juegos, la portada muestra los juegos y los temas pasan a la pantalla de cada uno. `comun/app.js` ya lo hace; con el segundo juego, compruébalo y revisa las pruebas y la guía que supongan uno solo.
@@ -64,6 +65,7 @@ Si hay que grabar palabras: `python3 herramientas/audio.py <tema>`, que genera l
 - [ ] Se jugó completo a 360 px de ancho: ganar, perder, salir a la mitad, botón Atrás, enlace directo y sin conexión.
 - [ ] Funciona con todos los temas compatibles, no solo con uno.
 - [ ] `PARTIDAS` en `pruebas/ayuda.mjs` tiene el juego nuevo: sin eso falla una prueba por cada tema.
+- [ ] Cada texto está en inglés con su traducción debajo, y sus pantallas están en `pruebas/idiomas.spec.mjs`.
 - [ ] Se puede jugar con teclado y con lector de pantalla.
 - [ ] No cambió ningún archivo de otro juego.
 - [ ] Los revisores aprobaron después de las correcciones.

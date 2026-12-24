@@ -38,18 +38,21 @@ pruebas/                   *.spec.mjs de Playwright                    probador
 {
   "id": "ganaderia",
   "nombre": "Sistemas Ganaderos",
+  "nombreEn": "Livestock Systems",
   "grupo": "programa",
   "programa": "Gestión de Sistemas Ganaderos Sostenibles",
+  "programaEn": "Sustainable Livestock Systems Management",
   "ficha": "3499045",
   "portada": "cow",
   "words": [ {"slug": "cow", "en": "cow", "es": "vaca"} ]
 }
 ```
 
-- `grupo`: `"general"` o `"programa"`. Solo los de programa llevan `programa` y `ficha` (texto de 7 números). Varios temas pueden ser del mismo programa: repiten el mismo texto en `programa`.
+- `grupo`: `"general"` o `"programa"`. Solo los de programa llevan `programa`, `programaEn` y `ficha` (texto de 7 números). Varios temas pueden ser del mismo programa: repiten los mismos textos en `programa` y `programaEn`.
+- `nombreEn` y `programaEn`: el nombre en inglés natural de EE. UU. Son obligatorios (`validar` lo revisa) y `generar` los copia al índice. `programa` en español sigue siendo lo que identifica al programa.
 - `portada`: `slug` de la palabra cuya foto representa el tema.
-- Mínimo 12 palabras. Dentro del tema no se repiten `slug`, `en` ni `es`. `en` en minúsculas e inglés de EE. UU.; `es` natural en Colombia.
-- Acciones: verbos en -ing.
+- Mínimo 12 palabras. Dentro del tema no se repiten `slug`, `en` ni `es`. `en` en minúsculas (salvo siglas, como `GPS`) e inglés de EE. UU.; `es` natural en Colombia.
+- Acciones: verbos en infinitivo sin "to" (`eat`, no `to eat` ni `eating`), y el español también en infinitivo (`comer`). Lo pidió el instructor.
 
 `creditos.json`, un crédito por palabra:
 
@@ -69,13 +72,16 @@ Archivos: foto cuadrada 480×480 en WebP, calidad cercana a 76, máximo 80 KB. A
 {
   "id": "palabra-y-foto",
   "nombre": "Palabra y foto",
+  "nombreEn": "Word & Photo",
   "descripcion": "…",
+  "descripcionEn": "…",
   "necesita": { "palabras": 12, "foto": true, "audio": true },
   "modos": [ {"id": "jugar", "nombre": "Jugar"} ]
 }
 ```
 
 - Un tema sirve para un juego si tiene al menos `necesita.palabras` palabras y, si se piden, esa cantidad de fotos y de audios.
+- `nombreEn` y `descripcionEn` son obligatorios: inglés sencillo de EE. UU.
 - `modos` es informativo. El juego muestra y maneja sus propios modos.
 - Un juego futuro que necesite otro contenido (frases, diálogos) agrega un dato opcional a `tema.json` y a `necesita`. Ese cambio lo hace el arquitecto aquí, en `generar` y en `validar`; los juegos existentes no cambian.
 
@@ -106,9 +112,10 @@ export function montar(contenedor, contexto) { /* … */ return function desmont
 | `audio.callar()`, `audio.acierto()` | detener; dos notas de acierto |
 | `progreso.estrellas()` | 0 a 3, de este juego y tema |
 | `progreso.porRepasar()` | `slug[]` del tema, sin importar el juego |
-| `progreso.registrarPartida({estrellas, falladas, aciertos})` | guarda el resultado |
+| `progreso.registrarPartida({estrellas, dificil, falladas, aciertos})` | guarda el resultado; `dificil: true` si se jugó en difícil |
 | `progreso.soloEscuchar()`, `progreso.ponerSoloEscuchar(si)` | la preferencia del aprendiz |
-| `progreso.sinReloj()`, `progreso.ponerSinReloj(si)` | el aprendiz prefiere jugar sin límite de tiempo; todo juego con reloj la respeta |
+| `progreso.dificultad()`, `progreso.ponerDificultad(d)` | `'sin-reloj'`, `'normal'` o `'dificil'`; todo juego con reloj la respeta |
+| `progreso.ganoDificil()` | si este juego y tema ya se ganaron en difícil |
 | `ir.inicio()` | portada |
 | `ir.juego()` | temas de este juego |
 | `ui` | todo lo que exporta `ui.js` |
@@ -124,8 +131,8 @@ export function montar(contenedor, contexto) { /* … */ return function desmont
 ### `carga.js`
 ```
 type Palabra  = { slug, en, es, foto: url, audio: url }
-type Tema     = { id, nombre, grupo, programa?, ficha?, portada, words: Palabra[] }
-type TemaIndice = { id, nombre, grupo, programa?, palabras: number, fotos: number, audios: number }
+type Tema     = { id, nombre, nombreEn, grupo, programa?, programaEn?, ficha?, portada, words: Palabra[] }
+type TemaIndice = { id, nombre, nombreEn, grupo, programa?, programaEn?, palabras: number, fotos: number, audios: number }
 type Recursos = {
   total: number,
   orden: Palabra[],                    // el orden de descarga, distinto en cada visita
@@ -156,30 +163,34 @@ type Recursos = {
 ### `progreso.js`
 Clave de `localStorage`: `juegos-ingles-v1`.
 ```json
-{ "programa": null, "soloEscuchar": false, "sinReloj": false,
-  "estrellas": {"palabra-y-foto-ganaderia": 2}, "porRepasar": {"ganaderia": ["cow"]} }
+{ "programa": null, "soloEscuchar": false, "dificultad": "normal",
+  "estrellas": {"palabra-y-foto-ganaderia": 2}, "ganoDificil": {"palabra-y-foto-ganaderia": true}, "porRepasar": {"ganaderia": ["cow"]} }
 ```
-Si no existe, está dañada o el navegador no deja guardar, se usan estos valores vacíos y la página sigue; cada dato se revisa por separado. Un dato nuevo que pueda faltar (como `sinReloj`) no cambia la clave. Si el formato cambia, la clave pasa a `v2` y se copian los datos.
+Si no existe, está dañada o el navegador no deja guardar, se usan estos valores vacíos y la página sigue; cada dato se revisa por separado. Un dato nuevo que pueda faltar (como `dificultad` o `ganoDificil`) no cambia la clave. Los datos viejos tenían `sinReloj`: si falta `dificultad` y `sinReloj` es `true`, vale `'sin-reloj'`; al guardar de nuevo, ese dato viejo desaparece. Si el formato cambia, la clave pasa a `v2` y se copian los datos.
 
 - `programa() → string|null`, `ponerPrograma(p: string|null)`; vale `"general"` o el texto `programa` de un tema. Si ese programa ya no existe, la portada lo trata como `null`.
 - `soloEscuchar() → boolean`, `ponerSoloEscuchar(si: boolean)`
-- `sinReloj() → boolean`, `ponerSinReloj(si: boolean)`
+- `DIFICULTADES`: `['sin-reloj', 'normal', 'dificil']`
+- `dificultad() → string`, `ponerDificultad(d: string)`
+- `ganoDificil(juegoId, temaId) → boolean`
 - `estrellas(juegoId, temaId) → 0|1|2|3`
 - `porRepasar(temaId) → string[]`, la más reciente primero
-- `registrarPartida(juegoId, temaId, {estrellas?: number, falladas?: string[], aciertos?: string[]})`; una vez, al terminar (gane o pierda). Conserva el mejor número de estrellas. Suma `falladas` a las por repasar y quita `aciertos`, que son las acertadas al primer intento. Si una palabra viene en las dos listas, cuenta como fallada. Un repaso no envía `estrellas`.
+- `registrarPartida(juegoId, temaId, {estrellas?: number, dificil?: boolean, falladas?: string[], aciertos?: string[]})`; una vez, al terminar (gane o pierda). Conserva el mejor número de estrellas. Con `dificil` y al menos una estrella, recuerda que se ganó en difícil. Suma `falladas` a las por repasar y quita `aciertos`, que son las acertadas al primer intento. Si una palabra viene en las dos listas, cuenta como fallada. Un repaso no envía `estrellas`.
 - `progresoDe(juegoId, temaId) → contexto.progreso`
 
 Quien lea `porRepasar` ignora los `slug` que ya no estén en el tema.
 
 ### `ui.js`
 - `el(etiqueta, atributos, ...hijos) → HTMLElement`; el texto entra siempre como texto, nunca como HTML. `on` es la función del clic.
+- `bi(en, es, {soloEs}) → HTMLElement`; todo texto de la interfaz: el inglés y, debajo y más pequeño, el español. `en` y `es` son un texto o una lista con textos y nodos. `soloEs: true` en lo que lleva `role` `status` o `alert`: el lector de pantalla lee solo el español. Si falta un idioma, queda un error en la consola y las pruebas fallan. La página es `lang="es"` y `bi` marca cada parte.
 - `icono(id, clase = 'ico') → SVGElement`; `id` de `dibujos.js`
 - `estrellas(n) → HTMLElement` con texto para lector de pantalla
+- `insigniaDificil() → HTMLElement`; "Hard / Difícil", junto a las estrellas
 - `mezclar(lista) → lista nueva`
 - `tiempo(segundos) → '1:05'`
-- `anunciar(texto)`; lo lee el lector de pantalla
+- `anunciar(texto)`; lo lee el lector de pantalla. Corto y en español, igual que los `aria-label`
 - `enfocarTitulo(contenedor)`; enfoca su `h1` visible y sube la página
-- `confirmar({titulo, texto, si, no}) → Promise<boolean>`; `si` y `no` son los textos de los botones. Cerrar con Escape o quitar la pantalla = `false`.
+- `confirmar({titulo, texto, si, no}) → Promise<boolean>`; los cuatro son pares `[inglés, español]`; `si` y `no` son los textos de los botones. Cerrar con Escape o quitar la pantalla = `false`.
 - `menosMovimiento() → boolean`
 
 ### `dibujos.js`
@@ -202,7 +213,7 @@ Quien lea `porRepasar` ignora los `slug` que ya no estén en el tema.
 
 ## 6. Estilos
 
-- `comun/estilo.css` define variables, etiquetas básicas y estas clases, que cualquier juego puede usar: `.ancho .pantalla .fija .franja .cuerpo .btn .btn.fuerte .redondo .redondo.oir .enlace .ico .sr .marco .sinfoto .estrellas .interruptor .rio .repaso .acciones`, y `dialog`. También las clases de la portada y los créditos.
+- `comun/estilo.css` define variables, etiquetas básicas y estas clases, que cualquier juego puede usar: `.ancho .pantalla .fija .franja .cuerpo .btn .btn.fuerte .redondo .redondo.oir .enlace .ico .sr .marco .sinfoto .estrellas .insignia .bi .eleccion .interruptor .rio .repaso .acciones`, y `dialog`. También las clases de la portada y los créditos.
 - Variables: `--rio --hondo --tinta --sol --flor --blanco --titulo --texto`.
 - Los tamaños de letra van en `rem`, no en `px`: con la letra al doble nada se corta ni se monta. Lo que lleva texto usa altura mínima, no fija.
 - `juego.css`: todos los selectores empiezan por `.juego-<id>` y los `@keyframes` por `<id>-`. Solo está cargado mientras se juega. No cambia las clases comunes fuera del juego.

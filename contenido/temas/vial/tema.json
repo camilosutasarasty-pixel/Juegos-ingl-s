@@ -1,8 +1,10 @@
 {
   "id": "vial",
   "nombre": "Infraestructura Vial",
+  "nombreEn": "Road Construction",
   "grupo": "programa",
   "programa": "Construcción de Infraestructura Vial",
+  "programaEn": "Road Infrastructure Construction",
   "ficha": "3638852",
   "portada": "excavator",
   "words": [

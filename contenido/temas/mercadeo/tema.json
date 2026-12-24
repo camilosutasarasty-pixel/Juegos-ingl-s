@@ -1,8 +1,10 @@
 {
   "id": "mercadeo",
   "nombre": "Mercadeo",
+  "nombreEn": "Marketing",
   "grupo": "programa",
   "programa": "Desarrollo de Procesos de Mercadeo",
+  "programaEn": "Marketing Process Development",
   "ficha": "3424272",
   "portada": "supermarket",
   "words": [
