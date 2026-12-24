@@ -1,10 +1,10 @@
 [
-  {"id":"acciones","nombre":"Acciones diarias","grupo":"general","palabras":12,"fotos":12,"audios":12},
-  {"id":"comida","nombre":"Comida y bebida","grupo":"general","palabras":12,"fotos":12,"audios":12},
-  {"id":"casa","nombre":"Objetos de la casa","grupo":"general","palabras":12,"fotos":12,"audios":12},
-  {"id":"vial","nombre":"Infraestructura Vial","grupo":"programa","programa":"Construcción de Infraestructura Vial","palabras":12,"fotos":12,"audios":12},
-  {"id":"mercadeo","nombre":"Mercadeo","grupo":"programa","programa":"Desarrollo de Procesos de Mercadeo","palabras":12,"fotos":12,"audios":12},
-  {"id":"agricola","nombre":"Producción Agrícola","grupo":"programa","programa":"Gestión de la Producción Agrícola","palabras":12,"fotos":12,"audios":12},
-  {"id":"ganaderia","nombre":"Sistemas Ganaderos","grupo":"programa","programa":"Gestión de Sistemas Ganaderos Sostenibles","palabras":12,"fotos":12,"audios":12},
-  {"id":"topografia","nombre":"Topografía","grupo":"programa","programa":"Levantamientos Topográficos y Georreferenciación","palabras":12,"fotos":12,"audios":12}
+  {"id":"acciones","nombre":"Acciones diarias","nombreEn":"Daily actions","grupo":"general","palabras":12,"fotos":12,"audios":12},
+  {"id":"comida","nombre":"Comida y bebida","nombreEn":"Food and drinks","grupo":"general","palabras":12,"fotos":12,"audios":12},
+  {"id":"casa","nombre":"Objetos de la casa","nombreEn":"Around the house","grupo":"general","palabras":12,"fotos":12,"audios":12},
+  {"id":"vial","nombre":"Infraestructura Vial","nombreEn":"Road Construction","grupo":"programa","programa":"Construcción de Infraestructura Vial","programaEn":"Road Infrastructure Construction","palabras":12,"fotos":12,"audios":12},
+  {"id":"mercadeo","nombre":"Mercadeo","nombreEn":"Marketing","grupo":"programa","programa":"Desarrollo de Procesos de Mercadeo","programaEn":"Marketing Process Development","palabras":12,"fotos":12,"audios":12},
+  {"id":"agricola","nombre":"Producción Agrícola","nombreEn":"Crop Production","grupo":"programa","programa":"Gestión de la Producción Agrícola","programaEn":"Crop Production Management","palabras":12,"fotos":12,"audios":12},
+  {"id":"ganaderia","nombre":"Sistemas Ganaderos","nombreEn":"Livestock Systems","grupo":"programa","programa":"Gestión de Sistemas Ganaderos Sostenibles","programaEn":"Sustainable Livestock Systems Management","palabras":12,"fotos":12,"audios":12},
+  {"id":"topografia","nombre":"Topografía","nombreEn":"Land Surveying","grupo":"programa","programa":"Levantamientos Topográficos y Georreferenciación","programaEn":"Land Surveying and Georeferencing","palabras":12,"fotos":12,"audios":12}
 ]

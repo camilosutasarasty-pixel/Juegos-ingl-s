@@ -30,18 +30,23 @@ function medio(ruta, tipo, maxKB) { // existe, es de verdad del tipo que dice y 
   if (b.length > maxKB * 1024) mal(`${ruta} pesa ${Math.ceil(b.length / 1024)} KB; el máximo es ${maxKB} KB.`);
 }
 
+const programasEn = new Map(); // el mismo programa se llama igual en todos sus temas
+
 function revisarTema(id) {
   const base = `contenido/temas/${id}`, ruta = `${base}/tema.json`;
   if (!NOMBRE_VALIDO.test(id)) mal(`La carpeta ${base} solo puede tener minúsculas sin tilde, números y guiones.`);
   const t = leerJson(ruta), creditos = leerJson(`${base}/creditos.json`);
-  claves(ruta, t, ['id', 'nombre', 'grupo', 'programa', 'ficha', 'portada', 'words']);
+  claves(ruta, t, ['id', 'nombre', 'nombreEn', 'grupo', 'programa', 'programaEn', 'ficha', 'portada', 'words']);
   if (t.id !== id) mal(`${ruta}: "id" debe ser "${id}", igual que la carpeta.`);
-  if (!lleno(t.nombre)) mal(`${ruta}: falta "nombre".`);
+  for (const k of ['nombre', 'nombreEn']) if (!lleno(t[k])) mal(`${ruta}: falta "${k}".`);
   if (t.grupo === 'programa') {
-    if (!lleno(t.programa)) mal(`${ruta}: falta "programa".`);
+    for (const k of ['programa', 'programaEn']) if (!lleno(t[k])) mal(`${ruta}: falta "${k}".`);
+    const enIngles = programasEn.get(t.programa) ?? t.programaEn;
+    if (enIngles !== t.programaEn) mal(`${ruta}: "programaEn" debe ser "${enIngles}", como en los otros temas de ese programa.`);
+    programasEn.set(t.programa, enIngles);
     if (!/^\d{7}$/.test(t.ficha)) mal(`${ruta}: "ficha" debe tener 7 números.`);
   } else if (t.grupo !== 'general') mal(`${ruta}: "grupo" debe ser "general" o "programa".`);
-  else if ('programa' in t || 'ficha' in t) mal(`${ruta}: un tema general no lleva "programa" ni "ficha".`);
+  else if ('programa' in t || 'programaEn' in t || 'ficha' in t) mal(`${ruta}: un tema general no lleva "programa", "programaEn" ni "ficha".`);
   if (!Array.isArray(t.words)) return mal(`${ruta}: falta la lista "words".`);
   if (t.words.length < MIN_PALABRAS) mal(`El tema ${id} tiene ${t.words.length} palabras; el mínimo es ${MIN_PALABRAS}.`);
 
@@ -84,10 +89,10 @@ function revisarJuego(id) {
   for (const a of ['juego.js', 'juego.css', 'portada.svg']) if (!existsSync(`${RAIZ}${base}/${a}`)) mal(`Falta ${base}/${a}.`);
   for (const a of archivos(base)) if (a !== ruta && !/^[a-z0-9-]+\.(js|css|svg)$/.test(a.slice(base.length + 1))) mal(`Sobra el archivo ${a}.`);
   const f = leerJson(ruta), n = f.necesita || {};
-  claves(ruta, f, ['id', 'nombre', 'descripcion', 'necesita', 'modos']);
+  claves(ruta, f, ['id', 'nombre', 'nombreEn', 'descripcion', 'descripcionEn', 'necesita', 'modos']);
   claves(`${ruta}, "necesita"`, n, ['palabras', 'foto', 'audio']);
   if (f.id !== id) mal(`${ruta}: "id" debe ser "${id}", igual que la carpeta.`);
-  for (const k of ['nombre', 'descripcion']) if (!lleno(f[k])) mal(`${ruta}: falta "${k}".`);
+  for (const k of ['nombre', 'nombreEn', 'descripcion', 'descripcionEn']) if (!lleno(f[k])) mal(`${ruta}: falta "${k}".`);
   if (!Number.isInteger(n.palabras) || n.palabras < 1) mal(`${ruta}: "necesita.palabras" debe ser un número entero.`);
   for (const k of ['foto', 'audio']) if (typeof n[k] !== 'boolean') mal(`${ruta}: "necesita.${k}" debe ser true o false.`);
   if (!Array.isArray(f.modos) || !f.modos.length || !f.modos.every(m => NOMBRE_VALIDO.test(m.id) && lleno(m.nombre))) mal(`${ruta}: cada modo necesita "id" y "nombre".`);

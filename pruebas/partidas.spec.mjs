@@ -1,9 +1,8 @@
 // Palabra y foto: perder, quedarse sin tiempo, repasar, salir y toques torpes.
-import { CLAVE, TEMAS, abrirTema, acertar, empezar, expect, fallar, fotoDe, fotos, guardado, palabrasDe, pedida, test, vidas } from './ayuda.mjs';
+import { CLAVE, TEMAS, abrirTema, acertar, boton, empezar, expect, fallar, fotoDe, fotos, guardado, nivel, palabrasDe, pedida, test, vidas } from './ayuda.mjs';
 
 test.describe.configure({ mode: 'parallel' });
 const TEMA = TEMAS[0].id, OTRO = TEMAS[1], PALABRAS = palabrasDe(TEMA);
-const boton = (page, name) => page.getByRole('button', { name, exact: true });
 const reloj = page => page.locator('.pf-reloj');
 
 test('pierde los corazones, recarga y repasa hasta vaciar la lista', async ({ page }) => {
@@ -20,7 +19,7 @@ test('pierde los corazones, recarga y repasa hasta vaciar la lista', async ({ pa
   expect((await guardado(page)).porRepasar[TEMA].sort()).toEqual([...malas].sort());
 
   await page.reload();
-  await empezar(page, /^Repasar 3 palabras$/);
+  await empezar(page, 'Repasar 3 palabras');
   await expect(reloj(page)).toHaveCount(0);
   const orden = [await fallar(page, PALABRAS)]; // vuelve después de las otras dos
   for (let i = 0; i < 3; i++) orden.push(await acertar(page, PALABRAS));
@@ -29,7 +28,7 @@ test('pierde los corazones, recarga y repasa hasta vaciar la lista', async ({ pa
   await expect(page.getByRole('heading', { name: '¡Repaso terminado!' })).toBeVisible();
   await page.clock.runFor(700); // el resultado ignora los toques del primer medio segundo
   await boton(page, 'Volver a este tema').tap();
-  await expect(page.getByRole('button', { name: /^Repasar/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Repasar/ })).toHaveCount(0);
   expect((await guardado(page)).porRepasar[TEMA]).toEqual([]);
 });
 
@@ -59,12 +58,29 @@ test('un toque a una foto justo al acabarse el tiempo no abre otra cosa', async 
   await expect(titulo).toBeVisible();
 });
 
+test('acertar cuando el tiempo ya se cumplió: no suena otra palabra en el resultado', async ({ page }) => {
+  await abrirTema(page, TEMA);
+  await nivel(page, 'Difícil').check();
+  await empezar(page);
+  const p = await pedida(page, PALABRAS);
+  // El reloj mira la hora cada 0,2 s: el toque llega entre dos miradas.
+  await page.evaluate(slug => {
+    const ahora = performance.now.bind(performance);
+    performance.now = () => ahora() + 61_000;
+    document.querySelector(`.pf-op img[src$="/${slug}.webp"]`).closest('button').click();
+    window.ultimoSonido = null;
+  }, p.slug);
+  await expect(page.getByRole('heading', { name: 'Se acabó el tiempo' })).toBeVisible();
+  await page.clock.runFor(3000);
+  expect(await page.evaluate(() => window.ultimoSonido)).toBeNull();
+});
+
 test('Solo escuchar: la palabra aparece al acertar y la opción se recuerda', async ({ page }) => {
   await abrirTema(page, TEMA);
-  await page.getByRole('switch', { name: /^Solo escuchar/ }).tap();
+  await page.getByRole('switch', { name: /Solo escuchar/ }).tap();
   await empezar(page);
   await expect(reloj(page)).toHaveText(/^2:(30|29)$/);
-  await expect(page.locator('.pf-palabra')).toHaveText('Escucha la palabra');
+  await expect(page.locator('.pf-palabra')).toContainText('Escucha la palabra');
   // En la primera ronda hay dos fotos: si la primera no es, es la otra.
   await page.clock.runFor(300);
   await fotos(page).nth(0).tap();
@@ -72,15 +88,15 @@ test('Solo escuchar: la palabra aparece al acertar y la opción se recuerda', as
   const escrita = await page.locator('.pf-palabra').textContent();
   expect(PALABRAS.map(p => p.en)).toContain(escrita);
   await page.reload();
-  await expect(page.getByRole('switch', { name: /^Solo escuchar/ })).toBeChecked();
-  await expect(page.getByRole('switch', { name: /^Sin reloj/ })).not.toBeChecked();
+  await expect(page.getByRole('switch', { name: /Solo escuchar/ })).toBeChecked();
+  await expect(nivel(page, 'Normal')).toBeChecked();
 });
 
 test('Sin reloj: no hay reloj ni límite; corazones y estrellas siguen igual, y se recuerda', async ({ page }) => {
-  // Datos guardados antes de que existiera la opción.
+  // Datos guardados antes de que existieran las dificultades.
   await page.addInitScript(k => { if (!localStorage.getItem(k)) localStorage.setItem(k, '{"programa":null,"soloEscuchar":false,"estrellas":{},"porRepasar":{}}'); }, CLAVE);
   await abrirTema(page, TEMA);
-  const opcion = page.getByRole('switch', { name: /^Sin reloj/ });
+  const opcion = nivel(page, 'Sin reloj');
   await expect(opcion).not.toBeChecked();
   await opcion.tap();
   await empezar(page);
@@ -94,6 +110,64 @@ test('Sin reloj: no hay reloj ni límite; corazones y estrellas siguen igual, y 
   expect((await guardado(page)).estrellas[`palabra-y-foto-${TEMA}`]).toBe(2);
   await page.reload();
   await expect(opcion).toBeChecked();
+});
+
+test('quien había activado Sin reloj antes de las dificultades lo conserva, con sus estrellas', async ({ page }) => {
+  await page.addInitScript(([k, v]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, v); },
+    [CLAVE, JSON.stringify({ soloEscuchar: true, sinReloj: true, estrellas: { [`palabra-y-foto-${TEMA}`]: 2 }, porRepasar: { [TEMA]: [PALABRAS[0].slug] } })]);
+  await abrirTema(page, TEMA);
+  await expect(nivel(page, 'Sin reloj')).toBeChecked();
+  await expect(page.getByRole('switch', { name: /Solo escuchar/ })).toBeChecked();
+  await expect(boton(page, 'Repasar 1 palabra')).toBeVisible();
+  await nivel(page, 'Normal').check();
+  await page.reload();
+  await expect(nivel(page, 'Normal')).toBeChecked(); // el dato viejo ya no manda
+  expect((await guardado(page)).estrellas[`palabra-y-foto-${TEMA}`]).toBe(2);
+});
+
+test('Difícil: un minuto, y el reloj late al final', async ({ page }) => {
+  await abrirTema(page, TEMA);
+  await nivel(page, 'Difícil').check();
+  await expect(page.locator('.eleccion')).toContainText('Tienes 1 minuto.');
+  await page.getByRole('switch', { name: /Solo escuchar/ }).tap();
+  await expect(page.locator('.eleccion')).toContainText('Tienes 1 minuto y 15 segundos.');
+  await empezar(page);
+  await expect(reloj(page)).toHaveText(/^1:1[45]$/);
+  await boton(page, 'Salir del juego').tap();
+  await boton(page, 'Salir').tap();
+  await page.getByRole('switch', { name: /Solo escuchar/ }).tap();
+  await empezar(page);
+  await expect(reloj(page)).toHaveText(/^(1:00|0:59)$/);
+  await expect(reloj(page)).not.toHaveClass(/pf-late/);
+  await page.clock.runFor(47_000);
+  await expect(reloj(page)).toHaveClass(/pf-late/);
+  // Estas pruebas piden menos movimiento: el reloj cambia de color, pero no se mueve.
+  expect(await reloj(page).evaluate(r => getComputedStyle(r).animationName)).toBe('none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  expect(await reloj(page).evaluate(r => getComputedStyle(r).animationName)).toBe('palabra-y-foto-late');
+  await page.clock.runFor(15_000);
+  await expect(page.getByRole('heading', { name: 'Se acabó el tiempo' })).toBeVisible();
+  await expect(page.locator('.insignia')).toHaveCount(0);
+  expect((await guardado(page)).ganoDificil).toEqual({});
+});
+
+test('3 estrellas en Normal invitan a Difícil; ganar ahí deja la insignia', async ({ page }) => {
+  await abrirTema(page, TEMA);
+  await empezar(page);
+  for (let i = 0; i < 12; i++) await acertar(page, PALABRAS);
+  await expect(page.locator('.insignia')).toHaveCount(0);
+  await page.clock.runFor(700);
+  await boton(page, 'Probar Difícil').tap();
+  await expect(fotos(page).first()).toBeVisible();
+  await expect(reloj(page)).toHaveText(/^(1:00|0:59)$/);
+  await fallar(page, PALABRAS); // con un fallo también cuenta, y las 3 estrellas de antes no se pierden
+  for (let i = 0; i < 11; i++) await acertar(page, PALABRAS);
+  await expect(page.locator('.pf-podio .insignia')).toBeVisible();
+  expect((await guardado(page)).estrellas[`palabra-y-foto-${TEMA}`]).toBe(3);
+  await page.goto('./');
+  await page.reload();
+  await expect(page.locator(`a.tema[href$="-${TEMA}"]`).getByRole('img', { name: 'Ganaste en difícil' })).toBeVisible();
+  await expect(page.locator('.insignia')).toHaveCount(1);
 });
 
 test('atajos del teclado: solo con el foco en el juego y sin teclas combinadas', async ({ page }) => {
@@ -114,7 +188,7 @@ test('atajos del teclado: solo con el foco en el juego y sin teclas combinadas',
 test('Aprender con teclado: el foco no se pierde en ninguna tarjeta', async ({ page }) => {
   await abrirTema(page, TEMA);
   await boton(page, 'Aprender').tap();
-  await expect(page.locator('.pf-cuenta')).toHaveText('1 de 12');
+  await expect(page.locator('.pf-cuenta')).toHaveText('1 / 12');
   const conFoco = () => page.evaluate(() => { const a = document.activeElement; return a !== document.body && !a.closest('[inert]') && !a.disabled; });
   await boton(page, 'Siguiente').focus();
   for (let i = 0; i < 12; i++) {
@@ -122,7 +196,7 @@ test('Aprender con teclado: el foco no se pierde en ninguna tarjeta', async ({ p
     expect(await conFoco()).toBe(true);
     await page.clock.runFor(100);
     if (i === 1) await expect(page.locator('p.sr[role="status"]')).toHaveText(`${PALABRAS[2].es}. 3 de 12`);
-    if (i < 11) await expect(page.locator('.pf-cuenta')).toHaveText(`${i + 2} de 12`);
+    if (i < 11) await expect(page.locator('.pf-cuenta')).toHaveText(`${i + 2} / 12`);
   }
   for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowLeft');
   expect(await conFoco()).toBe(true);
@@ -188,7 +262,7 @@ test('en segundo plano el tiempo no corre', async ({ page }) => {
   await acertar(page, PALABRAS);
 });
 
-for (const [nombre, viewport] of Object.entries({ 'celular pequeño': { width: 360, height: 640 }, 'celular acostado': { width: 740, height: 320 }, computador: { width: 900, height: 800 } })) {
+for (const [nombre, viewport] of Object.entries({ 'celular pequeño': { width: 360, height: 640 }, 'celular mediano': { width: 390, height: 844 }, tableta: { width: 720, height: 800 }, 'celular acostado': { width: 740, height: 320 }, computador: { width: 900, height: 800 } })) {
   test(`las 6 fotos caben en la pantalla: ${nombre}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await abrirTema(page, TEMA);
@@ -199,5 +273,10 @@ for (const [nombre, viewport] of Object.entries({ 'celular pequeño': { width: 3
       await expect(f).toBeInViewport({ ratio: 0.99 });
       expect((await f.boundingBox()).width).toBeGreaterThan(80);
     }
+    // El aviso de un fallo no corre las fotos ni obliga a desplazarse.
+    const antes = await fotos(page).first().boundingBox();
+    await fallar(page, PALABRAS, false);
+    expect(await fotos(page).first().boundingBox()).toEqual(antes);
+    expect(await page.locator('.pf-jugada').evaluate(j => j.scrollHeight - j.clientHeight)).toBeLessThanOrEqual(0);
   });
 }

@@ -52,7 +52,10 @@ export const PORTADA = `<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMa
 <path fill="#2f7d47" d="M0 316c200-10 420 8 620 8s400-14 580-14v40H0Z"/>
 <rect y="332" width="1200" height="88" fill="url(#p-agua)"/>
 <g fill="none" stroke="#bfe9e0" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M430 352h54M700 346h90M540 398h40M812 392h64M960 360h70M250 366h80M90 392h60"/></g>
-<use href="#delfin" x="560" y="280" width="150" height="98"/>
+<clipPath id="p-aire"><path d="M0-400h1200v774H0Z"/></clipPath>
+<g fill="#e6fbf6"><g class="gotas sale"><circle cx="452" cy="346" r="8"/><circle cx="476" cy="318" r="6"/><circle cx="500" cy="338" r="9"/><circle cx="522" cy="310" r="5"/><circle cx="434" cy="322" r="5"/></g>
+<g class="gotas"><circle cx="782" cy="342" r="9"/><circle cx="808" cy="312" r="6"/><circle cx="832" cy="336" r="8"/><circle cx="762" cy="318" r="5"/><circle cx="852" cy="314" r="5"/></g></g>
+<g clip-path="url(#p-aire)"><g class="salto"><use href="#delfin" x="560" y="280" width="150" height="98"/></g></g>
 <path fill="#0f8881" d="M536 372c22-12 46-10 62-2 24-8 44-6 58 4-40 10-84 10-120-2Z"/>
 <path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M546 366c14-8 32-8 48-1M556 350l-7-9M572 346v-10"/>
 </svg>`;

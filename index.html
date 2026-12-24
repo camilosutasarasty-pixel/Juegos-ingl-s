@@ -2,13 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Palabras en inglés</title>
-<meta name="claude:search" content="Juegos para aprender vocabulario en inglés con fotos y audio, en español. Eliges tu programa de formación o vocabulario general, abres un tema, repasas las palabras y luego tocas la foto que corresponde a la palabra que ves y oyes, con tiempo, tres corazones y estrellas. Se ve como un río turquesa con cielo amarillo, un delfín rosado y dibujos de arte rupestre. También se conoce como juego de emparejar palabra e imagen, tarjetas de vocabulario o quiz de listening.">
+<title>Word Splash! ¡Zambúllete en el inglés!</title>
+<meta name="claude:search" content="Word Splash!, juegos para aprender vocabulario en inglés con fotos y audio. Los textos están en inglés sencillo con la traducción al español debajo. Eliges tu programa de formación o vocabulario general, abres un tema, repasas las palabras y luego tocas la foto que corresponde a la palabra que ves y oyes, con tres corazones, estrellas y tres dificultades: sin reloj, normal y difícil. Se ve como un río turquesa con cielo amarillo, un delfín rosado que salta y dibujos de arte rupestre. También se conoce como juego de emparejar palabra e imagen, tarjetas de vocabulario o quiz de listening.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Aprende vocabulario en inglés con fotos y audio. Elige tu programa, abre un tema y juega desde el celular.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
-<meta property="og:title" content="Palabras en inglés">
+<meta property="og:title" content="Word Splash! ¡Zambúllete en el inglés!">
 <meta property="og:description" content="Aprende vocabulario en inglés con fotos y audio. Elige tu programa, abre un tema y juega desde el celular.">
 <meta name="theme-color" content="#ffcd38">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23ffcd38'/%3E%3Cpath transform='translate(0 22)' fill='%23d3185f' d='M20 58C28 36 44 17 68 14c17-2 30 4 36 15 6 1 14 5 20 10 2 2 1 5-2 5-8 0-16-1-22-3-8 5-18 5-28 5-15 0-27 7-36 19 2 6 1 12-4 17-4-4-6-8-7-11-6 1-13 0-19-5 5-3 9-5 14-8Z'/%3E%3C/svg%3E">
@@ -25,19 +25,20 @@
 <link rel="preload" href="juegos/indice.json" as="fetch" crossorigin>
 <script>
 // Si app.js no llega (mala señal) o el navegador es muy viejo, se avisa en vez de dejar la página vacía.
-function sinPagina(titulo, texto) {
+function sinPagina(tituloEn, titulo, textoEn, texto) {
   var caja = document.getElementById('arranque');
   if (!caja) return;
-  caja.innerHTML = '<h2>' + titulo + '</h2><p>' + texto + '</p><button class="btn fuerte" type="button" onclick="location.reload()">Intentar de nuevo</button>';
+  var bi = function (en, es) { return '<span class="bi"><span lang="en">' + en + '</span><small lang="es">' + es + '</small></span>'; };
+  caja.innerHTML = '<h2>' + bi(tituloEn, titulo) + '</h2><p>' + bi(textoEn, texto) + '</p><button class="btn fuerte" type="button" onclick="location.reload()">' + bi('Try again', 'Intentar de nuevo') + '</button>';
 }
 </script>
-<script type="module" src="comun/app.js" onerror="sinPagina('No hay conexión', 'Revisa tus datos o el wifi y vuelve a intentar.')"></script>
+<script type="module" src="comun/app.js" onerror="sinPagina('No connection', 'No hay conexión', 'Check your data or Wi-Fi and try again.', 'Revisa tus datos o el wifi y vuelve a intentar.')"></script>
 </head>
 <body>
 <main id="pantalla" tabindex="-1">
-  <div class="estado" id="arranque" role="status"><h2>Cargando los juegos</h2></div>
+  <div class="estado" id="arranque" role="status"><h2><span class="bi"><span lang="en" aria-hidden="true">Loading the games</span><small lang="es">Cargando los juegos</small></span></h2></div>
 </main>
-<noscript><p class="estado">Esta página necesita JavaScript. Actívalo en tu navegador y vuelve a abrirla.</p><style>#arranque{display:none}</style></noscript>
-<script nomodule>sinPagina('Tu navegador es muy antiguo', 'Actualízalo o abre este enlace con Chrome.');</script>
+<noscript><p class="estado"><span class="bi"><span lang="en">This page needs JavaScript. Turn it on in your browser and open the page again.</span><small lang="es">Esta página necesita JavaScript. Actívalo en tu navegador y vuelve a abrirla.</small></span></p><style>#arranque{display:none}</style></noscript>
+<script nomodule>sinPagina('Your browser is too old', 'Tu navegador es muy antiguo', 'Update it or open this link in Chrome.', 'Actualízalo o abre este enlace con Chrome.');</script>
 </body>
 </html>

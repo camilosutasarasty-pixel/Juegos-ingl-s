@@ -8,7 +8,7 @@ Para el programador del juego. Las reglas **[M1] a [M4]** llevan su porqué.
 - Es un juego de reconocimiento. No comprueba que el aprendiz sepa escribir, pronunciar ni usar la palabra en una frase.
 
 ## Progresión recomendada
-Aprender, Jugar, Repasar lo fallado, Solo escuchar. Es una sugerencia: ningún modo se bloquea.
+Aprender, Jugar en Normal, Repasar lo fallado, Difícil, Solo escuchar. Es una sugerencia: ningún modo se bloquea.
 
 | Rondas | Fotos | Para qué |
 |---|---|---|
@@ -26,7 +26,15 @@ Cada palabra sale una sola vez por partida, en orden al azar. Si un tema llega a
 
 **Solo escuchar.** Igual que Jugar, pero la palabra escrita aparece solo al acertar, en el segundo fallo de la ronda (M3) o al perder el último corazón. Si el audio falla, se muestra la palabra para no bloquear al aprendiz.
 
-**Sin reloj.** Una opción que se recuerda y se combina con Jugar y con Solo escuchar: no se ve ni corre el reloj. Los corazones y las estrellas no cambian. Es para quien lee despacio, usa lector de pantalla o se angustia con el tiempo.
+**Dificultad.** Una elección que se recuerda y se combina con Jugar y con Solo escuchar. Solo cambia el reloj; las rondas, los corazones y las estrellas son iguales. No afecta a Repasar.
+
+| Dificultad | Jugar | Solo escuchar | Para quién |
+|---|---|---|---|
+| Sin reloj | sin límite | sin límite | Quien lee despacio, usa lector de pantalla o se angustia con el tiempo |
+| Normal | 120 s | 150 s | El punto de partida |
+| Difícil | 60 s | 75 s | Quien ya reconoce las palabras y quiere rapidez |
+
+En Difícil, el reloj late en los últimos 15 segundos (con "menos movimiento" solo cambia de color). Ganar en Difícil, con cualquier número de estrellas, deja una insignia junto a las estrellas del tema: es la razón para intentarlo, sin quitarle nada a quien juega en Normal.
 
 **Repasar.** Solo las palabras pendientes del tema, siempre con 4 fotos. Reglas en M1. Respeta la opción "Solo escuchar" si está activa.
 
@@ -48,25 +56,26 @@ Cada palabra sale una sola vez por partida, en orden al azar. Si un tema llega a
 - *Por qué:* recordar algo otra vez, con una pausa en medio, lo fija mejor que solo verlo. Un acierto entre 4 fotos puede ser suerte (1 de 4), pero si la palabra no quedó aprendida, volverá a la lista al fallarla en otra partida.
 
 ### [M2] Las fotos equivocadas se vuelven más difíciles
-- Dos palabras del tema son **parecidas** si en inglés empiezan por la misma letra (*cow / calf*, *singing / swimming*) o comparten una palabra completa (*traffic cone / traffic light*). Se calcula con el banco actual; no hay que agregar datos.
+- Dos palabras del tema son **parecidas** si en inglés empiezan por la misma letra (*cow / calf*, *sing / swim*) o comparten una palabra completa (*traffic cone / traffic light*). Se calcula con el banco actual; no hay que agregar datos.
 - Rondas 1 a 3: la otra foto no es parecida. Rondas 4 a 7 y Repasar: entra 1 parecida, si existe. Rondas 8 a 12: entran todas las que existan, hasta 3.
 - Los puestos que falten se llenan al azar con las no parecidas. Nunca se repite una foto en la ronda.
 - Alcance real: ayuda sobre todo en acciones, comida, vial y ganadería. En topografía casi no hay parecidas.
 - *Por qué:* con opciones muy distintas basta captar el comienzo de la palabra. Con parecidas hay que atender a la palabra entera.
 
 ### [M3] El error enseña, y cada palabra cuesta máximo un corazón
-- **Primer fallo de la ronda:** quita 1 corazón, bloquea esa foto y avisa qué era: *Esa es "calf" (ternero). Escucha otra vez.* Un segundo largo después (1,2 s) vuelve a sonar la palabra buscada, para que no tape el aviso del lector de pantalla; mientras tanto ya se puede tocar otra foto o el altavoz. No suena la palabra equivocada.
+- **Primer fallo de la ronda:** quita 1 corazón, bloquea esa foto y avisa qué era, la palabra arriba y su significado abajo: *That's "calf". Listen again.* / *Esa es "ternero". Escucha otra vez.* Un segundo largo después (1,2 s) vuelve a sonar la palabra buscada, para que no tape el aviso del lector de pantalla; mientras tanto ya se puede tocar otra foto o el altavoz. No suena la palabra equivocada.
 - **Segundo fallo en la misma ronda:** no quita corazón. Se resalta la foto correcta y se muestra la palabra escrita; el aprendiz debe tocarla para seguir.
 - En Repasar pasa lo mismo, pero sin corazones.
 - Si el primer fallo quita el último corazón, se muestra la correcta 2,6 segundos, mientras suena la palabra, y termina.
 - *Por qué:* se aprende también la palabra confundida, y los corazones miden palabras no sabidas, no toques.
 
 ### [M4] Más tiempo
-- Jugar: **120 segundos**. Solo escuchar: **150**. Con **Sin reloj**, no hay límite. El reloj sigue detenido durante los mensajes de acierto y mientras faltan fotos.
-- *Por qué:* en 90 segundos hay 7,5 por palabra, contando oírla y mirar 6 fotos en una pantalla pequeña. Con prisa, un principiante toca por adivinar. Son 10 segundos por palabra: un punto de partida por ajustar al ver jugar al primer grupo, no una medida comprobada.
+- En Normal: **120 segundos** y, en Solo escuchar, **150**. En Difícil, la mitad: **60** y **75**. El reloj sigue detenido durante los mensajes de acierto y mientras faltan fotos.
+- *Por qué:* en 90 segundos hay 7,5 por palabra, contando oírla y mirar 6 fotos en una pantalla pequeña. Con prisa, un principiante toca por adivinar. Son 10 segundos por palabra: un punto de partida por ajustar al ver jugar al primer grupo, no una medida comprobada. En Difícil son 5 por palabra, y es justo porque el aprendiz lo elige y ya conoce las palabras.
 
 ## Mensajes
-- **Acierto:** sello, dos notas, elogio corto y traducción: *¡Muy bien! Es "vaca".* Pausa de 1,1 segundos.
+- **Idioma:** inglés sencillo y, debajo y más pequeña, la traducción. La de la palabra pedida solo sale al responder.
+- **Acierto:** sello, dos notas, elogio corto y traducción: *Great job! It's "cow".* / *¡Muy bien! Es "vaca".* Pausa de 1,1 segundos.
 - **Fallo:** según M3. Para el lector de pantalla el aviso es más corto y sin inglés: *Esa es ternero. Quedan 2 corazones.* Tono tranquilo, sin sonido de error. El color siempre va con sello y texto.
 
 ## Puntaje
@@ -83,4 +92,4 @@ Se guarda el mejor resultado por tema y nunca baja. La rapidez no da estrellas: 
 ## Al terminar
 Los toques de los primeros 0,6 segundos no cuentan: así un toque a una foto no cae en un botón del resultado.
 
-Lista de falladas con foto, inglés, español y audio. Si hay falladas, el botón principal es *Repasar*; si no, *Jugar otra vez* con la invitación a probar Solo escuchar.
+Lista de falladas con foto, inglés, español y audio. Si hay falladas, el botón principal es *Repasar*; si no, *Jugar otra vez* con un solo reto: tras 3 estrellas en Normal, *Try Hard mode* (Probar Difícil); en Difícil o Sin reloj, probar Solo escuchar.

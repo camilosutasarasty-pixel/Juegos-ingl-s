@@ -1,25 +1,37 @@
 # Guía para el instructor
 
-La página se llama **Palabras en inglés** y está en:
+La página se llama **Word Splash!** (¡Zambúllete en el inglés!) y está en:
 https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/
 
 ## Qué tiene
-- Un juego, **Palabra y foto**: se ve y se oye una palabra en inglés, y se toca la foto correcta.
+- Un juego, **Word & Photo** (Palabra y foto): se ve y se oye una palabra en inglés, y se toca la foto correcta.
 - 8 temas de 12 palabras, cada una con foto, traducción y audio estadounidense.
+- Todos los textos están en inglés sencillo y, debajo y más pequeño, en español. Así practican también al leer los botones.
 - No pide cuenta ni contraseña.
 
 ## Cómo la usa el aprendiz
-1. Abre el enlace en su celular y elige su programa o "Vocabulario general". La página recuerda la elección.
-2. Toca un tema y empieza por **Aprender**: ve cada foto con su palabra y oye el audio.
-3. Toca **Jugar**: 12 rondas, 2 minutos y 3 corazones.
-4. Al final ve sus estrellas. Si falló palabras, toca **Repasar**, sin reloj ni corazones.
-5. Cuando ya le vaya bien, activa **Solo escuchar**: oye la palabra, pero no la ve escrita.
-6. Si el tiempo lo afana, activa **Sin reloj**: juega sin límite, con los mismos corazones y estrellas.
+1. Abre el enlace en su celular y elige su programa o "General vocabulary" (Vocabulario general). La página recuerda la elección.
+2. Toca un tema y empieza por **Learn** (Aprender): ve cada foto con su palabra y oye el audio.
+3. Toca **Play** (Jugar): 12 rondas y 3 corazones.
+4. Al final ve sus estrellas. Si falló palabras, toca **Review** (Repasar), sin reloj ni corazones.
+5. Cuando ya le vaya bien, activa **Listen only** (Solo escuchar): oye la palabra, pero no la ve escrita.
+
+## La dificultad
+Se elige en la pantalla de cada tema y la página la recuerda. Las palabras, los corazones y las estrellas son iguales en las tres; solo cambia el tiempo.
+
+| Opción | Tiempo | Para quién |
+|---|---|---|
+| **No timer** (Sin reloj) | Sin límite | Quien lee despacio o se afana con el tiempo |
+| **Normal** | 2 minutos | Para empezar |
+| **Hard** (Difícil) | 1 minuto; el reloj late en los últimos 15 segundos | Quien ya gana en Normal |
+
+- Con **Listen only** hay un poco más de tiempo: 2 minutos y medio en Normal, y 1 minuto y 15 segundos en Hard.
+- Quien gana en Hard ve la insignia **Hard** junto a las estrellas de ese tema. Quien saca 3 estrellas en Normal recibe la invitación **Try Hard mode** (Probar Difícil).
 
 Si no suena, que suba el volumen, quite el modo silencio y toque el altavoz.
 
 ## Enviar un tema directo
-Copia el enlace de la tabla y pégalo en WhatsApp o Classroom. También puedes tocar **Copiar enlace** debajo de cada tema en la página.
+Copia el enlace de la tabla y pégalo en WhatsApp o Classroom. También puedes tocar **Copy link** (Copiar enlace) debajo de cada tema en la página.
 
 | Tema | Enlace |
 |---|---|

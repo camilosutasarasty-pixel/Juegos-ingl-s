@@ -9,7 +9,8 @@ Lee antes `CLAUDE.md` y las secciones 1 y 2 de `docs/FORMATOS.md`. No se toca `j
 
 ## 0. Qué hace falta saber
 - Sobre qué es y si es general o de un programa.
-- Si es de un programa que ya está, copia `programa` y `ficha` de otro tema suyo. Si es nuevo, pide al dueño el nombre exacto y la ficha. No los inventes.
+- El nombre del tema va en español (`nombre`) y en inglés de EE. UU. (`nombreEn`); el del programa, en `programa` y `programaEn`. El inglés lo pones tú y lo comprueba `revisor-ingles`.
+- Si es de un programa que ya está, copia `programa`, `programaEn` y `ficha` de otro tema suyo. Si es nuevo, pide al dueño el nombre exacto y la ficha. No los inventes.
 - Lo demás lo decides tú. Trabaja en una rama nueva creada desde `main`.
 
 ## 1. Pasos y agentes
@@ -17,7 +18,7 @@ Lee antes `CLAUDE.md` y las secciones 1 y 2 de `docs/FORMATOS.md`. No se toca `j
 | Orden | Agente | Qué hace |
 |---|---|---|
 | 1 | `vocabulario-*` del área (sin uno propio, `vocabulario-general`) | `contenido/temas/<tema>/tema.json` con 12 palabras y 4 o 5 de reserva en su informe |
-| 2 | `revisor-ingles` | Revisa ortografía, inglés de EE. UU. y traducción de Colombia, antes de buscar fotos |
+| 2 | `revisor-ingles` | Revisa ortografía, inglés de EE. UU. (también `nombreEn` y `programaEn`) y traducción de Colombia, antes de buscar fotos |
 | 3 | `fotos` y `audio`, a la vez | `img/`, `creditos.json` y `portada.jpg`; `audio/` |
 | 4 | `revisor-ingles`, `privacidad` y `probador`, a la vez | Que cada foto muestre su palabra y no otra; licencias y datos; una partida completa del tema |
 
