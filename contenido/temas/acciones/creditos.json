@@ -82,5 +82,61 @@
     "title": "Acceleration!",
     "license": "CC BY 2.0",
     "src": "f75296ea432224e8"
+  },
+  "walk": {
+    "author": "Jimmy Harris",
+    "url": "https://www.flickr.com/photos/jimmyharris/23509545",
+    "title": "Jungle canopy walk, Taman Negara",
+    "license": "CC BY 2.0",
+    "src": "f3ff2d41fec357f1"
+  },
+  "jump": {
+    "author": "Harold Kuiper",
+    "url": "https://www.flickr.com/photos/haroldkuiper/7449622178",
+    "title": "I believe I can fly - I believe I can touch the sky...",
+    "license": "CC BY 2.0",
+    "src": "ff7b9ad7717e11dc"
+  },
+  "climb": {
+    "author": "Konstantin Malanchev",
+    "url": "https://www.flickr.com/photos/hombit/6002720784",
+    "title": "DSC_0273",
+    "license": "CC BY 2.0",
+    "src": "85911581bcb18f88"
+  },
+  "hug": {
+    "author": "mat's eye",
+    "url": "https://www.flickr.com/photos/matte0ne/5030087258/",
+    "title": "bf friendship",
+    "license": "CC BY 2.0",
+    "src": "dd5669c3169e107a"
+  },
+  "paint": {
+    "author": "Logan C",
+    "url": "https://www.flickr.com/photos/cadwallader/4485695734",
+    "title": "MasterBedroom Painting",
+    "license": "CC BY 2.0",
+    "src": "cdc7d715c5908429"
+  },
+  "fish": {
+    "author": "popofatticus",
+    "url": "https://www.flickr.com/photos/barretthall/966166393",
+    "title": "fisherman",
+    "license": "CC BY 2.0",
+    "src": "dae06186d7f1f4fb"
+  },
+  "call": {
+    "author": "chiyeumotnguoi_laanhthoi2001",
+    "url": "https://www.flickr.com/photos/thu_qb/1275636052",
+    "title": "radar controller",
+    "license": "CC BY 2.0",
+    "src": "f4f4568fd0336b0e"
+  },
+  "ride-a-bike": {
+    "author": "Pavel Kazachkov",
+    "url": "https://www.flickr.com/photos/koraxdc/9058963480",
+    "title": "Участники велопарада",
+    "license": "CC BY 2.0",
+    "src": "e6b845275ac67bea"
   }
 }

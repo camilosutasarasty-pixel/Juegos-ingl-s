@@ -3,7 +3,6 @@
   "nombre": "Comida y bebida",
   "nombreEn": "Food and drinks",
   "grupo": "general",
-  "portada": "bread",
   "words": [
     {"slug": "bread", "en": "bread", "es": "pan"},
     {"slug": "rice", "en": "rice", "es": "arroz"},
@@ -16,6 +15,14 @@
     {"slug": "chicken", "en": "chicken", "es": "pollo"},
     {"slug": "soup", "en": "soup", "es": "sopa"},
     {"slug": "salad", "en": "salad", "es": "ensalada"},
-    {"slug": "cookie", "en": "cookie", "es": "galleta"}
+    {"slug": "cookie", "en": "cookie", "es": "galleta"},
+    {"slug": "orange", "en": "orange", "es": "naranja"},
+    {"slug": "carrot", "en": "carrot", "es": "zanahoria"},
+    {"slug": "pizza", "en": "pizza", "es": "pizza"},
+    {"slug": "ice-cream", "en": "ice cream", "es": "helado"},
+    {"slug": "cake", "en": "cake", "es": "torta"},
+    {"slug": "fish", "en": "fish", "es": "pescado"},
+    {"slug": "pineapple", "en": "pineapple", "es": "piña"},
+    {"slug": "potato", "en": "potato", "es": "papa"}
   ]
 }

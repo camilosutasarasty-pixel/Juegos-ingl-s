@@ -79,7 +79,7 @@ test('Solo escuchar: la palabra aparece al acertar y la opción se recuerda', as
   await abrirTema(page, TEMA);
   await page.getByRole('switch', { name: /Solo escuchar/ }).tap();
   await empezar(page);
-  await expect(reloj(page)).toHaveText(/^2:(30|29)$/);
+  await expect(reloj(page)).toHaveText(/^1:1[45]$/);
   await expect(page.locator('.pf-palabra')).toContainText('Escucha la palabra');
   // En la primera ronda hay dos fotos: si la primera no es, es la otra.
   await page.clock.runFor(300);
@@ -106,7 +106,7 @@ test('Sin reloj: no hay reloj ni límite; corazones y estrellas siguen igual, y 
   await expect(vidas(page)).toHaveAttribute('aria-label', '2 de 3 corazones');
   for (let i = 0; i < 11; i++) await acertar(page, PALABRAS);
   await expect(page.getByRole('heading', { name: '¡Muy bien!' })).toBeVisible();
-  await expect(page.locator('.pf-podio')).toContainText('Terminaste las 12 palabras.');
+  await expect(page.locator('.pf-podio')).toContainText('Practicaste 12 palabras.');
   expect((await guardado(page)).estrellas[`palabra-y-foto-${TEMA}`]).toBe(2);
   await page.reload();
   await expect(opcion).toBeChecked();
@@ -125,21 +125,28 @@ test('quien había activado Sin reloj antes de las dificultades lo conserva, con
   expect((await guardado(page)).estrellas[`palabra-y-foto-${TEMA}`]).toBe(2);
 });
 
-test('Difícil: un minuto, y el reloj late al final', async ({ page }) => {
+test('Normal: un minuto. Difícil: la mitad, y el reloj late al final', async ({ page }) => {
   await abrirTema(page, TEMA);
+  const dice = (en, es) => expect(page.locator('.eleccion p .bi > *')).toHaveText([en, es]);
+  const soloEscuchar = page.getByRole('switch', { name: /Solo escuchar/ });
+  await dice('You have 1 minute.', 'Tienes 1 minuto.');
+  await soloEscuchar.tap();
+  await dice('You have 1 minute and 15 seconds.', 'Tienes 1 minuto y 15 segundos.');
   await nivel(page, 'Difícil').check();
-  await expect(page.locator('.eleccion')).toContainText('Tienes 1 minuto.');
-  await page.getByRole('switch', { name: /Solo escuchar/ }).tap();
-  await expect(page.locator('.eleccion')).toContainText('Tienes 1 minuto y 15 segundos.');
+  await dice('You have 45 seconds.', 'Tienes 45 segundos.');
+  await soloEscuchar.tap();
+  await dice('You have 30 seconds.', 'Tienes 30 segundos.');
+  await soloEscuchar.tap();
   await empezar(page);
-  await expect(reloj(page)).toHaveText(/^1:1[45]$/);
+  await expect(reloj(page)).toHaveText(/^0:4[45]$/);
   await boton(page, 'Salir del juego').tap();
   await boton(page, 'Salir').tap();
-  await page.getByRole('switch', { name: /Solo escuchar/ }).tap();
+  await soloEscuchar.tap();
   await empezar(page);
-  await expect(reloj(page)).toHaveText(/^(1:00|0:59)$/);
-  await expect(reloj(page)).not.toHaveClass(/pf-late/);
-  await page.clock.runFor(47_000);
+  await expect(reloj(page)).toHaveText(/^0:(30|29)$/);
+  await page.clock.runFor(15_000);
+  await expect(reloj(page)).not.toHaveClass(/pf-poco|pf-late/);
+  await page.clock.runFor(6_000);
   await expect(reloj(page)).toHaveClass(/pf-late/);
   // Estas pruebas piden menos movimiento: el reloj cambia de color, pero no se mueve.
   expect(await reloj(page).evaluate(r => getComputedStyle(r).animationName)).toBe('none');
@@ -159,7 +166,7 @@ test('3 estrellas en Normal invitan a Difícil; ganar ahí deja la insignia', as
   await page.clock.runFor(700);
   await boton(page, 'Probar Difícil').tap();
   await expect(fotos(page).first()).toBeVisible();
-  await expect(reloj(page)).toHaveText(/^(1:00|0:59)$/);
+  await expect(reloj(page)).toHaveText(/^0:(30|29)$/);
   await fallar(page, PALABRAS); // con un fallo también cuenta, y las 3 estrellas de antes no se pierden
   for (let i = 0; i < 11; i++) await acertar(page, PALABRAS);
   await expect(page.locator('.pf-podio .insignia')).toBeVisible();
@@ -188,18 +195,83 @@ test('atajos del teclado: solo con el foco en el juego y sin teclas combinadas',
 test('Aprender con teclado: el foco no se pierde en ninguna tarjeta', async ({ page }) => {
   await abrirTema(page, TEMA);
   await boton(page, 'Aprender').tap();
-  await expect(page.locator('.pf-cuenta')).toHaveText('1 / 12');
+  const n = PALABRAS.length;
+  await expect(page.locator('.pf-cuenta')).toHaveText(`1 / ${n}`);
   const conFoco = () => page.evaluate(() => { const a = document.activeElement; return a !== document.body && !a.closest('[inert]') && !a.disabled; });
   await boton(page, 'Siguiente').focus();
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < n; i++) {
     await page.keyboard.press('Enter');
     expect(await conFoco()).toBe(true);
     await page.clock.runFor(100);
-    if (i === 1) await expect(page.locator('p.sr[role="status"]')).toHaveText(`${PALABRAS[2].es}. 3 de 12`);
-    if (i < 11) await expect(page.locator('.pf-cuenta')).toHaveText(`${i + 2} / 12`);
+    if (i === 1) await expect(page.locator('p.sr[role="status"]')).toHaveText(`${PALABRAS[2].es}. 3 de ${n}`);
+    if (i < n - 1) await expect(page.locator('.pf-cuenta')).toHaveText(`${i + 2} / ${n}`);
   }
-  for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowLeft');
+  for (let i = 0; i < n; i++) await page.keyboard.press('ArrowLeft');
   expect(await conFoco()).toBe(true);
+});
+
+test('Aprender: se puede jugar desde cualquier tarjeta', async ({ page }) => {
+  await abrirTema(page, TEMA);
+  await boton(page, 'Aprender').tap();
+  for (let i = 0; i < 2; i++) await boton(page, 'Siguiente').tap();
+  await expect(page.locator('.pf-cuenta')).toHaveText(`3 / ${PALABRAS.length}`);
+  const jugar = boton(page.locator('.pf-mando'), 'Jugar');
+  await expect(jugar).toBeInViewport({ ratio: 1 });
+  await jugar.tap();
+  await expect(fotos(page).first()).toBeVisible();
+  await acertar(page, PALABRAS);
+});
+
+test('dos partidas seguidas: la segunda trae las palabras que no habían salido, y las falladas van primero', async ({ page }) => {
+  // Datos de antes de que se recordaran las palabras practicadas.
+  await page.addInitScript(([k, v]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, v); },
+    [CLAVE, JSON.stringify({ dificultad: 'sin-reloj', porRepasar: { [TEMA]: [PALABRAS.at(-1).slug] } })]);
+  await abrirTema(page, TEMA);
+  const partida = async () => {
+    await expect(fotos(page).first()).toBeVisible();
+    const salen = [await fallar(page, PALABRAS)];
+    for (let i = 0; i < 11; i++) salen.push(await acertar(page, PALABRAS));
+    await expect(page.locator('.pf-podio')).toBeVisible();
+    expect(new Set(salen).size).toBe(12);
+    await page.clock.runFor(700);
+    return salen;
+  };
+  await boton(page, 'Jugar').tap();
+  const una = await partida();
+  expect(una).toContain(PALABRAS.at(-1).slug); // la pendiente no se queda por fuera
+  await page.reload(); // también se recuerda al volver otro día
+  await boton(page, 'Jugar').tap();
+  const dos = await partida();
+  expect(dos).toContain(una[0]); // la que se falló
+  const nuevas = PALABRAS.map(p => p.slug).filter(s => !una.includes(s));
+  expect(dos.filter(s => nuevas.includes(s)).length).toBe(Math.min(11, nuevas.length));
+  expect((await guardado(page)).practicadas[TEMA].slice(-12).sort()).toEqual([...dos].sort());
+});
+
+test('el reloj espera a que suene la palabra y a que se pueda tocar, y como máximo 0,4 segundos', async ({ page }) => {
+  await page.addInitScript(() => {
+    // El sonido empieza solo cuando la prueba lo dice.
+    HTMLMediaElement.prototype.play = function () { window.sonar = () => this.onplaying?.(); return new Promise(() => {}); };
+  });
+  await abrirTema(page, TEMA);
+  await nivel(page, 'Difícil').check();
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+  const falta = () => reloj(page).textContent();
+  await boton(page, 'Jugar').tap();
+  await page.clock.runFor(390);
+  expect(await falta()).toBe('0:30');
+  await page.clock.runFor(1010); // 1,4 s después de salir la palabra, sin sonido: corrió 1 s justo
+  expect(await falta()).toBe('0:29');
+  await page.clock.runFor(200);
+  expect(await falta()).toBe('0:29');
+  const p = await pedida(page, PALABRAS); // 0,3 s más
+  await fotoDe(page, p.slug).tap();
+  await page.clock.runFor(1100); // nueva ronda; van 1,5 s
+  await page.evaluate(() => window.sonar());
+  await page.clock.runFor(700); // desde 0,25 s, no desde 0,4: van casi 2 s
+  expect(await falta()).toBe('0:29');
+  await page.clock.runFor(200);
+  expect(await falta()).toBe('0:28');
 });
 
 test('toques repetidos cuentan una sola vez', async ({ page }) => {
@@ -258,7 +330,7 @@ test('en segundo plano el tiempo no corre', async ({ page }) => {
   await ocultar(true);
   await page.clock.runFor(130_000);
   await ocultar(false);
-  await expect(reloj(page)).toHaveText(/^(2:00|1:5\d)$/);
+  await expect(reloj(page)).toHaveText(/^(1:00|0:5\d)$/);
   await acertar(page, PALABRAS);
 });
 

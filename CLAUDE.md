@@ -26,7 +26,7 @@ El dueño es instructor de inglés y no programa. Háblale en español, sin tér
 - `npm run generar`: después de cambiar un tema o una ficha de juego.
 - `npm run validar`: revisa contenido, licencias y datos personales. Siempre antes de entregar.
 - `npm run probar`: juega en un navegador (la primera vez, `npm ci`).
-- `python3 herramientas/portadas.py <tema>`: foto de portada. `python3 herramientas/audio.py <tema>`: audios que falten.
+- `python3 herramientas/audio.py <tema>`: audios que falten.
 
 ## Decisiones
 - Sin compilación ni librerías: la página se publica tal como está y dura años sin mantenimiento.

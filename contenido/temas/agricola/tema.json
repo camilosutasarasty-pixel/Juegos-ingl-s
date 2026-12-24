@@ -6,7 +6,6 @@
   "programa": "Gestión de la Producción Agrícola",
   "programaEn": "Crop Production Management",
   "ficha": "3423418",
-  "portada": "tractor",
   "words": [
     {"slug": "soil", "en": "soil", "es": "suelo"},
     {"slug": "seeds", "en": "seeds", "es": "semillas"},
@@ -19,6 +18,14 @@
     {"slug": "combine-harvester", "en": "combine harvester", "es": "cosechadora"},
     {"slug": "wheelbarrow", "en": "wheelbarrow", "es": "carretilla"},
     {"slug": "irrigation", "en": "irrigation", "es": "riego"},
-    {"slug": "greenhouse", "en": "greenhouse", "es": "invernadero"}
+    {"slug": "greenhouse", "en": "greenhouse", "es": "invernadero"},
+    {"slug": "bee", "en": "bee", "es": "abeja"},
+    {"slug": "grasshopper", "en": "grasshopper", "es": "saltamontes"},
+    {"slug": "bananas", "en": "bananas", "es": "bananos"},
+    {"slug": "pineapple", "en": "pineapple", "es": "piña"},
+    {"slug": "tomatoes", "en": "tomatoes", "es": "tomates"},
+    {"slug": "chili-pepper", "en": "chili pepper", "es": "ají"},
+    {"slug": "papaya", "en": "papaya", "es": "papaya"},
+    {"slug": "gloves", "en": "gloves", "es": "guantes"}
   ]
 }

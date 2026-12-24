@@ -3,7 +3,6 @@
   "nombre": "Acciones diarias",
   "nombreEn": "Daily actions",
   "grupo": "general",
-  "portada": "read",
   "words": [
     {"slug": "eat", "en": "eat", "es": "comer"},
     {"slug": "drink", "en": "drink", "es": "beber"},
@@ -16,6 +15,14 @@
     {"slug": "dance", "en": "dance", "es": "bailar"},
     {"slug": "sing", "en": "sing", "es": "cantar"},
     {"slug": "shop", "en": "shop", "es": "ir de compras"},
-    {"slug": "drive", "en": "drive", "es": "manejar"}
+    {"slug": "drive", "en": "drive", "es": "manejar"},
+    {"slug": "walk", "en": "walk", "es": "caminar"},
+    {"slug": "jump", "en": "jump", "es": "saltar"},
+    {"slug": "climb", "en": "climb", "es": "escalar"},
+    {"slug": "hug", "en": "hug", "es": "abrazar"},
+    {"slug": "paint", "en": "paint", "es": "pintar"},
+    {"slug": "fish", "en": "fish", "es": "pescar"},
+    {"slug": "call", "en": "call", "es": "llamar"},
+    {"slug": "ride-a-bike", "en": "ride a bike", "es": "montar en bicicleta"}
   ]
 }

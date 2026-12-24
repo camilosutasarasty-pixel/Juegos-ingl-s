@@ -106,7 +106,7 @@ test.describe('mala señal', () => {
     await boton(page, 'Jugar').tap();
     for (let i = 0; i < 2; i++) await page.clock.runFor(16_000); // cada foto se espera 15 segundos
     await expect(fotos(page).first()).toBeVisible();
-    // Salen las 12 palabras y nunca hay un recuadro vacío: cada opción tiene su foto o su traducción.
+    // Salen 12 palabras distintas y nunca hay un recuadro vacío: cada opción tiene su foto o su traducción.
     const vistas = new Set();
     for (let i = 0; i < 12; i++) {
       const p = await pedida(page, PALABRAS);

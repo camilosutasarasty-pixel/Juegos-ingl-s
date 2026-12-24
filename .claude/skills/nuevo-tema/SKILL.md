@@ -17,9 +17,9 @@ Lee antes `CLAUDE.md` y las secciones 1 y 2 de `docs/FORMATOS.md`. No se toca `j
 
 | Orden | Agente | Qué hace |
 |---|---|---|
-| 1 | `vocabulario-*` del área (sin uno propio, `vocabulario-general`) | `contenido/temas/<tema>/tema.json` con 12 palabras y 4 o 5 de reserva en su informe |
+| 1 | `vocabulario-*` del área (sin uno propio, `vocabulario-general`) | `contenido/temas/<tema>/tema.json` con 20 palabras (mínimo 12) y 4 o 5 de reserva en su informe |
 | 2 | `revisor-ingles` | Revisa ortografía, inglés de EE. UU. (también `nombreEn` y `programaEn`) y traducción de Colombia, antes de buscar fotos |
-| 3 | `fotos` y `audio`, a la vez | `img/`, `creditos.json` y `portada.jpg`; `audio/` |
+| 3 | `fotos`, `audio` y `disenador`, a la vez | `img/` y `creditos.json`; `audio/`; `portada.svg` |
 | 4 | `revisor-ingles`, `privacidad` y `probador`, a la vez | Que cada foto muestre su palabra y no otra; licencias y datos; una partida completa del tema |
 
 - Si no aparece una foto clara, se cambia la palabra por una de reserva, y `revisor-ingles` y `audio` la repiten.
@@ -33,7 +33,7 @@ contenido/temas/<tema>/
   img/<slug>.webp      480×480, calidad 76, máximo 80 KB
   creditos.json        un crédito por palabra
   audio/<slug>.mp3     máximo 40 KB
-  portada.jpg          la crea portadas.py
+  portada.svg          dibujo 640×280, máximo 12 KB (docs/ESTILO.md, "Portada de un tema")
 ```
 `<tema>` y `<slug>`: minúsculas sin tilde, números y guiones. No agregues otros archivos: `validar` los rechaza.
 
@@ -57,7 +57,6 @@ Del paso 3 al crédito: `Author` → `author`, `OriginalLandingURL` → `url`, `
 
 ## 4. Comandos
 ```
-python3 herramientas/portadas.py <tema>   # después de las fotos; repetir si cambia la foto de portada
 python3 herramientas/audio.py <tema>      # genera solo los audios que falten
 npm run generar
 npm run validar
@@ -69,9 +68,9 @@ Para rehacer un audio, borra su MP3 y vuelve a ejecutar `audio.py`. Las siglas s
 
 ## 5. Está listo cuando
 - [ ] `validar` y `probar` terminan sin errores.
-- [ ] Alguien distinto de quien las eligió miró las 12 fotos y ninguna se confunde.
+- [ ] Alguien distinto de quien las eligió miró todas las fotos y ninguna se confunde.
 - [ ] El tema sale en la portada y su enlace `#<juego>-<tema>` abre en cada juego compatible.
 - [ ] `git status` muestra solo la carpeta del tema y `contenido/indice.json` (y `docs/GUIA.md`, con el tema nuevo en su tabla de enlaces).
 
 ## 6. Entregar
-Abre un pull request hacia `main`. No lo apruebes tú. Escribe al dueño, sin términos técnicos: las 12 palabras con su traducción, el enlace que tendrá el tema, qué quedó dudoso, el enlace del pull request y los botones que debe tocar (**Merge pull request** y **Confirm merge**). La página se actualiza unos minutos después.
+Abre un pull request hacia `main`. No lo apruebes tú. Escribe al dueño, sin términos técnicos: las palabras con su traducción, el enlace que tendrá el tema, qué quedó dudoso, el enlace del pull request y los botones que debe tocar (**Merge pull request** y **Confirm merge**). La página se actualiza unos minutos después.

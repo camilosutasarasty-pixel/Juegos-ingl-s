@@ -1,10 +1,11 @@
-// Lo que la página recuerda en este celular: programa elegido, estrellas y palabras por repasar.
+// Lo que la página recuerda en este celular: programa elegido, estrellas, palabras por repasar y palabras ya practicadas.
 // Si el navegador no deja guardar, todo sigue funcionando y se olvida al cerrar.
 
 const CLAVE = 'juegos-ingles-v1';
 const objeto = x => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
 const textos = x => (Array.isArray(x) ? [...new Set(x.filter(s => typeof s === 'string'))] : []);
 export const DIFICULTADES = ['sin-reloj', 'normal', 'dificil'];
+const listas = x => Object.fromEntries(Object.entries(objeto(x)).map(([k, l]) => [k, textos(l)]));
 const limpiarEstrellas = n => (Number.isInteger(n) && n >= 0 && n <= 3 ? n : 0);
 
 function leer() {
@@ -17,7 +18,8 @@ function leer() {
     dificultad: DIFICULTADES.includes(g.dificultad) ? g.dificultad : g.sinReloj === true ? 'sin-reloj' : 'normal',
     estrellas: Object.fromEntries(Object.entries(objeto(g.estrellas)).map(([k, n]) => [k, limpiarEstrellas(n)])),
     ganoDificil: Object.fromEntries(Object.entries(objeto(g.ganoDificil)).filter(([, si]) => si === true)),
-    porRepasar: Object.fromEntries(Object.entries(objeto(g.porRepasar)).map(([k, l]) => [k, textos(l)])),
+    porRepasar: listas(g.porRepasar),
+    practicadas: listas(g.practicadas),
   };
 }
 let datos = leer();
@@ -38,6 +40,15 @@ export function ponerDificultad(d) { datos.dificultad = DIFICULTADES.includes(d)
 export const ganoDificil = (juegoId, temaId) => datos.ganoDificil[clave(juegoId, temaId)] === true;
 export const estrellas = (juegoId, temaId) => limpiarEstrellas(datos.estrellas[clave(juegoId, temaId)]);
 export const porRepasar = temaId => textos(datos.porRepasar[temaId]);
+const practicadas = temaId => textos(datos.practicadas[temaId]); // la más antigua primero
+
+/** Las mismas palabras, en el orden en que conviene practicarlas: pendientes de repaso, las que nunca han salido
+ *  y las que hace más tiempo no salen. Las que empatan quedan como venían. */
+export function segunTurno(temaId, palabras) {
+  const pendientes = porRepasar(temaId), vistas = practicadas(temaId);
+  const turno = p => (pendientes.includes(p.slug) ? -2 : vistas.indexOf(p.slug)); // nunca ha salido: -1
+  return [...palabras].sort((a, b) => turno(a) - turno(b));
+}
 
 export function registrarPartida(juegoId, temaId, { estrellas: n, dificil = false, falladas = [], aciertos = [] } = {}) {
   if (n !== undefined) datos.estrellas[clave(juegoId, temaId)] = Math.max(estrellas(juegoId, temaId), limpiarEstrellas(n));
@@ -45,6 +56,8 @@ export function registrarPartida(juegoId, temaId, { estrellas: n, dificil = fals
   const nuevas = textos([...falladas].reverse()); // la última fallada queda primera
   const viejas = porRepasar(temaId).filter(s => !nuevas.includes(s) && !aciertos.includes(s));
   datos.porRepasar[temaId] = [...nuevas, ...viejas];
+  const salieron = textos([...aciertos, ...falladas]); // pasan al final: son las más recientes
+  datos.practicadas[temaId] = [...practicadas(temaId).filter(s => !salieron.includes(s)), ...salieron];
   guardar();
 }
 
@@ -52,6 +65,7 @@ export const progresoDe = (juegoId, temaId) => ({
   estrellas: () => estrellas(juegoId, temaId),
   ganoDificil: () => ganoDificil(juegoId, temaId),
   porRepasar: () => porRepasar(temaId),
+  segunTurno: palabras => segunTurno(temaId, palabras),
   registrarPartida: partida => registrarPartida(juegoId, temaId, partida),
   soloEscuchar,
   ponerSoloEscuchar,

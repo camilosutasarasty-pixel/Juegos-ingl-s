@@ -54,6 +54,7 @@ DECIR = {
 # un sonido cortante (k, p, t...), que deja un silencio pequeño antes.
 # "key" sola sonaba casi como la letra K.
 EN_FRASE = {
+    "pig": ("Look at the pig.", 0.8),
     "key": ("Car key.", 0.8),
     "eat": ("I like to eat.", 0.8),
     "read": ("I like to read.", 0.8, 0.15),  # 0.15 s: quita el "to"

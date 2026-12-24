@@ -6,7 +6,6 @@
   "programa": "Desarrollo de Procesos de Mercadeo",
   "programaEn": "Marketing Process Development",
   "ficha": "3424272",
-  "portada": "supermarket",
   "words": [
     {"slug": "billboard", "en": "billboard", "es": "valla publicitaria"},
     {"slug": "cash", "en": "cash", "es": "dinero en efectivo"},
@@ -19,6 +18,14 @@
     {"slug": "warehouse", "en": "warehouse", "es": "bodega"},
     {"slug": "handshake", "en": "handshake", "es": "apretón de manos"},
     {"slug": "pie-chart", "en": "pie chart", "es": "gráfico circular"},
-    {"slug": "newspaper", "en": "newspaper", "es": "periódico"}
+    {"slug": "newspaper", "en": "newspaper", "es": "periódico"},
+    {"slug": "laptop", "en": "laptop", "es": "computador portátil"},
+    {"slug": "cell-phone", "en": "cell phone", "es": "celular"},
+    {"slug": "microphone", "en": "microphone", "es": "micrófono"},
+    {"slug": "camera", "en": "camera", "es": "cámara"},
+    {"slug": "meeting", "en": "meeting", "es": "reunión"},
+    {"slug": "delivery-truck", "en": "delivery truck", "es": "camión de reparto"},
+    {"slug": "shopping-bag", "en": "shopping bag", "es": "bolsa de compras"},
+    {"slug": "bar-chart", "en": "bar chart", "es": "gráfico de barras"}
   ]
 }

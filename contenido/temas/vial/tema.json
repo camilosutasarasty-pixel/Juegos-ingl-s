@@ -6,7 +6,6 @@
   "programa": "Construcción de Infraestructura Vial",
   "programaEn": "Road Infrastructure Construction",
   "ficha": "3638852",
-  "portada": "excavator",
   "words": [
     {"slug": "bulldozer", "en": "bulldozer", "es": "buldócer"},
     {"slug": "excavator", "en": "excavator", "es": "excavadora"},
@@ -19,6 +18,14 @@
     {"slug": "gravel", "en": "gravel", "es": "grava"},
     {"slug": "highway", "en": "highway", "es": "autopista"},
     {"slug": "bridge", "en": "bridge", "es": "puente"},
-    {"slug": "tunnel", "en": "tunnel", "es": "túnel"}
+    {"slug": "tunnel", "en": "tunnel", "es": "túnel"},
+    {"slug": "dump-truck", "en": "dump truck", "es": "volqueta"},
+    {"slug": "crane", "en": "crane", "es": "grúa"},
+    {"slug": "wheelbarrow", "en": "wheelbarrow", "es": "carretilla"},
+    {"slug": "ladder", "en": "ladder", "es": "escalera"},
+    {"slug": "pipes", "en": "pipes", "es": "tubos"},
+    {"slug": "manhole-cover", "en": "manhole cover", "es": "tapa de alcantarilla"},
+    {"slug": "gloves", "en": "gloves", "es": "guantes"},
+    {"slug": "boots", "en": "boots", "es": "botas"}
   ]
 }

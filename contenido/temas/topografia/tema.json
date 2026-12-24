@@ -6,7 +6,6 @@
   "programa": "Levantamientos Topográficos y Georreferenciación",
   "programaEn": "Land Surveying and Georeferencing",
   "ficha": "3555802",
-  "portada": "compass",
   "words": [
     {"slug": "surveyor", "en": "surveyor", "es": "topógrafo"},
     {"slug": "map", "en": "map", "es": "mapa"},
@@ -19,6 +18,14 @@
     {"slug": "river", "en": "river", "es": "río"},
     {"slug": "lake", "en": "lake", "es": "lago"},
     {"slug": "island", "en": "island", "es": "isla"},
-    {"slug": "waterfall", "en": "waterfall", "es": "cascada"}
+    {"slug": "waterfall", "en": "waterfall", "es": "cascada"},
+    {"slug": "road", "en": "road", "es": "carretera"},
+    {"slug": "bridge", "en": "bridge", "es": "puente"},
+    {"slug": "fence", "en": "fence", "es": "cerca"},
+    {"slug": "calculator", "en": "calculator", "es": "calculadora"},
+    {"slug": "laptop", "en": "laptop", "es": "computador portátil"},
+    {"slug": "pencil", "en": "pencil", "es": "lápiz"},
+    {"slug": "backpack", "en": "backpack", "es": "morral"},
+    {"slug": "boots", "en": "boots", "es": "botas"}
   ]
 }

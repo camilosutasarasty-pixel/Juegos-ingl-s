@@ -1,6 +1,6 @@
 # Siguientes juegos
 
-Hoy el banco tiene, por palabra: inglés, español, foto y audio. Son 8 temas de 12 palabras sueltas, sin frases.
+Hoy el banco tiene, por palabra: inglés, español, foto y audio. Son 8 temas de 20 palabras sueltas, sin frases. Una partida no tiene que usarlas todas: `progreso.segunTurno` dice cuáles van primero.
 
 | Juego | Qué practica | Qué contenido falta |
 |---|---|---|

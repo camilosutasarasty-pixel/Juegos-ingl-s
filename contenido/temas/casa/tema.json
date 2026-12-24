@@ -3,7 +3,6 @@
   "nombre": "Objetos de la casa",
   "nombreEn": "Around the house",
   "grupo": "general",
-  "portada": "bed",
   "words": [
     {"slug": "bed", "en": "bed", "es": "cama"},
     {"slug": "couch", "en": "couch", "es": "sofá"},
@@ -16,6 +15,14 @@
     {"slug": "washing-machine", "en": "washing machine", "es": "lavadora"},
     {"slug": "sink", "en": "sink", "es": "lavamanos"},
     {"slug": "spoon", "en": "spoon", "es": "cuchara"},
-    {"slug": "key", "en": "key", "es": "llave"}
+    {"slug": "key", "en": "key", "es": "llave"},
+    {"slug": "chair", "en": "chair", "es": "silla"},
+    {"slug": "table", "en": "table", "es": "mesa"},
+    {"slug": "door", "en": "door", "es": "puerta"},
+    {"slug": "mirror", "en": "mirror", "es": "espejo"},
+    {"slug": "cup", "en": "cup", "es": "taza"},
+    {"slug": "knife", "en": "knife", "es": "cuchillo"},
+    {"slug": "fork", "en": "fork", "es": "tenedor"},
+    {"slug": "television", "en": "television", "es": "televisor"}
   ]
 }

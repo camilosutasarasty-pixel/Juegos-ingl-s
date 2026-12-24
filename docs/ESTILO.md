@@ -1,14 +1,19 @@
 # Estilo
 
-Río turquesa, sabana amarilla, fucsia de acento, pinturas rupestres y delfín rosado. Las fotos mandan: los dibujos van al fondo. Una sola paleta clara, sin modo oscuro.
+Río y cielo del Guaviare al amanecer: agua que se oscurece hacia abajo, franjas con borde de ola, sol cálido, pinturas rupestres y delfín rosado. En los juegos mandan las fotos; en los temas, un dibujo. Una sola paleta, sin modo oscuro.
 
 ## Colores (variables de `comun/estilo.css`)
-`--rio` #0b7672 fondo · `--hondo` #075653 sombras y rieles · `--tinta` #06302f texto sobre claro · `--sol` #ffcd38 franjas y acierto · `--flor` #d3185f la acción principal y el error · `--blanco` tarjetas.
-Texto blanco solo sobre rio, hondo, tinta o flor. Texto tinta sobre blanco o sol. Nunca flor ni blanco como texto sobre sol. El error nunca se marca solo con color: lleva icono y palabra.
+Todos están en el primer bloque del archivo: para cambiar la paleta se edita solo ese bloque. Los dibujos que van dentro de la página (`comun/dibujos.js`) usan las mismas variables con `var()`. Los `.svg` sueltos y el icono y el `theme-color` de `index.html` no pueden: llevan el valor escrito.
+- Los cinco azules que eligió el dueño: `--tinta` #022f40 agua más honda y texto sobre claro · `--noche` #183446 paneles, rieles y opciones sin elegir · `--hondo` #046e8f fondo de las pantallas · `--rio` #0090c1 altavoz y dibujos · `--cielo` #38aecc franjas, cielo y sombra de tarjetas.
+- Claros: `--blanco` tarjetas · `--espuma` #eaf7fb · `--niebla` #bfe6f0.
+- Con significado: `--sol` #ffb52e la acción principal, las estrellas y lo que hay que mirar (sombra `--sol-sombra`) · `--acierto` #6bdb6e verde, solo para lo correcto · `--error` #c8263f fallo, corazones y poco tiempo.
+- Paisaje y delfín: `--alba --loma --loma-cerca --roca --roca-sombra --pintura --hoja --hoja-sombra --delfin --delfin-claro --delfin-sombra`. No se usan en botones ni textos.
+
+Texto blanco sobre hondo, noche, tinta o error. Texto tinta sobre blanco, espuma, niebla, cielo, sol o acierto. Sobre rio, solo iconos y letra grande. Acierto y error nunca se marcan solo con color: llevan icono y palabra.
 
 ## Letras
 `--titulo` Grandstander, siempre 800: títulos, botones y la palabra en inglés. `--texto` Atkinson Hyperlegible 400 y 700: lo demás, 17px. Mínimo 13px. En el CSS se escriben en `rem` (16px = 1rem) para que crezcan con la letra del celular. Sin mayúsculas sostenidas, sin espaciado entre letras, sin emojis: se usa `icono()`.
-En `index.html`: `<link rel="preload" href="comun/letras/grandstander-800.woff2" as="font" type="font/woff2" crossorigin>` y lo mismo con `atkinson-400.woff2`; `<meta name="theme-color" content="#ffcd38">`.
+En `index.html`: `<link rel="preload" href="comun/letras/grandstander-800.woff2" as="font" type="font/woff2" crossorigin>` y lo mismo con `atkinson-400.woff2`; `<meta name="theme-color" content="#38aecc">`.
 
 ## Dos idiomas
 Todo texto de la interfaz va en inglés sencillo (A1-A2, EE. UU.) con su tamaño normal y, debajo, la traducción pequeña: se aprende sin darse cuenta. Lo arma `bi('Play', 'Jugar')`, que da `<span class="bi"><span lang="en">Play</span><small lang="es">Jugar</small></span>`. En los ejemplos de abajo, `Play / Jugar` quiere decir eso.
@@ -31,9 +36,9 @@ Todo texto de la interfaz va en inglés sencillo (A1-A2, EE. UU.) con su tamaño
 - Foto cuadrada: `<div class="marco"><img alt=""></div>`; si falla, `<span class="sinfoto">vaca</span>` en lugar de la `img`. El tamaño lo da el juego.
 - Estrellas: `<span class="estrellas" role="img" aria-label="2 de 3 estrellas">` con tres `i-estrella`: ganada `class="ico si"`, vacía `class="ico"`.
 - Insignia: `ui.insigniaDificil()`, junto a las estrellas. En la tarjeta de un tema van juntas en `<span class="logros">`.
-- Elegir una de tres: `<fieldset class="eleccion"><legend>Difficulty / Dificultad</legend><div><label><input type="radio" name="…">Normal / Normal</label>…</div><p>You have 2 minutes. / Tienes 2 minutos.</p></fieldset>`. La elegida queda amarilla con borde blanco.
+- Elegir una de tres: `<fieldset class="eleccion"><legend>Difficulty / Dificultad</legend><div><label><input type="radio" name="…">Normal / Normal</label>…</div><p>You have 1 minute. / Tienes 1 minuto.</p></fieldset>`. La elegida queda blanca.
 - Interruptor: `<label class="interruptor"><span><b>Listen only / Solo escuchar</b>Explanation. / Explicación.</span><input type="checkbox" role="switch"></label>`
-- Avance (río con delfín): `<div class="rio" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="12" aria-valuenow="3"><i style="width:25%"><svg viewBox="0 0 128 84" aria-hidden="true"><use href="#delfin"/></svg></i></div>`. Riel claro sobre franja; fuera de ella es oscuro.
+- Avance (río con delfín): `<div class="rio" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="12" aria-valuenow="3"><i style="width:25%"><svg viewBox="0 0 128 84" aria-hidden="true"><use href="#delfin"/></svg></i></div>`. Riel oscuro y relleno de sol.
 - Lista de palabras: `<ul class="repaso"><li><div class="marco"><img alt=""></div><span class="t"><strong lang="en">cow</strong>vaca</span><button class="redondo oir" aria-label="Oír cow" type="button">ICO</button></li></ul>`
 - Diálogo: `<dialog aria-labelledby="…"><h2>Do you want to leave? / ¿Quieres salir?</h2><p>…</p><button class="btn fuerte">Keep playing / Seguir jugando</button><button class="btn">Leave / Salir</button></dialog>`
 - Solo para lector de pantalla: `class="sr"`.
@@ -44,10 +49,10 @@ Los temas van en grupos, cada uno con su `h2`: "Your program / Tu programa", "Ge
 - Paisaje: `<div class="portada"><header class="poster">PORTADA<div class="ancho"><h1 tabindex="-1" lang="en"><span class="sr">Word Splash!</span><span class="letras" aria-hidden="true">…</span></h1><p lang="es">¡Zambúllete en el inglés!</p></div></header><div class="ancho">secciones</div></div>`
 - Título: cada letra es un `<i style="--n:0">` inclinado que cae como salpicado al abrir. El lector de pantalla lee el texto de `.sr` como una sola frase. El delfín salta al abrir y cada 12 segundos (`.salto`, `.gotas`), por debajo del texto. Solo se animan `transform` y `opacity`; con `prefers-reduced-motion` todo queda quieto y completo.
 - Cada sección: `<section class="grupo"><h2>General vocabulary / Vocabulario general</h2>…</section>`
-- Elegir programa: `<section class="grupo"><h2>What do you study? / ¿Qué estudias?</h2><ul class="programas"><li><button type="button" aria-pressed="false"><img src="…/portada.jpg" alt="" width="52" height="52">Crop Production Management / Gestión de la Producción AgrícolaICO i-si</button></li>…</ul></section>`. Seis opciones, "Vocabulario general" al final. La elegida lleva `aria-pressed="true"` (se pone amarilla y aparece el chulo; el icono va siempre en el HTML).
-- Programa ya elegido: `<section class="grupo"><div class="miprograma"><img src="…/portada.jpg" alt="" width="52" height="52"><p>You study <b>Crop Production Management</b> / Estudias Gestión de la Producción Agrícola</p><button class="enlace" type="button" aria-label="Cambiar de programa">Change / Cambiar</button></div></section>`
+- Elegir programa: `<section class="grupo"><h2>What do you study? / ¿Qué estudias?</h2><ul class="programas"><li><button type="button" aria-pressed="false"><img src="…/portada.svg" alt="" width="60" height="60">Crop Production Management / Gestión de la Producción AgrícolaICO i-si</button></li>…</ul></section>`. Seis opciones, "Vocabulario general" al final. La elegida lleva `aria-pressed="true"` (se pone celeste con sombra de sol y aparece el chulo; el icono va siempre en el HTML).
+- Programa ya elegido: `<section class="grupo"><div class="miprograma"><img src="…/portada.svg" alt="" width="60" height="60"><p>You study <b>Crop Production Management</b> / Estudias Gestión de la Producción Agrícola</p><button class="enlace" type="button" aria-label="Cambiar de programa">Change / Cambiar</button></div></section>`
 - Juego (solo si hay varios, con `h2` "Games / Juegos"): `<ul class="juegos"><li><a class="carta" href="#palabra-y-foto"><img src="juegos/palabra-y-foto/portada.svg" alt="" width="640" height="360"><span class="pie"><b>Word & Photo / Palabra y foto</b>Description. / Descripción.</span></a></li></ul>`
-- Tema: `<ul class="temas"><li><a class="tema" href="#palabra-y-foto-casa"><span class="foto"><img src="…/portada.jpg" alt="" loading="lazy" width="280" height="280"></span><span class="pie"><b>Around the house / Objetos de la casa</b><span class="logros">ESTRELLAS INSIGNIA</span></span></a><button class="enlace" type="button" aria-label="Copiar enlace de Objetos de la casa">Copy link / Copiar enlace</button></li>…</ul>`. Al copiar, el botón dice "Link copied / Enlace copiado" un momento. La cuadrícula se acomoda sola con cualquier número de temas.
+- Tema: `<ul class="temas"><li><a class="tema" href="#palabra-y-foto-casa"><img src="…/portada.svg" alt="" loading="lazy" width="640" height="280"><b>Around the house / Objetos de la casa</b><span class="logros">ESTRELLAS INSIGNIA</span></a><button class="enlace" type="button" aria-label="Copiar enlace de Objetos de la casa">Copy link / Copiar enlace</button></li>…</ul>`. La tarjeta es el `li` y toda abre el tema; el botón de copiar va encima, abajo a la derecha (con letra grande, en su propio renglón). Al copiar, dice "Link copied / Enlace copiado" un momento. Una columna en el celular, dos desde 600px y filas de tres desde 900px, con cualquier número de temas; un tema solo va con el dibujo al lado.
 - Nota (enlace desconocido): `<div class="nota" role="status"><p>That link does not exist… / Ese enlace no existe. Elige uno de la lista.</p><button class="redondo" type="button" aria-label="Cerrar aviso">ICO i-no</button></div>`, entre el paisaje y la primera sección, dentro de `.ancho`.
 - Cargando: `<div class="estado" role="status"><svg class="delfin nada" …/><h2>Loading the games / Cargando los juegos</h2></div>`. Sin conexión: `<div class="estado" role="alert"><svg class="delfin" …/><h1 tabindex="-1">We could not load this / No se pudo cargar</h1><p>Check your data or Wi-Fi… / Revisa tus datos o el wifi y vuelve a intentar.</p><button class="btn fuerte" type="button">Try again / Intentar de nuevo</button><a class="enlace" href="#">Back to home / Volver al inicio</a></div>` (el enlace no sale en la portada). Van en `main`.
 
@@ -58,4 +63,13 @@ Pantalla normal con franja y `.cuerpo`, título "Credits / Créditos". Por tema:
 Debe caber en 360px de ancho. Todo lo que se toca mide 44px o más y se ve al enfocarlo con el teclado. Las animaciones son cortas y no llevan información: `prefers-reduced-motion` las apaga para todo el sitio.
 
 ## Portada de un juego nuevo
-`juegos/<id>/portada.svg`, `viewBox="0 0 640 360"`, menos de 15 KB, con los colores de arriba. Sin texto (un `.svg` cargado como imagen no usa las letras del sitio): las palabras se dibujan como líneas gruesas. Muestra la acción del juego con dos o tres piezas grandes que se entiendan a 320px de ancho. Fondo turquesa con una franja amarilla y uno o dos motivos rupestres en `#0a6965`. Lo elegido lleva borde amarillo y sello con chulo; el fucsia va en una sola pieza.
+`juegos/<id>/portada.svg`, `viewBox="0 0 640 360"`, menos de 15 KB, con los colores de arriba. Sin texto (un `.svg` cargado como imagen no usa las letras del sitio): las palabras se dibujan como líneas gruesas. Muestra la acción del juego con dos o tres piezas grandes que se entiendan a 320px de ancho. Fondo hondo con una franja cielo de borde ondulado y uno o dos motivos rupestres en rio. Lo elegido lleva borde y sello verdes con chulo.
+
+## Portada de un tema
+`contenido/temas/<tema>/portada.svg`, `viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice"`, máximo 12 KB. Todas son de la misma familia que el paisaje de la portada; copia una parecida (`agricola` al aire libre, `casa` bajo techo) y cambia el protagonista.
+- Un solo protagonista, grande (cerca de tres cuartos del alto) y reconocible sin leer nada. Va entre x 180 y x 460: el mismo archivo se ve recortado en cuadrado a 60px al elegir programa. A los lados, solo ambiente.
+- Tres o cuatro capas: cielo (cielo, niebla y alba en degradado) con sol; lomas `#7ec7dc` y `#2ba2cb`; suelo medio; primer plano. Bajo techo: pared honda con luz, piso y mueble.
+- La luz viene de la izquierda: cada forma lleva su color y, a la derecha o abajo, una sombra plana más oscura. Sin contornos, sin filtros.
+- Colores: los azules, el sol como acento en el protagonista, y pocos naturales (hojas `#2f9e78` y `#17695f`, tierra `#efa67c` y `#c06f55`, madera `#8c5a3c`).
+- Sin texto, marcas, logos ni imágenes incrustadas. Si lleva `id`, que termine en el nombre del tema.
+- Míralo a 330px y a 60px de ancho antes de entregarlo.
