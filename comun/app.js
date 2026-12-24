@@ -398,6 +398,7 @@ const enlaceFuera = (url, texto) => (/^https?:\/\//i.test(url || '')
 function licencia(nombre = '') {
   const cc = nombre.match(/^CC (BY(?:-SA)?) (\d\.\d)$/i);
   if (cc) return enlaceFuera(`https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/`, nombre);
+  if (nombre === 'Unsplash') return enlaceFuera('https://unsplash.com/license', nombre);
   return /^CC0/i.test(nombre) ? enlaceFuera('https://creativecommons.org/publicdomain/zero/1.0/', nombre) : nombre;
 }
 

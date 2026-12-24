@@ -6,7 +6,7 @@ import { RAIZ, calcularIndices, carpetas, leerJson } from './generar.mjs';
 const MIN_PALABRAS = 12, MAX_FOTO = 80, MAX_PORTADA = 12, MAX_AUDIO = 40; // tamaños en KB
 const LADO_FOTO = 480; // píxeles
 const MAX_AUDIO_FRASE = 80, MAX_LECCION = 700, MAX_ANCHO = 1000; // lecciones: KB por frase, KB de toda la página sin audios, píxeles
-const LICENCIAS = /^(CC BY(-SA)? [1-4]\.\d|CC0( 1\.0)?|Dominio público)$/; // sin NC ni ND: las fotos se recortan
+const LICENCIAS = /^(CC BY(-SA)? [1-4]\.\d|CC0( 1\.0)?|Dominio público|Unsplash)$/; // sin NC ni ND: las fotos se recortan
 const IA = 'Canva AI'; // imágenes hechas con inteligencia artificial: no son fotos de nadie
 const problemas = [];
 const mal = m => problemas.push(m);

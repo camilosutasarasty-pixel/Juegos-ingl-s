@@ -40,7 +40,8 @@ export function montar(contenedor, contexto) {
       const li = el('li', {},
         el('button', { class: 'carta-escena', type: 'button', 'aria-label': `Ver otra vez y oír: ${prep(id)}. ${ESCENAS[id].describe}`, on: () => { fila = fila.filter(x => x !== t); oir(frase[id]); e.mover(); } },
           e.nodo, el('span', { class: 'parlante' }, icono('i-oir'))),
-        el('p', {}, el('span', { class: 'bi' }, el('span', { lang: 'en' }, resaltada(id)), el('small', { lang: 'es' }, frase[id].es))));
+        el('p', {}, el('span', { class: 'bi' }, el('span', { lang: 'en' }, resaltada(id)), el('small', { lang: 'es' }, frase[id].es))),
+        el('p', { class: 'uso' }, bi(...ESCENAS[id].uso)));
       const t = { li, e };
       return t;
     });
@@ -62,8 +63,10 @@ export function montar(contenedor, contexto) {
       el('div', { class: 'ancho cuerpo' },
         el('section', { class: 'intro' },
           el('h2', {}, bi(frase.where.en, frase.where.es), redondo('Oír la pregunta', 'i-oir', () => oir(frase.where), 'oir')),
-          el('p', {}, bi('Prepositions of place are small words. They say where something is.', 'Las preposiciones de lugar son palabras pequeñas. Dicen dónde está algo.')),
+          el('p', {}, bi('Use prepositions of place to say where something is. They answer the question “Where?”', 'Usa las preposiciones de lugar para decir dónde está una persona, un animal o una cosa. Responden a la pregunta «¿dónde?».')),
           el('p', { class: 'formula', lang: 'en' }, el('span', {}, 'The capybara is'), el('mark', {}, 'in'), el('span', {}, 'the box.')),
+          el('p', {}, bi('First, say who or what. Then “is” or “are”. Then the preposition and the place.', ['Primero va quién o qué. Luego ', el('b', { lang: 'en' }, 'is'), ', si es uno, o ', el('b', { lang: 'en' }, 'are'), ', si son varios. Al final, la preposición y el lugar.'])),
+          el('p', { class: 'ojo' }, bi('“In” and “on” are different. “In the box” means inside. “On the box” means on top.', ['En español decimos «en la caja» para las dos. En inglés eliges: ', el('b', { lang: 'en' }, 'in'), ' es adentro y ', el('b', { lang: 'en' }, 'on'), ' es encima.'])),
           el('button', { class: 'enlace', type: 'button', on: irPractica }, bi('Go to the practice', 'Ir a la práctica'))),
         el('section', {},
           el('h2', {}, bi('Look, tap and listen', 'Mira, toca y escucha')),

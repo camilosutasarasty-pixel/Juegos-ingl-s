@@ -64,7 +64,7 @@ pruebas/                   *.spec.mjs de Playwright                    probador
 { "cow": {"author": "…", "url": "https://…", "title": "…", "license": "CC BY 2.0", "src": "…"} }
 ```
 
-- Licencias permitidas: `CC BY x.x`, `CC BY-SA x.x`, `CC0`, `Dominio público`. No NC ni ND. `title` puede estar vacío; `src` es el código de la foto en su fuente y es opcional.
+- Licencias permitidas: `CC BY x.x`, `CC BY-SA x.x`, `CC0`, `Dominio público`, `Unsplash` (la licencia gratuita de [Unsplash](https://unsplash.com/license); nunca las de Unsplash+, que son de pago). No NC ni ND. `title` puede estar vacío; `src` es el código de la foto en su fuente y es opcional.
 - Imagen hecha con inteligencia artificial en Canva: `{"author": "Canva AI", "url": "https://www.canva.com/ai-image-generator/", "title": "", "license": "Canva AI"}`. Los créditos dicen que es generada y no una foto real; nunca se le atribuye a una persona.
 
 Archivos: foto cuadrada de 480×480 exactos en WebP, calidad cercana a 76, máximo 80 KB. Audio MP3, máximo 40 KB (los actuales: Kokoro, voz `af_bella`, inglés de EE. UU., licencia Apache 2.0; "gps" se grabó como letras). `portada.svg`: dibujo de 640×280, máximo 12 KB, sin texto, imágenes ni filtros; cómo hacerlo está en `ESTILO.md`.
