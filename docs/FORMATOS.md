@@ -204,6 +204,9 @@ Quien lea `porRepasar` ignora los `slug` que ya no estén en el tema; `segunTurn
 - `enfocarTitulo(contenedor)`; enfoca su `h1` visible y sube la página
 - `confirmar({titulo, texto, si, no}) → Promise<boolean>`; los cuatro son pares `[inglés, español]`; `si` y `no` son los textos de los botones. Cerrar con Escape o quitar la pantalla = `false`.
 - `menosMovimiento() → boolean`
+- `esperarImagenes(imagenes, alLlegar, ms = 15000) → {nodo, parar}`; para no preguntar por una imagen que no ha llegado. Recibe `<img>` recién creadas con `src: direccion(url)`, sin `loading="lazy"`. `nodo` se pone en su lugar: dice que está cargando y, si falla o tarda, ofrece "Try again / Intentar de nuevo". Al llegar todas llama a `alLlegar`, que quita `nodo`, muestra las imágenes y activa las opciones. Llama a `parar()` si cambia la pantalla.
+- `direccion(url) → string`; la dirección que sirvió, si la imagen se tuvo que pedir otra vez
+- `sinDobleToque(lugar) → pausar`; después de `pausar()`, `lugar` no recibe toques por 0,3 s. Llámala al responder y al cambiar de pregunta.
 
 ### `dibujos.js`
 - `DIBUJOS: string`: un `<svg>` oculto con los símbolos. `app.js` lo inserta antes de `<main>`. Símbolos: `i-casa i-oir i-vida i-estrella i-si i-no i-atras i-sigue delfin` y los motivos `venado mano gente sol pez zigzag pared`.

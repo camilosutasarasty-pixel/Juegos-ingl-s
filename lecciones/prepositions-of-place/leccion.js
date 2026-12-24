@@ -3,7 +3,7 @@ import { ESCENAS, ORDEN, crearEscena } from './escenas.js';
 
 const CONSEJOS = [
   ['on', 'above', ['On: it touches the box. Above: it is higher and does not touch.', 'On: toca la caja. Above: está más arriba y no la toca.']],
-  ['under', 'below', ['Under: right under the box, very close. Below: lower, with space. Many times both are correct.', 'Under: justo debajo, muy cerca. Below: más abajo, con espacio. Muchas veces sirven las dos.']],
+  ['under', 'below', ['Under: right under the box, very close. Below: lower, with space. Often, both are correct.', 'Under: justo debajo, muy cerca. Below: más abajo, con espacio. Muchas veces sirven las dos.']],
   ['between', 'among', ['Between: one box on each side. Among: in the middle of many boxes.', 'Between: una caja a cada lado. Among: en medio de muchas cajas.']],
   ['next-to', 'against', ['Next to: at the side, very near. Against: at the side, and it touches.', 'Next to: al lado, muy cerca. Against: al lado y tocando.']],
 ];
@@ -15,7 +15,8 @@ export function montar(contenedor, contexto) {
   const frase = Object.fromEntries(frases.map(f => [f.slug, f]));
   const plural = id => id === 'between' || id === 'among';
   const prep = id => id.replaceAll('-', ' ');
-  const escena = (id, mas) => crearEscena(id, { el, base, menosMovimiento: ui.menosMovimiento, ...mas });
+  const escena = (id, mas) => crearEscena(id, { el, base, direccion: ui.direccion, menosMovimiento: ui.menosMovimiento, ...mas });
+  const pausar = ui.sinDobleToque(contenedor);
   let limpiar = () => {}, reloj;
 
   /** La frase en inglés con la preposición resaltada. */
@@ -37,7 +38,7 @@ export function montar(contenedor, contexto) {
     const tarjetas = ORDEN.map(id => {
       const e = escena(id, { lento: true });
       const li = el('li', {},
-        el('button', { class: 'carta-escena', type: 'button', 'aria-label': `Ver otra vez y oír: ${prep(id)}`, on: () => { fila = fila.filter(x => x !== t); oir(frase[id]); e.mover(); } },
+        el('button', { class: 'carta-escena', type: 'button', 'aria-label': `Ver otra vez y oír: ${prep(id)}. ${ESCENAS[id].describe}`, on: () => { fila = fila.filter(x => x !== t); oir(frase[id]); e.mover(); } },
           e.nodo, el('span', { class: 'parlante' }, icono('i-oir'))),
         el('p', {}, el('span', { class: 'bi' }, el('span', { lang: 'en' }, resaltada(id)), el('small', { lang: 'es' }, frase[id].es))));
       const t = { li, e };
@@ -49,7 +50,7 @@ export function montar(contenedor, contexto) {
       progreso.estrellas() > 0 && el('p', { class: 'mejor' }, bi('Your best result', 'Tu mejor resultado'), ui.estrellas(progreso.estrellas())),
       el('div', { class: 'acciones' },
         el('button', { class: 'btn fuerte', type: 'button', 'data-modo': 'mirar', on: () => { audio.desbloquear(); jugar('mirar'); } }, bi('Look and choose', 'Mira y elige')),
-        el('button', { class: 'btn', type: 'button', 'data-modo': 'escuchar', on: () => { audio.desbloquear(); jugar('escuchar'); } }, icono('i-oir'), bi('Listen and place', 'Escucha y ubica'))));
+        el('button', { class: 'btn', type: 'button', 'data-modo': 'escuchar', on: () => { audio.desbloquear(); jugar('escuchar'); } }, icono('i-oir'), bi('Listen and choose', 'Escucha y elige'))));
     const irPractica = () => {
       practica.scrollIntoView({ behavior: ui.menosMovimiento() ? 'auto' : 'smooth', block: 'start' });
       practica.firstChild.focus({ preventScroll: true });
@@ -106,10 +107,10 @@ export function montar(contenedor, contexto) {
     let buenas = 0, resueltas = 0;
 
     const avance = el('div', { class: 'rio', role: 'progressbar', 'aria-label': 'Avance', 'aria-valuemin': 0, 'aria-valuemax': total, 'aria-valuenow': 0 }, el('i', {}, icono('delfin', '')));
-    const lugar = el('div', { class: 'ancho cuerpo ronda' }), rueda = el('div', { class: 'rueda' }, lugar);
+    const lugar = el('div', { class: 'ancho cuerpo ronda ' + modo }), rueda = el('div', { class: 'rueda' }, lugar);
     pantalla(true, el('header', { class: 'franja' }, el('div', { class: 'ancho' }, redondo('Salir de la práctica', 'i-atras', salir), avance)), rueda);
-    limpiar = () => { if (actual) actual.forEach(e => e.terminar()); };
-    let actual;
+    let actual, espera;
+    limpiar = () => { if (espera) espera.parar(); if (actual) actual.forEach(e => e.terminar()); };
     pregunta();
 
     async function salir() {
@@ -129,19 +130,36 @@ export function montar(contenedor, contexto) {
     function pregunta() {
       const q = cola[0], opciones = mezclar([q.id, ...otras(q.id)]);
       const respuesta = el('div', { class: 'respuesta' });
+      const botones = new Map();
       let respondida = false;
       clearTimeout(reloj); audio.callar();
-      if (actual) actual.forEach(e => e.terminar());
+      limpiar(); pausar();
 
       const marcar = (nodo, bien) => { nodo.classList.add(bien ? 'bien' : 'mal'); nodo.append(el('span', { class: 'sello' }, icono(bien ? 'i-si' : 'i-no'))); };
-      function responder(elegida, botones) {
+      /** Mientras no estén todos los dibujos, el aviso ocupa el lugar de `nodo` y no se puede responder: así nadie falla por la señal. */
+      function alTenerDibujos(nodo, empezar) {
+        espera = ui.esperarImagenes(actual.flatMap(e => e.imagenes), () => {
+          const enfocado = espera.nodo.contains(document.activeElement);
+          espera.nodo.replaceWith(nodo);
+          botones.forEach(b => { b.disabled = false; });
+          if (enfocado) ui.enfocarTitulo(contenedor);
+          empezar();
+        });
+        botones.forEach(b => { b.disabled = true; });
+        return espera.nodo;
+      }
+      function responder(elegida) {
         if (respondida) return;
         respondida = true;
+        pausar();
+        lugar.classList.add('respondida');
         audio.desbloquear(); audio.callar();
         const bien = elegida === q.id;
         botones.forEach((b, id) => {
           b.setAttribute('aria-disabled', 'true');
           if (id === q.id) marcar(b, true); else if (id === elegida) marcar(b, false); else b.classList.add('apagada');
+          // El nombre va antes de desplazar la página: si no, empuja "Next" fuera de la pantalla.
+          if (modo === 'escuchar' && (id === q.id || id === elegida)) b.after(el('b', { lang: 'en' }, prep(id)));
         });
         cola.shift();
         if (bien) {
@@ -162,38 +180,35 @@ export function montar(contenedor, contexto) {
         anunciar(`${bien ? 'Correcto' : 'Todavía no'}. ${frase[q.id].es}`);
         reloj = setTimeout(() => audio.decir(frase[q.id]), bien ? 420 : 120);
         sigue.focus({ preventScroll: true });
+        if (modo === 'escuchar') actual.find(e => e.id === q.id).mover();
         respuesta.scrollIntoView({ block: 'nearest', behavior: ui.menosMovimiento() ? 'auto' : 'smooth' });
       }
 
-      const botones = new Map();
       if (modo === 'mirar') {
         const e = escena(q.id);
         actual = [e];
-        opciones.forEach(id => botones.set(id, el('button', { class: 'opcion', type: 'button', lang: 'en', 'data-prep': id, on: () => responder(id, botones) }, prep(id))));
+        opciones.forEach(id => botones.set(id, el('button', { class: 'opcion', type: 'button', lang: 'en', 'data-prep': id, on: () => responder(id) }, prep(id))));
+        const dibujo = el('button', { class: 'carta-escena grande', type: 'button', 'aria-label': `${e.nodo.getAttribute('aria-label')} Ver otra vez la animación.`, on: () => e.mover() }, e.nodo);
         lugar.replaceChildren(
           el('h1', { tabindex: '-1' }, bi(frase.where.en, frase.where.es)),
-          el('button', { class: 'carta-escena grande', type: 'button', 'aria-label': 'Ver otra vez la animación', on: () => e.mover() }, e.nodo),
+          alTenerDibujos(dibujo, () => e.mover()),
           el('p', { class: 'frase', lang: 'en' }, resaltada(q.id, el('span', { class: 'hueco' }, el('span', { class: 'sr', lang: 'es' }, 'espacio en blanco')))),
           el('div', { class: 'opciones' }, [...botones.values()]), respuesta);
-        e.mover();
       } else {
         actual = opciones.map(id => escena(id));
-        opciones.forEach((id, i) => botones.set(id, el('button', { class: 'carta-escena', type: 'button', 'data-prep': id, 'aria-label': `Dibujo ${i + 1}`, on: () => {
-          if (respondida) return;
-          responder(id, botones);
-          opciones.forEach((o, j) => { if (o === id || o === q.id) botones.get(o).after(el('b', { lang: 'en' }, prep(o))); if (o === q.id) actual[j].mover(); });
-        } }, actual[i].nodo)));
+        opciones.forEach((id, i) => botones.set(id, el('button', { class: 'carta-escena', type: 'button', 'data-prep': id, 'aria-label': `Dibujo ${i + 1}. ${ESCENAS[id].describe}`, on: () => responder(id) }, actual[i].nodo)));
         lugar.replaceChildren(
           el('h1', { tabindex: '-1' }, bi('Tap the correct picture', 'Toca el dibujo correcto')),
           el('div', { class: 'dictado' }, redondo('Oír la frase otra vez', 'i-oir', () => oir(frase[q.id]), 'oir'), el('p', { class: 'frase', lang: 'en' }, frase[q.id].en)),
-          el('div', { class: 'cuadros' }, opciones.map(id => el('div', {}, botones.get(id)))), respuesta);
-        audio.decir(frase[q.id]);
+          alTenerDibujos(el('div', { class: 'cuadros' }, opciones.map(id => el('div', {}, botones.get(id)))), () => audio.decir(frase[q.id])), respuesta);
       }
+      lugar.classList.remove('respondida');
       ui.enfocarTitulo(contenedor);
       rueda.scrollTop = 0;
     }
 
     function resultado() {
+      pausar();
       const n = buenas >= total - 1 ? 3 : buenas >= total * .65 ? 2 : 1;
       progreso.registrarPartida({ estrellas: n });
       pantalla(false,
@@ -204,11 +219,11 @@ export function montar(contenedor, contexto) {
           falladas.size > 0 && el('section', {}, el('h2', {}, bi('Look at these again', 'Mira estas otra vez')),
             el('ul', { class: 'escenas' }, ORDEN.filter(id => falladas.has(id)).map(id => {
               const e = escena(id);
-              return el('li', {}, el('button', { class: 'carta-escena', type: 'button', 'aria-label': `Ver otra vez y oír: ${prep(id)}`, on: () => { oir(frase[id]); e.mover(); } }, e.nodo, el('span', { class: 'parlante' }, icono('i-oir'))),
+              return el('li', {}, el('button', { class: 'carta-escena', type: 'button', 'aria-label': `Ver otra vez y oír: ${prep(id)}. ${ESCENAS[id].describe}`, on: () => { oir(frase[id]); e.mover(); } }, e.nodo, el('span', { class: 'parlante' }, icono('i-oir'))),
                 el('p', {}, el('span', { class: 'bi' }, el('span', { lang: 'en' }, resaltada(id)), el('small', { lang: 'es' }, frase[id].es))));
             }))),
           el('div', { class: 'acciones' },
-            el('button', { class: 'btn fuerte', type: 'button', on: () => { audio.desbloquear(); jugar(modo === 'mirar' ? 'escuchar' : 'mirar'); } }, modo === 'mirar' ? bi('Try "Listen and place"', 'Prueba "Escucha y ubica"') : bi('Try "Look and choose"', 'Prueba "Mira y elige"')),
+            el('button', { class: 'btn fuerte', type: 'button', on: () => { audio.desbloquear(); jugar(modo === 'mirar' ? 'escuchar' : 'mirar'); } }, modo === 'mirar' ? bi('Try "Listen and choose"', 'Prueba "Escucha y elige"') : bi('Try "Look and choose"', 'Prueba "Mira y elige"')),
             el('button', { class: 'btn', type: 'button', on: () => { audio.desbloquear(); jugar(modo); } }, bi('Practice again', 'Practicar otra vez')),
             el('button', { class: 'btn', type: 'button', on: () => inicio() }, bi('Back to the lesson', 'Volver a la lección')))));
       ui.enfocarTitulo(contenedor);

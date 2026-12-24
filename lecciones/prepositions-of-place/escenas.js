@@ -11,7 +11,8 @@ const cerrada = (x, b, w, mas) => ({ img: 'caja-cerrada', x, b, w, ...mas });
 /* Cada escena:
    atras, delante: cajas detrás y delante del chigüiro. capi: su pose final.
    pasos: el recorrido, desde (dx, dy, zoom) hasta (0, 0, 1). También valen las cajas que se mueven (cae, sube, golpe).
-   tambien: otras preposiciones que TAMBIÉN serían ciertas en ese dibujo; en la práctica nunca se ofrecen como error. */
+   tambien: otras preposiciones que TAMBIÉN serían ciertas en ese dibujo; en la práctica nunca se ofrecen como error.
+   describe: lo que se ve, para el lector de pantalla. Nunca dice la preposición. */
 export const ESCENAS = {
   in: {
     atras: [{ img: 'caja-fondo', x: 170, b: 206, w: 144 }], delante: [{ img: 'caja-frente', x: 170, b: 206, w: 144 }],
@@ -19,72 +20,84 @@ export const ESCENAS = {
     desde: { dx: -132, dy: 26 }, pasos: [{ camina: 1, dx: -108, dy: 26, ms: 420 }, { espera: 180 }, { salta: 74, dx: 0, dy: 0, ms: 720 }, { golpe: 'todo' }],
     tambien: [],
     pista: ['It is inside. You see only its head.', 'Está adentro. Solo se le ve la cabeza.'],
+    describe: 'Una caja abierta. Su borde tapa el cuerpo del chigüiro y solo asoma la cabeza.',
   },
   on: {
     atras: [cerrada(170, 214, 144)], capi: { x: 170, b: 122, w: 76, sombra: 'tapa' },
     desde: { dx: -128, dy: 88 }, pasos: [{ camina: 1, dx: -108, dy: 88, ms: 420 }, { espera: 180 }, { salta: 30, dx: 0, dy: 0, ms: 720 }, { golpe: 'todo' }],
     tambien: ['above'],
     pista: ['It touches the top of the box.', 'Toca la parte de arriba de la caja.'],
+    describe: 'El chigüiro toca la tapa de la caja con las patas.',
   },
   under: {
     capi: { x: 160, b: 216, w: 84 }, delante: [cerrada(158, 117, 122, { cae: -150, giro: -3 })],
     desde: { dx: -170, dy: 0 }, pasos: [{ camina: 4, dx: 0, dy: 0, ms: 1100 }, { espera: 420 }, { cae: 1 }],
     tambien: ['below'],
     pista: ['The box is right over its head.', 'Tiene la caja justo sobre la cabeza.'],
+    describe: 'El chigüiro pisa el suelo y la caja le roza la cabeza.',
   },
   'next-to': {
     atras: [cerrada(98, 212, 132)], capi: { x: 242, b: 212, w: 80 },
     desde: { dx: 130, dy: 0 }, pasos: [{ camina: 3, dx: 0, dy: 0, ms: 1100 }, { golpe: 'capi' }],
     tambien: [],
     pista: ['It is at the side. It does not touch the box.', 'Está a un lado. No toca la caja.'],
+    describe: 'El chigüiro y la caja pisan el mismo suelo, con un espacio pequeño que los separa.',
   },
   behind: {
     capi: { x: 216, b: 178, w: 82, giro: 7 }, delante: [cerrada(150, 212, 150)],
     desde: { dx: 150, dy: 0 }, pasos: [{ camina: 4, dx: -62, dy: 16, ms: 1300 }, { espera: 350 }, { desliza: 1, dx: 0, dy: 0, ms: 500 }],
     tambien: ['next-to', 'against'],
     pista: ['The box covers part of its body.', 'La caja le tapa una parte del cuerpo.'],
+    describe: 'La caja le tapa al chigüiro una parte del cuerpo.',
   },
   'in-front-of': {
     atras: [cerrada(160, 176, 178)], capi: { x: 160, b: 232, w: 96 },
     desde: { dx: 200, dy: -46, zoom: .62 }, pasos: [{ camina: 3, dx: 92, dy: -18, zoom: .8, ms: 900 }, { salta: 26, dx: 0, dy: 0, ms: 600 }, { golpe: 'capi' }],
     tambien: ['next-to', 'below', 'against'],
     pista: ['It is closer to you. It covers part of the box.', 'Está más cerca de ti. Tapa una parte de la caja.'],
+    describe: 'El chigüiro tapa una parte de la caja.',
   },
   against: {
     atras: [cerrada(106, 214, 164, { empuja: 1 })], capi: { x: 214, b: 216, w: 64, pose: 'recostado', giro: -9 },
     desde: { dx: 140, dy: 0 }, pasos: [{ camina: 3, dx: 18, dy: 0, ms: 1000 }, { recuesta: 1, dx: 0, dy: 0, ms: 420 }],
     tambien: ['next-to'],
     pista: ['It touches the side and leans on it.', 'Toca el lado de la caja y se recuesta en ella.'],
+    describe: 'El chigüiro está inclinado y toca con el cuerpo un costado de la caja.',
   },
   between: {
     atras: [cerrada(57, 212, 100), cerrada(263, 212, 100)], capi: { x: 160, b: 214, w: 78 },
     desde: { dx: -200, dy: 0 }, pasos: [{ salta: 128, dx: 0, dy: 0, ms: 1050 }, { golpe: 'todo' }],
     tambien: ['next-to'],
     pista: ['Two boxes: one on each side.', 'Dos cajas: una a cada lado.'],
+    describe: 'Hay dos cajas y un chigüiro: una caja a su izquierda y otra a su derecha.',
   },
   above: {
     atras: [cerrada(170, 227, 98)], capi: { x: 170, b: 121, w: 44, globos: true, },
     desde: { dx: -118, dy: 104 }, pasos: [{ espera: 250 }, { flota: 1, dx: 0, dy: 0, ms: 1900 }, { mece: 1 }],
-    tambien: [],
+    tambien: ['far-from'],
     pista: ['It is higher than the box. It does not touch it.', 'Está más alto que la caja. No la toca.'],
+    describe: 'El chigüiro cuelga de unos globos y no toca la caja, que está en el suelo.',
   },
   below: {
     atras: [cerrada(160, 102, 94, { cuerda: true, sube: 86 })], capi: { x: 160, b: 226, w: 59 },
     desde: { dx: -200, dy: 0 }, pasos: [{ espera: 900 }, { camina: 4, dx: 0, dy: 0, ms: 1200 }, { golpe: 'capi' }],
-    tambien: ['under'],
-    pista: ['It is lower than the box. There is a big space.', 'Está más abajo que la caja. Hay mucho espacio.'],
+    tambien: ['under', 'far-from'],
+    pista: ['It is lower than the box. There is space between them.', 'Está más abajo que la caja. Hay espacio entre los dos.'],
+    describe: 'La caja cuelga de una cuerda y no toca al chigüiro, que pisa el suelo.',
   },
   'far-from': {
     atras: [cerrada(40, 166, 58)], capi: { x: 276, b: 224, w: 62, espejo: true }, huellas: true,
     desde: { dx: -196, dy: -52, zoom: .62 }, pasos: [{ espera: 250 }, { camina: 7, dx: 0, dy: 0, ms: 2100 }, { golpe: 'capi' }],
     tambien: ['in-front-of', 'below'],
     pista: ['There is a long way between them.', 'Hay mucha distancia entre los dos.'],
+    describe: 'Una fila larga de huellas separa al chigüiro de la caja.',
   },
   among: {
     atras: [cerrada(84, 148, 88), cerrada(236, 148, 88)], capi: { x: 160, b: 194, w: 80 }, delante: [cerrada(87, 231, 112), cerrada(233, 231, 112)],
     desde: { dx: 0, dy: -230 }, pasos: [{ espera: 200 }, { cae: 1, dx: 0, dy: 0, ms: 560 }, { golpe: 'todo' }],
     tambien: ['between', 'next-to', 'against', 'behind', 'in-front-of'],
     pista: ['There are many boxes all around it.', 'Hay varias cajas a su alrededor.'],
+    describe: 'Cuatro cajas rodean al chigüiro.',
   },
 };
 export const ORDEN = Object.keys(ESCENAS);
@@ -93,9 +106,9 @@ const pct = (n, total) => +(n / total * 100).toFixed(3) + '%';
 const mover = (dx, dy) => `translate(${pct(dx, ANCHO)},${pct(dy, ALTO)})`;
 
 /** Arma una escena. Devuelve { nodo, mover(), terminar() }: el nodo muestra el final; mover() repite la animación. */
-export function crearEscena(id, { el, base, menosMovimiento, lento = false }) {
+export function crearEscena(id, { el, base, direccion, menosMovimiento, lento = false }) {
   const e = ESCENAS[id], c = e.capi, vivas = [];
-  const imagen = (nombre, clase) => el('img', { src: `${base}img/${nombre}`, alt: '', class: clase, draggable: 'false', loading: lento && 'lazy', decoding: 'async' });
+  const imagen = (nombre, clase) => el('img', { src: direccion(`${base}img/${nombre}`), alt: '', class: clase, draggable: 'false', loading: lento && 'lazy', decoding: 'async' });
   const en = (n, x, b, w) => { n.style.left = pct(x - w / 2, ANCHO); n.style.bottom = pct(ALTO - b, ALTO); n.style.width = pct(w, ANCHO); return n; };
   const capa = (clase, ...hijos) => el('span', { class: 'capa ' + clase }, hijos);
   const sombra = (x, b, w) => en(el('i', { class: 'sombra' }), x, b + w * .055, w);
@@ -126,7 +139,7 @@ export function crearEscena(id, { el, base, menosMovimiento, lento = false }) {
   bajo.style.transform = mover(0, suelo);
   const enTapa = c.sombra === 'tapa' && capa('', sombra(c.x, c.b, c.w));
 
-  const nodo = el('span', { class: 'escena', 'data-escena': id },
+  const nodo = el('span', { class: 'escena', 'data-escena': id, role: 'img', 'aria-label': e.describe },
     [...(e.atras || []), ...(e.delante || [])].filter(enElPiso).map(p => capa('', sombra(p.x, p.b, p.w * 1.1))),
     [...(e.atras || []), ...(e.delante || [])].filter(p => p.cuerda).map(p => capa('', sombra(p.x, 222, p.w * .9))),
     e.huellas && Array.from({ length: 8 }, (_, i) => en(el('i', { class: 'huella' }), 84 + i * 21, 174 + i * 6 + (i % 2 ? 5 : 0), 8 + i * .8)),
@@ -228,5 +241,5 @@ export function crearEscena(id, { el, base, menosMovimiento, lento = false }) {
     const estas = [...vivas];
     return () => estas.forEach(a => { if (a.playState === 'paused') a.play(); });
   }
-  return { id, nodo, mover: moverse, terminar };
+  return { id, nodo, imagenes: [...nodo.querySelectorAll('img')], mover: moverse, terminar };
 }

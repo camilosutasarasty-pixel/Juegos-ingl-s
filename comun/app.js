@@ -416,8 +416,8 @@ async function abrirCreditos(vigente) {
       el('section', {}, el('h2', {}, bi('Pictures', 'Imágenes')),
         el('p', {}, bi('Thank you to the people who shared their photos. We cropped them all to a square and made them smaller for this page.',
           'Gracias a quienes compartieron sus fotos. Todas se recortaron en forma cuadrada y se redujeron de tamaño para esta página.')),
-        el('p', {}, bi(['Some pictures are not photos: we made them with artificial intelligence, with ', ia(), '. Each topic says which ones. The pictures in the grammar lessons are drawings for this page or pictures made with Canva AI.'],
-          'Algunas imágenes no son fotos: se hicieron con inteligencia artificial, con Canva AI. Cada tema dice cuáles. Las imágenes de las lecciones de gramática son dibujos para esta página o imágenes hechas con Canva AI.'))),
+        el('p', {}, bi(['Some pictures are not photos: we made them with artificial intelligence, with ', ia(), '. Each topic says which ones. The pictures in the grammar lessons are our own or made with Canva AI. Some of ours include a capybara made with Canva AI.'],
+          'Algunas imágenes no son fotos: se hicieron con inteligencia artificial, con Canva AI. Cada tema dice cuáles. Las imágenes de las lecciones de gramática son nuestras o se hicieron con Canva AI. Algunas de las nuestras incluyen un chigüiro hecho con Canva AI.'))),
       temas.map(t => {
         const suyas = creditos.filter(c => c.tema === t), fotos = suyas.filter(c => c.license !== 'Canva AI');
         return el('section', {}, el('h2', {}, bi(t.nombreEn, t.nombre)),

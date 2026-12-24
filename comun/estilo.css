@@ -319,6 +319,12 @@ div.secciones{grid-template-columns:minmax(0,1fr)}
   .temas li:first-child:nth-last-child(3n+4),.temas li:first-child:nth-last-child(3n+4)~li:nth-child(-n+4){grid-column:span 3}
 }
 
+/* en el lugar de una imagen que no ha llegado (ui.js, esperarImagenes) */
+.espera{display:grid;align-content:center;justify-items:center;gap:12px;min-height:12rem;padding:16px;border-radius:20px;background:var(--noche);color:var(--blanco);text-align:center;
+  animation:espera .2s .25s backwards} /* si la imagen ya estaba, no alcanza a verse */
+.espera:focus{outline:none;box-shadow:none}
+@keyframes espera{from{opacity:0}}
+
 /* cargando, sin conexión */
 .estado{display:grid;justify-items:center;align-content:center;gap:12px;padding:40px 16px;text-align:center}
 .estado .delfin{width:150px;height:auto}

@@ -18,7 +18,7 @@
     {"slug": "present", "en": "present", "es": "presentar"},
     {"slug": "interview", "en": "interview", "es": "entrevistar"},
     {"slug": "call", "en": "call", "es": "llamar"},
-    {"slug": "type", "en": "type", "es": "teclear"},
+    {"slug": "type", "en": "type", "es": "escribir en el computador"},
     {"slug": "take-a-photo", "en": "take a photo", "es": "tomar una foto"},
     {"slug": "record-a-video", "en": "record a video", "es": "grabar un video"},
     {"slug": "hand-out-flyers", "en": "hand out flyers", "es": "repartir volantes"},

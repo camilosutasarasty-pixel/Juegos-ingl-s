@@ -86,7 +86,6 @@
     {"slug":"are-there-any-cones","en":"Are there any cones?","es":"¿Hay conos?"},
     {"slug":"there-is-some-sand","en":"There is some sand.","es":"Hay arena."},
     {"slug":"there-isnt-a-house","en":"There isn't a house.","es":"No hay ninguna casa."},
-    {"slug":"there-arent-any-trees","en":"There aren't any trees.","es":"No hay árboles."},
     {"slug":"there-arent-any-cows","en":"There aren't any cows.","es":"No hay vacas."},
     {"slug":"there-arent-any-chairs","en":"There aren't any chairs.","es":"No hay sillas."},
     {"slug":"are-there-any-chairs","en":"Are there any chairs?","es":"¿Hay sillas?"},
@@ -150,8 +149,6 @@
     {"slug":"there-is-a-window","en":"There is a window.","es":"Hay una ventana."},
     {"slug":"there-is-a-table","en":"There is a table.","es":"Hay una mesa."},
     {"slug":"is-there-a-table","en":"Is there a table?","es":"¿Hay una mesa?"},
-    {"slug":"there-is-a-jug","en":"There is a jug.","es":"Hay una jarra."},
-    {"slug":"is-there-a-jug","en":"Is there a jug?","es":"¿Hay una jarra?"},
     {"slug":"there-are-two-cups","en":"There are two cups.","es":"Hay dos tazas."},
     {"slug":"there-are-some-cups","en":"There are some cups.","es":"Hay tazas."},
     {"slug":"there-are-three-eggs","en":"There are three eggs.","es":"Hay tres huevos."},
@@ -168,7 +165,6 @@
     {"slug":"there-arent-any-spoons","en":"There aren't any spoons.","es":"No hay cucharas."},
     {"slug":"are-there-any-spoons","en":"Are there any spoons?","es":"¿Hay cucharas?"},
     {"slug":"there-arent-any-bottles","en":"There aren't any bottles.","es":"No hay botellas."},
-    {"slug":"there-isnt-any-rice","en":"There isn't any rice.","es":"No hay arroz."},
-    {"slug":"is-there-any-rice","en":"Is there any rice?","es":"¿Hay arroz?"}
+    {"slug":"there-isnt-any-fruit","en":"There isn't any fruit.","es":"No hay fruta."}
   ]
 }

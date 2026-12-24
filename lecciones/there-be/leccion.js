@@ -19,6 +19,8 @@ export function montar(contenedor, { base, frases, audio, progreso, ir, ui }) {
   const porTexto = new Map(frases.map(f => [f.en, f]));
   let modo = 'afirmar', vivo = true;
 
+  const pausar = ui.sinDobleToque(contenedor);
+  let esperando;
   const poner = nodo => { audio.callar(); contenedor.replaceChildren(nodo); };
   const en = (...t) => el('span', { lang: 'en' }, t);
   const es = (...t) => el('span', { lang: 'es' }, t);
@@ -32,12 +34,19 @@ export function montar(contenedor, { base, frases, audio, progreso, ir, ui }) {
       on: () => { if (antes) antes(); audio.desbloquear(); decir(texto); } }, icono('i-oir'));
   }
 
-  function imagen(escena, alt) {
+  /** La escena. Mientras no llega, un aviso ocupa su lugar; `marcar` encierra cosas, pero nunca sobre una imagen que no está. */
+  function imagen(escena, alt, alLlegar = () => {}) {
     const marcas = el('div', { class: 'tb-marcas', 'aria-hidden': 'true' });
-    const img = el('img', { src: `${base}img/${escena.id}.webp`, width: 960, height: 720, alt });
-    const caja = el('div', { class: 'tb-escena' }, img, marcas);
-    img.addEventListener('error', () => img.replaceWith(el('p', { class: 'tb-sinimagen' }, bi('The picture did not load. Check your data or Wi-Fi.', 'La imagen no cargó. Revisa tus datos o el wifi.'))));
-    caja.marcar = (lugares = []) => marcas.replaceChildren(...lugares.map(([x, y, w, h]) =>
+    const img = el('img', { src: ui.direccion(`${base}img/${escena.id}.webp`), width: 960, height: 720, alt });
+    if (esperando) esperando.parar();
+    const espera = esperando = ui.esperarImagenes([img], () => {
+      const enfocado = espera.nodo.contains(document.activeElement);
+      espera.nodo.replaceWith(img);
+      caja.lista = true;
+      alLlegar(enfocado);
+    });
+    const caja = el('div', { class: 'tb-escena' }, espera.nodo, marcas);
+    caja.marcar = (lugares = []) => caja.lista && marcas.replaceChildren(...lugares.map(([x, y, w, h]) =>
       el('i', { style: `left:${x / 9.6}%;top:${y / 7.2}%;width:${w / 9.6}%;height:${h / 7.2}%` })));
     return caja;
   }
@@ -102,7 +111,7 @@ export function montar(contenedor, { base, frases, audio, progreso, ir, ui }) {
         el('section', { class: 'tb-practica' }, practica, ganadas > 0 && ui.estrellas(ganadas), elegirModo,
           el('h3', {}, bi('2. Choose a picture and start', '2. Elige una imagen y empieza')),
           el('ul', { class: 'tb-escenas' }, ESCENAS.map(e => el('li', {}, el('button', { type: 'button', on: () => { audio.desbloquear(); ronda(e); } },
-            el('img', { src: `${base}img/${e.id}.webp`, alt: '', loading: 'lazy', width: 960, height: 720 }), bi(e.en, e.es))))),
+            el('img', { src: ui.direccion(`${base}img/${e.id}.webp`), alt: '', loading: 'lazy', width: 960, height: 720 }), bi(e.en, e.es))))),
           credito.length > 0 && el('p', { class: 'tb-credito' }, bi(`Picture made with ${credito[0].credito}: ${credito.map(e => e.en).join(', ')}. We made the other pictures for this page, but the capybara in them is made with ${credito[0].credito}.`,
             `Imagen hecha con ${credito[0].credito}: ${credito.map(e => e.es).join(', ')}. Las demás las hicimos para esta página, pero su chigüiro está hecho con ${credito[0].credito}.`))))));
 
@@ -142,24 +151,27 @@ export function montar(contenedor, { base, frases, audio, progreso, ir, ui }) {
     return ui.mezclar(lista);
   }
 
-  /** Por qué: primero si es una o varias; después, si está en la imagen. */
-  function porque(o, elegida) {
+  /** Por qué: primero si es una o varias; después, si está en la imagen. `debida`: lo que había que elegir. */
+  function porque(o, elegida, debida) {
     const cual = el('b', { lang: 'en' }, `“${o.cosa.en}”`), tambien = cual.cloneNode(true);
-    const verbo = o.plural ? 'are' : 'is', numeroMal = /\bare/i.test(elegida) !== o.plural;
+    const verbo = (o.plural ? 'are' : 'is') + (/n't/.test(debida) ? "n't" : ''), numeroMal = /\bare/i.test(elegida) !== o.plural;
     if (numeroMal) {
-      if (o.cosa.tipo === 'incontable') return [[cual, ' is something we do not count. Use “is”.'], [tambien, ' no se cuenta: no decimos uno, dos… Usa «is».']];
-      return o.plural ? [[cual, ' is plural: more than one. Use “are”.'], [tambien, ' está en plural: más de uno. Usa «are».']]
-        : [[cual, ' is only one thing. Use “is”.'], [tambien, ' es una sola cosa. Usa «is».']];
+      if (o.cosa.tipo === 'incontable') return [[cual, ` is something we do not count. Use “${verbo}”.`], [tambien, ` no se cuenta: no decimos uno, dos… Usa «${verbo}».`]];
+      return o.plural ? [[cual, ` is plural: more than one. Use “${verbo}”.`], [tambien, ` está en plural: más de uno. Usa «${verbo}».`]]
+        : [[cual, ` is only one thing. Use “${verbo}”.`], [tambien, ` es una sola cosa. Usa «${verbo}».`]];
     }
-    return o.hay ? [`Look at the circle: it is in the picture. Use “${verbo}”, without “not”.`, `Mira lo que está encerrado: sí está en la imagen. Usa «${verbo}», sin «not».`]
-      : [`Look again: it is not in the picture. Use “${verbo}n't”.`, `Mira otra vez: no está en la imagen. Usa «${verbo}n't».`];
+    return o.hay ? [`Look at the yellow box: it is in the picture. Use “${verbo}”, without “not”.`, `Mira el recuadro amarillo: sí está en la imagen. Usa «${verbo}», sin «not».`]
+      : [`Look again: it is not in the picture. Use “${verbo}”.`, `Mira otra vez: no está en la imagen. Usa «${verbo}».`];
   }
 
   function ronda(escena) {
     const cola = preguntasDe(escena).map(o => ({ o, intento: 0 })), total = cola.length;
     const falladas = [];
     let listas = 0;
-    const foto = imagen(escena, `${escena.es}. Mira la imagen para responder.`);
+    const seVe = escena.hay.map(c => oracion(c, true, 'afirmar').es.slice(4, -1)).join(', '); // "Hay dos vacas." → "dos vacas"
+    // Sin la imagen no se puede responder: así nadie falla por la señal.
+    const activar = () => zona.querySelectorAll('.tb-opciones button').forEach(b => { b.disabled = !foto.lista; });
+    const foto = imagen(escena, `${escena.es}. Se ve: ${seVe}.`, enfocado => { activar(); if (enfocado) ui.enfocarTitulo(contenedor); });
     const avance = el('i', {}, icono('delfin', ''));
     const rio = el('div', { class: 'rio', role: 'progressbar', 'aria-label': 'Avance', 'aria-valuemin': 0, 'aria-valuemax': total }, avance);
     const h1 = el('h1', { class: 'sr', tabindex: '-1' }), zona = el('div', { class: 'tb-zona' });
@@ -178,6 +190,7 @@ export function montar(contenedor, { base, frases, audio, progreso, ir, ui }) {
 
     function siguiente() {
       audio.callar();
+      pausar();
       avance.style.width = `${listas / total * 100}%`;
       rio.setAttribute('aria-valuenow', listas);
       if (!cola.length) return resultado(escena, total, falladas);
@@ -197,22 +210,26 @@ export function montar(contenedor, { base, frases, audio, progreso, ir, ui }) {
         texto, ayuda, abajo);
       ofrecer(abajo, opciones, 'Completa la oración', elegida => {
         const acerto = elegida === o.inicio;
+        pausar();
         bien = acerto;
         hueco.replaceChildren(o.inicio);
         hueco.classList.add('tb-lleno');
         if (o.forma !== 'preguntar') return cerrar(elegida);
         decir(o.en);
         if (acerto) { audio.acierto(); ui.anunciar('Correcto. Ahora la respuesta corta.'); return contestar(); }
-        aviso(false, porque(o, elegida), [], ['Now answer', 'Ahora responde'], contestar);
+        aviso(false, porque(o, elegida, o.inicio), [], ['Now answer', 'Ahora responde'], contestar);
       });
+      activar();
       ui.enfocarTitulo(contenedor);
       rodar.scrollTop = 0;
 
       function contestar() {
+        pausar();
         zona.querySelector('.tb-orden').replaceChildren(bi('Now give the short answer.', 'Ahora da la respuesta corta.'));
         const debida = respuestaCorta(o).en;
         ofrecer(abajo, RESPUESTAS.map(r => r.en), 'Elige la respuesta corta', elegida => {
           if (elegida !== debida) bien = false;
+          pausar();
           texto.append(' ', el('span', { class: 'tb-contesta' }, debida));
           cerrar(elegida);
         });
@@ -232,7 +249,7 @@ export function montar(contenedor, { base, frases, audio, progreso, ir, ui }) {
         }
         avance.style.width = `${listas / total * 100}%`;
         if (ayuda.isConnected) ayuda.remove(); else zona.querySelector('.tb-palabra')?.remove();
-        aviso(acerto, acerto ? [o.es, o.es] : porque(o, elegida), [o, dicha], cola.length ? ['Next', 'Siguiente'] : ['See my result', 'Ver mi resultado'], siguiente);
+        aviso(acerto, acerto ? [o.es, o.es] : porque(o, elegida, debida), [o, dicha], cola.length ? ['Next', 'Siguiente'] : ['See my result', 'Ver mi resultado'], siguiente);
       }
 
       function aviso(acerto, [porqueEn, porqueEs], [completa, dicha], letra, seguir) {
@@ -256,6 +273,7 @@ export function montar(contenedor, { base, frases, audio, progreso, ir, ui }) {
   }
 
   function resultado(escena, total, falladas) {
+    pausar();
     const buenas = total - falladas.length, premio = buenas >= total * .9 ? 3 : buenas >= total * .7 ? 2 : 1;
     progreso.registrarPartida({ estrellas: premio });
     poner(el('section', { class: 'pantalla tb-final' },
@@ -278,5 +296,5 @@ export function montar(contenedor, { base, frases, audio, progreso, ir, ui }) {
   }
 
   inicio();
-  return function desmontar() { vivo = false; audio.callar(); };
+  return function desmontar() { vivo = false; if (esperando) esperando.parar(); audio.callar(); };
 }

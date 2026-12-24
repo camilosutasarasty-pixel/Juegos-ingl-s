@@ -19,7 +19,7 @@
     {"slug": "measure", "en": "measure", "es": "medir"},
     {"slug": "read-the-plans", "en": "read the plans", "es": "leer los planos"},
     {"slug": "hammer", "en": "hammer", "es": "martillar"},
-    {"slug": "saw", "en": "saw", "es": "serruchar"},
+    {"slug": "saw", "en": "saw", "es": "aserrar"},
     {"slug": "drill", "en": "drill", "es": "taladrar"},
     {"slug": "weld", "en": "weld", "es": "soldar"},
     {"slug": "cut-metal", "en": "cut metal", "es": "cortar metal"},

@@ -14,11 +14,11 @@
     "src": "040dd805af3e30ae"
   },
   "read-a-map": {
-    "author": "betterDCregion",
-    "url": "https://www.flickr.com/photos/betterdcregion/14706532399",
-    "title": "BRT at Montgomery County Agricultural Fair 2014 | img-2985",
+    "author": "U.S. Department of Agriculture",
+    "url": "https://www.flickr.com/photos/usdagov/9101063287",
+    "title": "20130607-FS-UNK-0002",
     "license": "CC BY 2.0",
-    "src": "f882b57b8d7c42b2"
+    "src": "ba514a4383376ebd"
   },
   "check-the-compass": {
     "author": "tom_bullock",
@@ -111,13 +111,6 @@
     "license": "CC BY 2.0",
     "src": "473612e860fb69c0"
   },
-  "ride-a-horse": {
-    "author": "Mike Baird",
-    "url": "https://www.flickr.com/photos/mikebaird/2742161833",
-    "title": "horse-female-rider-morro-strand-07aug2008",
-    "license": "CC BY 2.0",
-    "src": "66838334475d35e4"
-  },
   "ride-a-motorcycle": {
     "author": "Stefan Kluge",
     "url": "https://www.flickr.com/photos/vebfilm/6027831135",
@@ -132,11 +125,18 @@
     "license": "CC BY 2.0",
     "src": "4ff84e7b25dbb197"
   },
-  "drink-water": {
-    "author": "Elvert Barnes",
-    "url": "https://www.flickr.com/photos/perspective/15518990",
-    "title": "Water6.RFC.WDC.15jun96",
+  "calculate": {
+    "author": "evan p. cordes",
+    "url": "https://www.flickr.com/photos/pheezy/14890217138",
+    "title": "Old Friend found cleaning out my old room",
     "license": "CC BY 2.0",
-    "src": "1f4bfa39771649c2"
+    "src": "65ecb2d40d3d1008"
+  },
+  "point": {
+    "author": "Ian Dick",
+    "url": "https://www.flickr.com/photos/ian_d/5994288221",
+    "title": "Camp Squirrel",
+    "license": "CC BY 2.0",
+    "src": "76a658df0502e68e"
   }
 }

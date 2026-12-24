@@ -24,9 +24,9 @@
     {"slug": "cross-the-river", "en": "cross the river", "es": "cruzar el río"},
     {"slug": "cross-the-bridge", "en": "cross the bridge", "es": "cruzar el puente"},
     {"slug": "paddle", "en": "paddle", "es": "remar"},
-    {"slug": "ride-a-horse", "en": "ride a horse", "es": "montar a caballo"},
+    {"slug": "point", "en": "point", "es": "señalar"},
     {"slug": "ride-a-motorcycle", "en": "ride a motorcycle", "es": "montar en moto"},
     {"slug": "light-a-fire", "en": "light a fire", "es": "prender una fogata"},
-    {"slug": "drink-water", "en": "drink water", "es": "tomar agua"}
+    {"slug": "calculate", "en": "calculate", "es": "calcular"}
   ]
 }

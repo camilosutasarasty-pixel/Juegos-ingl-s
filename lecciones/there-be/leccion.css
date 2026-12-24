@@ -25,7 +25,8 @@
 /* la escena y lo que se encierra al responder */
 .leccion-there-be .tb-escena{position:relative;overflow:hidden;border-radius:20px;background:var(--noche);aspect-ratio:4/3}
 .leccion-there-be .tb-escena img{width:100%;height:100%;object-fit:cover}
-.leccion-there-be .tb-sinimagen{display:grid;place-items:center;height:100%;padding:16px;text-align:center;color:var(--blanco)}
+.leccion-there-be .tb-escena .espera{height:100%;min-height:0;padding:10px}
+.leccion-there-be .tb-opciones .btn:disabled{opacity:.75}
 .leccion-there-be .tb-marcas i{position:absolute;border:4px solid var(--sol);border-radius:18px;box-shadow:0 0 0 2px var(--tinta),inset 0 0 0 2px var(--tinta);animation:there-be-marca .35s ease-out}
 @keyframes there-be-marca{from{transform:scale(1.25);opacity:0}}
 
@@ -61,6 +62,7 @@
 .leccion-there-be .tb-ayuda .bi{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
 .leccion-there-be .tb-palabra{min-height:44px;display:flex;flex-wrap:wrap;align-content:center;gap:0 .4em;font-weight:700}
 .leccion-there-be .tb-abajo{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.leccion-there-be .tb-abajo>.btn{scroll-margin-bottom:14px}
 .leccion-there-be .tb-opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.25rem),1fr));gap:14px 12px}
 .leccion-there-be .tb-opciones .btn{min-height:56px;padding-inline:8px;font-size:1.1875rem}
 .leccion-there-be .tb-aviso{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:var(--blanco);color:var(--tinta);line-height:1.3}

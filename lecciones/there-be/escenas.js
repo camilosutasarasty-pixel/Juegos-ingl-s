@@ -64,7 +64,7 @@ export default [
     ],
   },
   {
-    id: 'road-works', en: 'The road works', es: 'La obra en la vía', credito: null,
+    id: 'road-works', en: 'The road construction site', es: 'La obra en la vía', credito: null,
     hay: [
       { en: 'an excavator', es: 'una excavadora', tipo: 'singular', donde: [[358, 204, 561, 346]] },
       { en: 'a wheelbarrow', es: 'una carretilla', tipo: 'singular', donde: [[293, 466, 229, 135]] },
@@ -80,9 +80,9 @@ export default [
       { en: 'a truck', es: 'un camión', tipo: 'singular' },
       { en: 'a house', es: 'una casa', tipo: 'singular' },
       { en: 'a bridge', es: 'un puente', tipo: 'singular' },
-      { en: 'a tractor', es: 'un tractor', tipo: 'singular' },
+      { en: 'a boat', es: 'una lancha', tipo: 'singular' },
       { en: 'a dog', es: 'un perro', tipo: 'singular' },
-      { en: 'trees', es: 'árboles', tipo: 'plural' },
+      { en: 'birds', es: 'pájaros', tipo: 'plural' },
       { en: 'cows', es: 'vacas', tipo: 'plural' },
       { en: 'chairs', es: 'sillas', tipo: 'plural' },
       { en: 'bicycles', es: 'bicicletas', tipo: 'plural' },
@@ -91,7 +91,7 @@ export default [
     ],
   },
   {
-    id: 'fruit-shop', en: 'The fruit shop', es: 'La frutería', credito: null,
+    id: 'fruit-shop', en: 'The fruit stand', es: 'La frutería', credito: null,
     hay: [
       { en: 'a cash register', es: 'una caja registradora', tipo: 'singular', donde: [[81, 271, 134, 155]] },
       { en: 'a watermelon', es: 'una sandía', tipo: 'singular', donde: [[6, 585, 194, 117]] },
@@ -157,7 +157,6 @@ export default [
       { en: 'a pot', es: 'una olla', tipo: 'singular', donde: [[696, 195, 158, 106]] },
       { en: 'a window', es: 'una ventana', tipo: 'singular', donde: [[362, 66, 252, 182]] },
       { en: 'a table', es: 'una mesa', tipo: 'singular', donde: [[149, 450, 662, 267]] },
-      { en: 'a jug', es: 'una jarra', tipo: 'singular', donde: [[356, 366, 118, 134]] },
       { en: 'a capybara', es: 'un chigüiro', tipo: 'singular', donde: [[341, 223, 274, 374]] },
       { en: 'cups', es: 'tazas', tipo: 'plural', cuantos: 2, donde: [[197, 420, 83, 73], [284, 420, 80, 73]] },
       { en: 'eggs', es: 'huevos', tipo: 'plural', cuantos: 3, donde: [[483, 443, 50, 45], [533, 445, 51, 46], [583, 440, 52, 46]] },
@@ -176,7 +175,7 @@ export default [
       { en: 'tomatoes', es: 'tomates', tipo: 'plural' },
       { en: 'bottles', es: 'botellas', tipo: 'plural' },
       { en: 'people', es: 'personas', tipo: 'plural' },
-      { en: 'rice', es: 'arroz', tipo: 'incontable' },
+      { en: 'fruit', es: 'fruta', tipo: 'incontable' },
     ],
   },
 ];

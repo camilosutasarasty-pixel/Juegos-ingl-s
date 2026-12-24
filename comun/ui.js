@@ -79,4 +79,54 @@ export function confirmar({ titulo, texto, si, no }) {
   });
 }
 
+let repetida = 0;
+const direcciones = new Map(); // las imágenes que se volvieron a pedir, con la dirección que sirvió
+export const direccion = url => direcciones.get(url) || url;
+
+/** Espera imágenes recién creadas con `src: direccion(url)`, estén o no en la página. Llama a `alLlegar` cuando están todas.
+ *  Devuelve {nodo, parar}: `nodo` va en el lugar de las imágenes; dice que están cargando y, si fallan o tardan, ofrece pedirlas otra vez.
+ *  Quien la llama lo quita al llegar. Una imagen que llega tarde también sirve. */
+export function esperarImagenes(imagenes, alLlegar, ms = 15000) {
+  const nodo = el('div', { class: 'espera', tabindex: '-1' }), faltan = new Map(); // imagen → dirección original
+  let reloj, vuelta = 0, quieta = false;
+  const parar = () => { quieta = true; clearTimeout(reloj); };
+  const fallar = () => {
+    if (quieta || nodo.classList.contains('fallo')) return;
+    clearTimeout(reloj);
+    nodo.classList.add('fallo');
+    nodo.replaceChildren(el('p', {}, bi('The picture did not load. Check your data or Wi-Fi.', 'La imagen no cargó. Revisa tus datos o el wifi.')),
+      el('button', { class: 'btn fuerte', type: 'button', on: () => {
+        // Con otra dirección el navegador no se queda esperando la descarga que se trabó.
+        for (const [img, url] of faltan) { direcciones.set(url, `${url}?otra=${++repetida}`); img.src = direccion(url); }
+        pedir();
+        nodo.focus({ preventScroll: true });
+      } }, bi('Try again', 'Intentar de nuevo')));
+    anunciar('La imagen no cargó. Puedes intentar de nuevo.');
+  };
+  const pedir = () => {
+    vuelta++;
+    nodo.classList.remove('fallo');
+    nodo.replaceChildren(el('p', {}, bi('Loading the picture…', 'Cargando la imagen…')));
+    reloj = setTimeout(fallar, ms * vuelta); // con señal débil, cada intento espera más
+  };
+  for (const img of imagenes) {
+    faltan.set(img, img.getAttribute('src').replace(/\?.*/, ''));
+    img.addEventListener('error', fallar);
+    img.addEventListener('load', () => {
+      if (quieta || !faltan.delete(img) || faltan.size) return;
+      parar();
+      alLlegar();
+    });
+  }
+  pedir();
+  return { nodo, parar };
+}
+
+/** Tras `pausar()`, `lugar` no recibe toques por 0,3 s: el segundo toque de un doble toque no cae en lo que acaba de aparecer. */
+export function sinDobleToque(lugar) {
+  let hasta = 0;
+  lugar.addEventListener('click', e => { if (performance.now() < hasta) { e.preventDefault(); e.stopPropagation(); } }, true);
+  return function pausar() { hasta = performance.now() + 300; };
+}
+
 export const menosMovimiento = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
