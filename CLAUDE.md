@@ -38,7 +38,7 @@ El dueño es instructor de inglés y no programa. Háblale en español, sin tér
 - Las falladas se comparten entre juegos: se repasa la palabra, no el juego.
 - Audio grabado con Kokoro: suena igual en todos los celulares y la licencia permite publicarlo.
 - Letras dentro del sitio: no se pide nada a otros dominios.
-- Con un solo juego, los temas van en la portada: un toque menos. Con varios, en la pantalla de cada juego.
+- Las tarjetas de tema abren Palabra y foto; los demás juegos se abren desde su tarjeta y muestran sus temas.
 - Los cambios llegan por pull request: el dueño aprueba antes de que los vean los aprendices.
 
 ## Dónde leer más

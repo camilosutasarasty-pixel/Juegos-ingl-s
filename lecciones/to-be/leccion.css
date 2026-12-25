@@ -1,0 +1,64 @@
+/* To be. Lo común está en comun/estilo.css. */
+.leccion-to-be .cuerpo>.btn{justify-self:start}
+.leccion-to-be mark{background:var(--sol);color:var(--tinta);border-radius:7px;padding:.12em .28em 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.leccion-to-be .be-frase{display:block;font:800 1.375rem/1.3 var(--titulo);overflow-wrap:break-word}
+
+/* explicación */
+.leccion-to-be .be-paso{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 16px;border-radius:26px;background:var(--blanco);color:var(--tinta)}
+.leccion-to-be .be-paso h2{display:flex;align-items:center;gap:12px}
+.leccion-to-be .be-signo{font:800 1.5rem/1 var(--titulo)}
+.leccion-to-be h2 .be-signo{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;padding-top:.15em;border-radius:50%;background:var(--sol)}
+.leccion-to-be .be-paso ul{display:grid;gap:14px}
+.leccion-to-be .be-paso li{padding-top:14px;border-top:2px solid var(--niebla)}
+.leccion-to-be .be-linea{display:flex;align-items:center;gap:12px}
+.leccion-to-be .be-linea>div{flex:1}
+.leccion-to-be .be-paso .be-cortas{display:grid;gap:8px;padding:0 0 0 14px;border-top:0;border-left:5px solid var(--cielo)}
+.leccion-to-be .be-nota{margin-top:6px;padding:8px 12px;border-radius:14px;background:var(--espuma);font-size:1rem;line-height:1.35}
+.leccion-to-be .be-tabla li{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));align-items:center;gap:2px 14px}
+.leccion-to-be .be-tabla li>:last-child{grid-column:1/-1}
+.leccion-to-be .be-orden{display:flex;flex-wrap:wrap;gap:6px}
+.leccion-to-be .be-orden>span{padding:9px 12px 7px;border-radius:14px;background:var(--niebla);font:800 1.125rem/1.1 var(--titulo)}
+.leccion-to-be .be-orden>.be-verbo{background:var(--sol)}
+
+/* elegir */
+.leccion-to-be .be-practica{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-top:8px}
+.leccion-to-be .be-practica h2{scroll-margin-top:80px;font-size:1.75rem}
+.leccion-to-be .be-practica h2:focus{outline:none;box-shadow:none}
+.leccion-to-be .be-practica .estrellas .ico{width:28px;height:28px;stroke:var(--blanco)}
+.leccion-to-be .be-modos>div{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+.leccion-to-be .be-modos .be-signo{display:block;margin-bottom:3px}
+
+/* ordenar la frase; con letra grande, se desplaza */
+.leccion-to-be .be-ronda .franja>.ancho{min-height:60px;padding-block:6px}
+.leccion-to-be .be-ronda .rio{margin-left:6px}
+.leccion-to-be .be-rodar{flex:1;min-height:0;overflow:hidden auto;display:grid;align-content:safe center}
+.leccion-to-be .be-mesa{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-block:22px 24px;max-width:640px}
+.leccion-to-be .be-pedida{display:grid;gap:8px}
+.leccion-to-be .be-idea{font:700 1.5rem/1.25 var(--texto)}
+.leccion-to-be .be-linea-frase{scroll-margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;min-height:92px;padding:16px 14px;border-radius:22px;background:var(--blanco);color:var(--tinta)}
+.leccion-to-be .be-linea-frase .be-ficha{background:var(--niebla)}
+.leccion-to-be .be-hueco{min-width:3.25rem;height:2.75rem;border-bottom:4px dashed var(--rio)}
+.leccion-to-be .be-final{font:800 2rem/1 var(--titulo)}
+.leccion-to-be .be-lista .be-frase{font-size:1.75rem}
+.leccion-to-be .be-abajo{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.leccion-to-be .be-abajo>.btn{scroll-margin-bottom:14px}
+.leccion-to-be .be-abajo>.btn[aria-disabled]{opacity:.5;cursor:default}
+.leccion-to-be .be-fichas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;min-height:7.5rem;align-content:start}
+.leccion-to-be .be-ficha{min-height:max(52px,2.75rem);min-width:52px;padding:7px 15px 3px;border-radius:16px;background:var(--blanco);color:var(--tinta);box-shadow:0 5px 0 var(--cielo);font:800 1.375rem/1.1 var(--titulo);transition:transform .08s}
+.leccion-to-be .be-ficha:active{transform:translateY(4px)}
+.leccion-to-be .be-ficha:focus-visible{box-shadow:0 0 0 8px var(--blanco)}
+.leccion-to-be .be-ficha.be-usada{background:none;box-shadow:inset 0 0 0 3px var(--cielo);color:transparent;cursor:default}
+.leccion-to-be .be-aviso{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--blanco);color:var(--tinta);line-height:1.3}
+.leccion-to-be .be-aviso>div{flex:1}
+.leccion-to-be .be-aviso>div>b{font:800 1.1875rem/1.1 var(--titulo)}
+.leccion-to-be .be-aviso p{margin-top:8px}
+.leccion-to-be .be-aviso.be-bien{background:var(--acierto)}
+.leccion-to-be .be-mal>.ico{color:var(--error)}
+.leccion-to-be .be-voz{display:flex;align-items:center;justify-content:center;gap:16px}
+.leccion-to-be .be-voz .oir{width:60px;height:60px}
+.leccion-to-be .be-despacio{min-height:48px;padding:6px 18px 4px;font-size:1.0625rem}
+
+.leccion-to-be .be-premio{display:grid;justify-items:center;gap:10px;text-align:center;font-size:1.1875rem}
+.leccion-to-be .be-premio .ico{width:64px;height:64px;stroke:var(--blanco)}
+.leccion-to-be .be-resultado h2{margin-bottom:12px}
+.leccion-to-be .repaso li{padding-left:16px}

@@ -42,6 +42,7 @@ URL = f"https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/{MODE
 
 VOZ = 1             # af_bella: mujer, Estados Unidos. Todos los audios usan la misma.
 VELOCIDAD = 0.9     # un poco más lento que lo normal
+VELOCIDAD_FRASE = 0.78  # las frases de las lecciones van más despacio: con 0.9 algunas no se entendían
 VOLUMEN = -17.6     # LUFS, igual al promedio de los audios que ya existen
 PICO = -2.0         # dB, para que nunca se sature
 
@@ -148,13 +149,13 @@ def ffmpeg(args, datos=None):
     return r
 
 
-def crear(voz, palabra, destino):
+def crear(voz, palabra, destino, normal=VELOCIDAD):
     import numpy as np
     slug = palabra["slug"]
     if slug in EN_FRASE:
         texto, velocidad, *quitar = EN_FRASE[slug]
     else:
-        texto, velocidad = DECIR.get(slug, palabra["en"].strip()), VELOCIDAD
+        texto, velocidad = DECIR.get(slug, palabra["en"].strip()), normal
         texto = texto[0].upper() + texto[1:] + ("" if texto[-1] in ".?!" else ".")
     a = voz.generate(texto, sid=VOZ, speed=velocidad)
     x = np.array(a.samples, dtype="float32")
@@ -207,7 +208,7 @@ def main():
     print(f'Faltan {len(faltan)} de {len(palabras)} audios en "{tema}".')
     voz = cargar_voz()
     for p, destino in faltan:
-        crear(voz, p, destino)
+        crear(voz, p, destino, VELOCIDAD_FRASE if carpeta.parent == LECCIONES else VELOCIDAD)
         print(f'  listo: {p["en"]} -> {destino.relative_to(RAIZ)}', flush=True)
     print("Terminado. Escucha los audios nuevos y luego corre: npm run generar && npm run validar")
 

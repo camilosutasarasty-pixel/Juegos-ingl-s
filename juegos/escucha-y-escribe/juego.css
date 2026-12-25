@@ -1,0 +1,93 @@
+/* Escucha y escribe. Lo común está en comun/estilo.css. */
+/* inicio del tema */
+.juego-escucha-y-escribe .ee-dibujo{width:min(100%,340px);height:auto;margin-inline:auto;border-radius:24px}
+.juego-escucha-y-escribe .ee-como{font-size:1.125rem}
+
+/* la ronda: foto y voz arriba; la palabra y las letras abajo. Con letra grande, se desplaza */
+.juego-escucha-y-escribe .ee-jugar .franja .ancho{flex-wrap:wrap;gap:12px;min-height:64px;padding-block:8px}
+.juego-escucha-y-escribe .ee-jugar .franja .rio{flex:1 1 30px;margin-left:6px}
+.juego-escucha-y-escribe .ee-jugada{flex:1;min-height:0;overflow:hidden auto}
+.juego-escucha-y-escribe .ee-mesa{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-block:18px 16px;max-width:520px}
+.juego-escucha-y-escribe .ee-pista{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+.juego-escucha-y-escribe .ee-foto{width:clamp(110px,24vh,240px);flex:none}
+.juego-escucha-y-escribe .ee-voz{display:grid;justify-items:center;gap:12px}
+.juego-escucha-y-escribe .ee-voz .oir{width:76px;height:76px}
+.juego-escucha-y-escribe .ee-voz .oir .ico{width:40px;height:40px}
+.juego-escucha-y-escribe .ee-despacio{min-height:48px;padding:6px 18px 4px;font-size:1.0625rem}
+.juego-escucha-y-escribe .ee-armar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center}
+.juego-escucha-y-escribe .ee-escrita{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;padding:12px 10px;border-radius:22px;background:var(--blanco);color:var(--tinta);container-type:inline-size;min-height:76px}
+.juego-escucha-y-escribe .ee-resto{font:800 1.5rem/1.1 var(--titulo);padding-top:4px}
+.juego-escucha-y-escribe .ee-espacios{--g:clamp(2px,.8cqw,6px);--l:min(2.75rem,46px,(100cqw - var(--g)*(var(--n) - 1))/var(--n));display:flex;gap:var(--g)}
+.juego-escucha-y-escribe .ee-espacio{width:var(--l);height:52px;border-radius:min(12px,var(--l)/3);border-bottom:5px solid var(--rio);background:var(--espuma);font:800 calc(min(1.75rem,28px,var(--l)))/1 var(--titulo);padding-top:4px;text-align:center}
+.juego-escucha-y-escribe .ee-espacio[aria-disabled],.juego-escucha-y-escribe .ee-letra[aria-disabled]{cursor:default}
+.juego-escucha-y-escribe .ee-lleno{background:var(--niebla)}
+.juego-escucha-y-escribe .ee-espacio.ee-si{background:var(--acierto);border-color:var(--hoja-sombra)}
+.juego-escucha-y-escribe .ee-espacio.ee-mal{background:var(--error);border-color:var(--error);color:var(--blanco);text-decoration:line-through 3px}
+.juego-escucha-y-escribe .ee-aviso{margin:0;min-height:3.25rem;display:flex;align-items:center;gap:8px;padding:4px 14px;border-radius:16px;font-weight:700;line-height:1.25;max-width:100%}
+.juego-escucha-y-escribe .ee-aviso .bi>small{margin-top:0}
+.juego-escucha-y-escribe .ee-aviso .ico{width:20px;height:20px}
+.juego-escucha-y-escribe .ee-aviso.ee-bien{background:var(--acierto);color:var(--tinta)}
+.juego-escucha-y-escribe .ee-aviso.ee-mal{background:var(--blanco);color:var(--tinta)}
+.juego-escucha-y-escribe .ee-aviso.ee-mal>.ico{color:var(--error)}
+.juego-escucha-y-escribe .ee-copia{font:800 1.375rem/1.1 var(--titulo);letter-spacing:.12em}
+.juego-escucha-y-escribe .ee-letras{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:400px}
+.juego-escucha-y-escribe .ee-letras:focus{outline:none;box-shadow:none}
+.juego-escucha-y-escribe .ee-letra{width:max(54px,2.4rem);min-height:max(54px,2.4rem);padding-top:5px;border-radius:16px;background:var(--blanco);color:var(--tinta);box-shadow:0 5px 0 var(--cielo);font:800 1.75rem/1 var(--titulo);text-align:center;user-select:none;-webkit-user-select:none;transition:transform .08s}
+.juego-escucha-y-escribe .ee-letra:active{transform:translateY(4px)}
+.juego-escucha-y-escribe .ee-letra.ee-usada{background:none;box-shadow:inset 0 0 0 3px var(--cielo);color:transparent}
+.juego-escucha-y-escribe .ee-letra.ee-no{animation:escucha-y-escribe-tiembla .3s}
+.juego-escucha-y-escribe .ee-letra:focus-visible{box-shadow:0 0 0 8px var(--blanco)}
+@keyframes escucha-y-escribe-tiembla{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.juego-escucha-y-escribe .ee-borrar{min-height:48px;padding:6px 20px 4px;font-size:1.0625rem}
+.juego-escucha-y-escribe .ee-borrar[aria-disabled]{opacity:.5;cursor:default}
+@media(min-width:560px) and (min-aspect-ratio:1){
+  .juego-escucha-y-escribe .ee-mesa{max-width:1000px;flex-direction:row;align-items:center;gap:40px}
+  .juego-escucha-y-escribe .ee-pista{flex:0 1 300px;flex-direction:column}
+  .juego-escucha-y-escribe .ee-foto{width:min(280px,44vh)}
+  .juego-escucha-y-escribe .ee-voz{grid-auto-flow:column;align-items:center}
+  .juego-escucha-y-escribe .ee-armar{flex:1}
+}
+
+/* celular acostado: todo más bajo, para que las letras se vean sin desplazar */
+@media(max-height:520px) and (min-aspect-ratio:1){
+  .juego-escucha-y-escribe .ee-jugar .franja .ancho{min-height:52px;padding-block:2px}
+  .juego-escucha-y-escribe .ee-mesa{gap:20px;padding-block:14px 8px}
+  .juego-escucha-y-escribe .ee-pista{flex-basis:150px;gap:8px}
+  .juego-escucha-y-escribe .ee-foto{width:min(130px,34vh)}
+  .juego-escucha-y-escribe .ee-voz .oir{width:56px;height:56px}
+  .juego-escucha-y-escribe .ee-voz .btn{padding-inline:12px}
+  .juego-escucha-y-escribe .ee-armar{gap:7px}
+  .juego-escucha-y-escribe .ee-escrita{min-height:0;padding-block:6px}
+  .juego-escucha-y-escribe .ee-espacio{height:42px}
+  .juego-escucha-y-escribe .ee-aviso{min-height:2.75rem;padding-block:0}
+  .juego-escucha-y-escribe .ee-letras{gap:8px;max-width:none}
+  .juego-escucha-y-escribe .ee-letra{width:max(46px,2.4rem);min-height:max(46px,2.4rem)}
+  .juego-escucha-y-escribe .ee-borrar{display:none} /* se borra tocando la letra */
+}
+
+/* marcador, carga y resultado */
+.juego-escucha-y-escribe .ee-reloj{font:800 1.5rem/1 var(--titulo);font-variant-numeric:tabular-nums;padding:9px 8px 5px;border-radius:12px;min-width:62px;text-align:center}
+.juego-escucha-y-escribe .ee-reloj.ee-poco{background:var(--error);color:var(--blanco)}
+.juego-escucha-y-escribe .ee-reloj.ee-late{animation:escucha-y-escribe-late .8s infinite}
+@keyframes escucha-y-escribe-late{50%{transform:scale(1.18)}}
+.juego-escucha-y-escribe .ee-modo{font:800 1.375rem/1 var(--titulo);padding-top:4px}
+.juego-escucha-y-escribe .ee-vidas{display:flex;gap:3px;flex:none}
+.juego-escucha-y-escribe .ee-vidas .ico{width:27px;height:27px;fill:var(--error);stroke:var(--tinta);stroke-width:1.8}
+.juego-escucha-y-escribe .ee-vidas .ee-gastada{fill:none;stroke-dasharray:3 2.4}
+.juego-escucha-y-escribe .ee-llama{animation:escucha-y-escribe-llama 1s infinite}
+@keyframes escucha-y-escribe-llama{50%{transform:scale(1.12)}}
+.juego-escucha-y-escribe .ee-carga{flex:1;min-height:0;overflow-y:auto;display:grid;place-content:safe center;justify-items:center;gap:16px;text-align:center;padding:16px}
+.juego-escucha-y-escribe .ee-carga h2{font-size:1.75rem}
+.juego-escucha-y-escribe .ee-carga .delfin{width:150px}
+.juego-escucha-y-escribe .ee-carga .rio{flex:none;width:min(280px,76vw);margin:0;background:var(--noche)}
+.juego-escucha-y-escribe .ee-podio{position:relative;background:linear-gradient(var(--niebla),var(--cielo));color:var(--tinta);text-align:center;padding-block:26px 30px}
+.juego-escucha-y-escribe .ee-podio::after{content:"";position:absolute;inset:calc(100% - 1px) 0 auto;height:10px;background:var(--cielo);-webkit-mask:var(--ola) 0 0/80px 10px repeat-x;mask:var(--ola) 0 0/80px 10px repeat-x}
+.juego-escucha-y-escribe .ee-podio .estrellas{gap:8px;margin-bottom:12px}
+.juego-escucha-y-escribe .ee-podio .estrellas .ico{width:74px;height:74px;stroke-width:1.1}
+.juego-escucha-y-escribe .ee-podio .estrellas .ico:nth-child(2){width:94px;height:94px;margin-top:-8px}
+.juego-escucha-y-escribe .ee-podio h1{font-size:clamp(2rem,9vw,2.875rem)}
+.juego-escucha-y-escribe .ee-podio p{font-size:1.125rem;margin-top:6px}
+.juego-escucha-y-escribe .ee-podio .delfin{width:170px;margin:0 auto 6px;display:block}
+.juego-escucha-y-escribe .ee-podio .insignia{margin-bottom:12px;font-size:1.125rem}
+.juego-escucha-y-escribe .ee-resultado .enlace{text-align:left}
+.juego-escucha-y-escribe .ee-resultado h2{margin-bottom:12px}

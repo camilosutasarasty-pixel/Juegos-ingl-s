@@ -25,15 +25,16 @@ export function desbloquear() {
   } catch { /* sin notas de acierto */ }
 }
 
-/** alSonar() = la palabra empezó a sonar; alFallar('bloqueado') = el navegador pide un toque; alFallar('sin-voz') = no hubo manera de oírla. */
-export function decir(palabra, { fuente = palabra.audio, alSonar, alFallar } = {}) {
+/** lento: la misma grabación, más despacio y sin cambiar el tono. alSonar() = la palabra empezó a sonar; alFallar('bloqueado') = el navegador pide un toque; alFallar('sin-voz') = no hubo manera de oírla. */
+export function decir(palabra, { fuente = palabra.audio, lento = false, alSonar, alFallar } = {}) {
   callar();
   const yo = turno;
   const mal = tipo => { if (yo === turno) { callar(); if (alFallar) alFallar(tipo); } };
-  const respaldo = () => { if (yo === turno) { clearTimeout(guardia); audio.pause(); hablar(palabra, yo, mal, alSonar); } };
+  const respaldo = () => { if (yo === turno) { clearTimeout(guardia); audio.pause(); hablar(palabra, yo, mal, alSonar, lento); } };
   sonando = true;
   audio.onplaying = () => { if (yo === turno) { clearTimeout(guardia); desbloqueado = true; if (alSonar) alSonar(); } };
   audio.src = fuente;
+  audio.playbackRate = lento ? .7 : 1; // después de src: al cambiarlo vuelve a la normal
   guardia = setTimeout(respaldo, 4000);
   const p = audio.play();
   if (p) p.catch(e => {
@@ -43,11 +44,11 @@ export function decir(palabra, { fuente = palabra.audio, alSonar, alFallar } = {
 }
 
 // Respaldo: la voz del celular, solo si es de EE. UU. Mejor callar que sonar con otro acento.
-function hablar(palabra, yo, mal, alSonar) {
+function hablar(palabra, yo, mal, alSonar, lento) {
   const us = sintesis ? sintesis.getVoices().filter(v => /^en[-_]US/i.test(v.lang)) : [];
   if (!us.length) return mal('sin-voz');
   const u = new SpeechSynthesisUtterance(palabra.en);
-  u.lang = 'en-US'; u.rate = .9;
+  u.lang = 'en-US'; u.rate = lento ? .6 : .9;
   u.voice = us.find(v => /samantha|google us|aria|jenny/i.test(v.name)) || us[0];
   u.onstart = () => { if (yo === turno) { clearTimeout(guardia); if (alSonar) alSonar(); } };
   u.onend = () => { if (yo === turno) sonando = false; };

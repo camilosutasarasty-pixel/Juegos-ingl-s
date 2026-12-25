@@ -6,8 +6,10 @@ https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/
 ## Qué tiene
 - Un menú arriba, en todas las páginas: **Home** (Inicio), **Vocabulary** (Vocabulario), **Verbs** (Verbos), **Grammar** (Gramática) y **My program** (Mi programa). Solo se esconde mientras se juega.
 - Una página para cada programa, con dos partes: vocabulario y verbos.
-- Lecciones cortas de gramática, con explicación, ejemplos y práctica: **Prepositions of place** (Preposiciones de lugar) y **There is / There are** (Hay).
-- Un juego, **Word & Photo** (Palabra y foto): se ve y se oye una palabra en inglés, y se toca la foto correcta.
+- Lecciones cortas de gramática, con explicación, ejemplos y práctica: **Prepositions of place** (Preposiciones de lugar) y **There is / There are** (Hay) y **Verb to be** (Ser y estar), que se practica poniendo palabras en orden.
+- Dos juegos con los mismos temas:
+  - **Word & Photo** (Palabra y foto): se ve y se oye una palabra en inglés, y se toca la foto correcta.
+  - **Listen & Spell** (Escucha y escribe): se oye la palabra y se arma con sus letras.
 - 14 temas de 20 palabras: 7 de vocabulario y 7 de verbos. Cada palabra tiene imagen, traducción y audio estadounidense. Algunas imágenes son fotos y otras se hicieron con inteligencia artificial; los créditos dicen cuáles.
 - Todos los textos están en inglés sencillo y, debajo y más pequeño, en español. Así practican también al leer los botones.
 - No pide cuenta ni contraseña.
@@ -19,7 +21,15 @@ https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/
 4. Al final ve sus estrellas. Si falló palabras, toca **Review** (Repasar), sin reloj ni corazones.
 5. Cuando ya le vaya bien, activa **Listen only** (Solo escuchar): oye la palabra, pero no la ve escrita.
 
-## La dificultad
+## El juego Listen & Spell
+Conviene usarlo después de Word & Photo, con el mismo tema. Se abre desde la portada o desde la página de cada programa.
+- Son 8 palabras y 3 corazones. El aprendiz ve la foto, oye la palabra y toca las letras en orden. Si es una frase, como *take out the trash*, solo arma la palabra más larga.
+- Con **Slow** (Despacio) oye la palabra más lenta, las veces que quiera.
+- Si falla, las letras bien puestas quedan verdes. Si falla otra vez, se le muestra la palabra para que la copie.
+- **Normal** da 2 minutos. **Hard** da 1 minuto y sobran 2 letras.
+- Las palabras falladas en un juego también salen para repasar en el otro.
+
+## La dificultad de Word & Photo
 Se elige en la pantalla de cada tema y la página la recuerda. Las palabras, los corazones y las estrellas son iguales en las tres; solo cambia el tiempo.
 
 | Opción | Tiempo | Para quién |
@@ -46,6 +56,8 @@ Copia el enlace de la tabla y pégalo en WhatsApp o Classroom. También puedes t
 | Gramática | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#grammar |
 | Preposiciones de lugar | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#prepositions-of-place |
 | Hay (there is, there are) | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#there-be |
+| Ser y estar (to be) | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#to-be |
+| Juego Listen & Spell, con todos sus temas | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#escucha-y-escribe |
 
 **Programas** (vocabulario y verbos juntos). Si el aprendiz todavía no ha elegido programa, queda elegido el del enlace.
 
@@ -57,7 +69,7 @@ Copia el enlace de la tabla y pégalo en WhatsApp o Classroom. También puedes t
 | Sistemas Ganaderos | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#program-ganaderia |
 | Topografía | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#program-topografia |
 
-**Temas**
+**Temas en Word & Photo.** Para enviar el mismo tema en Listen & Spell, cambia `palabra-y-foto` por `escucha-y-escribe` en el enlace.
 
 | Tema | Enlace |
 |---|---|
@@ -101,7 +113,7 @@ Abre Claude con este repositorio, copia un mensaje y cambia lo que está entre c
 > Agrega una lección de gramática sobre [presente simple], con explicación corta, ejemplos con imagen y audio, y práctica. Que siga el mismo estilo de las otras lecciones.
 
 **Un juego nuevo**
-> Agrega un juego nuevo: [escribir lo que se oye]. Debe funcionar con todos los temas que ya hay. Usa la instrucción nuevo-juego.
+> Agrega un juego nuevo: [memoria de parejas]. Debe funcionar con todos los temas que ya hay. Usa la instrucción nuevo-juego.
 
 **Cambiar una foto**
 > En el tema [Sistemas Ganaderos], la foto de [calf] no se entiende porque [parece una vaca adulta]. Busca una más clara con licencia libre.

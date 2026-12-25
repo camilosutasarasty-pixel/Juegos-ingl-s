@@ -1,3 +1,4 @@
 [
+  {"id":"escucha-y-escribe","nombre":"Escucha y escribe","nombreEn":"Listen & Spell","descripcion":"Escucha la palabra en inglés y ármala con las letras.","descripcionEn":"Listen to the English word. Then build it with the letters.","necesita":{"palabras":12,"foto":false,"audio":true},"modos":[{"id":"jugar","nombre":"Jugar"},{"id":"repasar","nombre":"Repasar"}]},
   {"id":"palabra-y-foto","nombre":"Palabra y foto","nombreEn":"Word & Photo","descripcion":"Mira y escucha la palabra en inglés y toca la foto correcta.","descripcionEn":"See and hear the English word. Then tap the right photo.","necesita":{"palabras":12,"foto":true,"audio":true},"modos":[{"id":"aprender","nombre":"Aprender"},{"id":"jugar","nombre":"Jugar"},{"id":"solo-escuchar","nombre":"Solo escuchar"},{"id":"repasar","nombre":"Repasar"}]}
 ]

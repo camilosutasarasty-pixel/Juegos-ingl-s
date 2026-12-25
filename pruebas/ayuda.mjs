@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test as base, expect } from '@playwright/test';
+import { loQueSeArma } from '../juegos/escucha-y-escribe/juego.js';
 
 export { expect };
 const archivo = ruta => readFileSync(new URL('../' + ruta, import.meta.url));
@@ -86,6 +87,35 @@ async function suena(page, tema, slug) {
   }), `audio de ${slug}`).toBe(huella);
 }
 
+/* ---------- Escucha y escribe ---------- */
+
+export const letras = page => page.locator('.ee-letra:not([aria-disabled])');
+export const aviso = page => page.locator('.ee-aviso');
+/** La palabra de la ronda: la de la foto. Devuelve también la parte que se arma. */
+export async function porArmar(page, palabras) {
+  await expect(letras(page).first()).toBeVisible();
+  const slug = (await page.locator('.ee-foto img').getAttribute('src')).match(/([^/]+)\.webp$/)[1];
+  const p = palabras.find(x => x.slug === slug);
+  return { ...p, arma: loQueSeArma(p.en).arma };
+}
+export async function tocarLetras(page, texto) {
+  for (const l of texto) await letras(page).getByText(l, { exact: true }).first().tap();
+}
+export async function armar(page, palabras) {
+  const p = await porArmar(page, palabras);
+  await tocarLetras(page, p.arma);
+  await expect(page.locator('.ee-aviso.ee-bien')).toContainText(`“${p.es}”`);
+  await page.clock.runFor(1600);
+  return p.slug;
+}
+/** Llena la palabra con las letras al revés de lo debido. */
+export async function armarMal(page, palabras) {
+  const p = await porArmar(page, palabras), alReves = [...p.arma].reverse().join('');
+  await tocarLetras(page, alReves !== p.arma ? alReves : p.arma.slice(1) + p.arma[0]);
+  await expect(page.locator('.ee-aviso.ee-mal')).toBeVisible();
+  return p;
+}
+
 /** Por cada juego, cómo se juega una partida completa sin fallar. Un juego nuevo agrega aquí la suya. */
 export const PARTIDAS = {
   'palabra-y-foto': async (page, tema) => {
@@ -103,5 +133,17 @@ export const PARTIDAS = {
     expect(vistas.size, 'palabras distintas').toBe(12);
     await expect(page.getByRole('heading', { name: '¡Sin un solo error!' })).toBeVisible();
     expect((await guardado(page)).estrellas[`palabra-y-foto-${tema}`]).toBe(3);
+  },
+  'escucha-y-escribe': async (page, tema) => {
+    const palabras = palabrasDe(tema), vistas = new Set();
+    await boton(page, 'Jugar').tap();
+    for (let i = 0; i < 8; i++) {
+      const p = await porArmar(page, palabras);
+      await suena(page, tema, p.slug);
+      vistas.add(await armar(page, palabras));
+    }
+    expect(vistas.size, 'palabras distintas').toBe(8);
+    await expect(page.getByRole('heading', { name: '¡Sin un solo error!' })).toBeVisible();
+    expect((await guardado(page)).estrellas[`escucha-y-escribe-${tema}`]).toBe(3);
   },
 };

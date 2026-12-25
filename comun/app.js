@@ -168,6 +168,7 @@ function paginaPrograma(p) {
   const partes = [['Vocabulary', 'Vocabulario', p.temas.filter(t => t.tipo !== 'verbos')], ['Verbs', 'Verbos', p.temas.filter(t => t.tipo === 'verbos')]];
   return pagina(p.nombreEn, p.nombre, null,
     partes.map(([en, es, temas]) => grupoTemas(en, es, temas)),
+    otrosJuegos(),
     el('p', { class: 'grupo acciones' },
       !mio && el('button', { class: 'btn', type: 'button', on: () => {
         progreso.ponerPrograma(p.nombre);
@@ -203,6 +204,13 @@ const carta = (href, foto, nombreEn, nombre, textoEn, texto) => el('a', { class:
 const JUEGO_PRINCIPAL = 'palabra-y-foto';
 const juegoPara = tema => [...indices.juegos].sort((a, b) => (b.id === JUEGO_PRINCIPAL) - (a.id === JUEGO_PRINCIPAL)).find(j => sirve(j, tema));
 
+/** Los demás juegos: practican los mismos temas de otra manera. */
+const otrosJuegos = () => {
+  const otros = indices.juegos.filter(j => j.id !== JUEGO_PRINCIPAL);
+  return otros.length > 0 && grupo('Practice in another way', 'Practica de otra manera', el('div', { class: 'juegos secciones' }, otros.map(cartaJuego)));
+};
+const cartaJuego = j => carta('#' + nombreRuta(j.id), `juegos/${j.id}/portada.svg`, j.nombreEn, j.nombre, j.descripcionEn, j.descripcion);
+
 /** Tarjetas de temas. Sin `juego`, cada una abre el principal. Un tema a medio hacer no sale. */
 function grupoTemas(en, es, temas, juego) {
   const listos = temas.map(t => [juego || juegoPara(t), t]).filter(([j, t]) => j && sirve(j, t));
@@ -235,8 +243,7 @@ function portada(nota) {
         : grupo('What do you study?', '¿Qué estudias?', listaProgramas()),
       grupo('English for everyone', 'Inglés para todos', el('ul', { class: 'juegos secciones' },
         Object.entries(SECCIONES).map(([id, s]) => el('li', {}, carta('#' + id, fotoSeccion(id), s.en, s.es, s.textoEn, s.texto))))),
-      juegos.length > 1 && grupo('Games', 'Juegos', el('ul', { class: 'juegos' }, juegos.map(j => el('li', {},
-        carta('#' + nombreRuta(j.id), `juegos/${j.id}/portada.svg`, j.nombreEn, j.nombre, j.descripcionEn, j.descripcion)))))));
+      juegos.length > 1 && grupo('Games', 'Juegos', el('ul', { class: 'juegos' }, juegos.map(j => el('li', {}, cartaJuego(j)))))));
 }
 
 /** El nombre del sitio con las letras salpicadas. El lector de pantalla lo lee como una sola frase. */
@@ -271,10 +278,11 @@ function paginaSeccion(id) {
     : listaTemas(temasDe(id).map(t => [juegoPara(t), t]).filter(([j]) => j));
   return pagina(s.en, s.es, [s.textoEn, s.texto],
     lista || el('p', {}, bi('There is nothing here yet.', 'Todavía no hay nada aquí.')),
+    id !== 'grammar' && otrosJuegos(),
     id !== 'grammar' && mio && grupo('For your program', 'Para tu programa', el('div', { class: 'juegos secciones' }, cartaPrograma(mio))));
 }
 
-/** Todos los temas de un juego. Con un solo juego ninguna página enlaza aquí, pero el enlace funciona. */
+/** Todos los temas de un juego. */
 function paginaJuego(juego) {
   const mio = elegido(), suyos = p => indices.temas.filter(t => t.grupo === 'programa' && (t.programa === mio?.nombre) === p);
   const grupos = [
@@ -347,7 +355,7 @@ async function traer(base, archivo, datos) {
 /** Lo de audio.js que usan juegos y lecciones. `fuente` dice de dónde sale el sonido de una palabra. */
 const audioPara = fuente => ({
   desbloquear: audio.desbloquear,
-  decir: (palabra, { alSonar, alFallar } = {}) => audio.decir(palabra, { alSonar, alFallar, fuente: fuente(palabra) }),
+  decir: (palabra, { lento, alSonar, alFallar } = {}) => audio.decir(palabra, { lento, alSonar, alFallar, fuente: fuente(palabra) }),
   callar: audio.callar,
   acierto: audio.acierto,
 });
@@ -366,7 +374,7 @@ async function abrirPartida(juego, temaIndice, vigente) {
     recursos,
     audio: audioPara(recursos.sonido),
     progreso: progreso.progresoDe(juego.id, tema.id),
-    ir: { inicio: () => irA(''), juego: () => irA(indices.juegos.length > 1 ? nombreRuta(juego.id) : paginaDe(temaIndice)) },
+    ir: { inicio: () => irA(''), juego: () => irA(juego.id === JUEGO_PRINCIPAL ? paginaDe(temaIndice) : nombreRuta(juego.id)) },
     ui,
   });
 }
