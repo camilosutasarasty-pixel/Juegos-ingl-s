@@ -39,7 +39,7 @@ contenido/temas/<tema>/
 `<tema>` y `<slug>`: minúsculas sin tilde, números y guiones. No agregues otros archivos: `validar` los rechaza.
 
 ## 3. Fotos
-- Licencia: CC BY, CC BY-SA, CC0 o dominio público. Nunca NC ni ND, ni imágenes de buscadores o de otras aplicaciones.
+- Licencia: CC BY, CC BY-SA, CC0, dominio público o Unsplash (la gratuita, nunca Unsplash+). Nunca NC ni ND, ni imágenes de buscadores o de otras aplicaciones.
 - Una sola cosa evidente, clara a 150 px. Dentro del tema, ninguna foto sirve para dos palabras.
 - Personas adultas y anónimas. Sin logo del SENA, marcas dominantes ni textos que delaten la respuesta.
 - Si no hay una foto libre que muestre bien la palabra (pasa mucho con los verbos), se puede hacer con Canva AI, si está conectado: sin personas reales, marcas, logos ni letras, y con el crédito de imagen generada de `docs/FORMATOS.md`, sección 2. Nunca se presenta como foto de alguien.
@@ -47,7 +47,9 @@ contenido/temas/<tema>/
 
 Ya recortada en cuadro, se guarda con Pillow desde la foto original, no desde otra ya comprimida: `foto.convert('RGB').resize((480, 480), Image.LANCZOS).save(ruta, 'WEBP', quality=76, method=6)`.
 
-**Dónde buscarlas: Open Images.** Funciona aunque la red esté restringida, y trae autor y licencia (CC BY 2.0).
+**Primero, Unsplash:** son las que prefiere el dueño, por su calidad. Busca en `https://unsplash.com/s/photos/<palabra>`, salta las de Unsplash+ y baja la elegida de `images.unsplash.com/photo-…?w=1000&q=80&fm=jpg` (si la red lo bloquea, pide permiso para ese dominio). Crédito: `url` es `https://unsplash.com/photos/<código>`, `src` el código y `license` es `Unsplash`. No uses su "dataset": sus términos no permiten publicar las fotos.
+
+**Si no aparece, Open Images.** Funciona aunque la red esté restringida, y trae autor y licencia (CC BY 2.0).
 1. Clases: `https://storage.googleapis.com/openimages/v7/oidv7-class-descriptions.csv` (código y nombre).
 2. Qué fotos tienen esa clase: `https://storage.googleapis.com/openimages/v7/oidv7-val-annotations-human-imagelabels.csv` y la misma con `test` en lugar de `val`. Confianza 1 = está en la foto.
 3. Datos de cada foto: `https://storage.googleapis.com/openimages/2018_04/validation/validation-images-with-rotation.csv` y `.../2018_04/test/test-images-with-rotation.csv`.
@@ -72,7 +74,7 @@ Para rehacer un audio, borra su MP3 y vuelve a ejecutar `audio.py`. Las siglas s
 - [ ] `validar` y `probar` terminan sin errores.
 - [ ] Alguien distinto de quien las eligió miró todas las fotos y ninguna se confunde.
 - [ ] El tema sale en su página (Vocabulary, Verbs o la del programa) y su enlace `#<juego>-<tema>` abre en cada juego compatible.
-- [ ] `git status` muestra solo la carpeta del tema y `contenido/indice.json` (y `docs/GUIA.md`, con el tema nuevo en su tabla de enlaces).
+- [ ] `git status` muestra solo la carpeta del tema y `contenido/indice.json`, `version.json` y `comun/version.js` (y `docs/GUIA.md`, con el tema nuevo en su tabla de enlaces).
 
 ## 6. Entregar
 Abre un pull request hacia `main`. No lo apruebes tú. Escribe al dueño, sin términos técnicos: las palabras con su traducción, el enlace que tendrá el tema, qué quedó dudoso, el enlace del pull request y los botones que debe tocar (**Merge pull request** y **Confirm merge**). La página se actualiza unos minutos después.

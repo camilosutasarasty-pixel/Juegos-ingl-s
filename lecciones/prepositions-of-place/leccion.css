@@ -35,6 +35,8 @@
 .leccion-prepositions-of-place .formula{display:flex;flex-wrap:wrap;gap:8px;font:800 1.375rem/1.15 var(--titulo)}
 .leccion-prepositions-of-place .formula>*{padding:12px 14px 8px;border-radius:14px;background:var(--niebla)}
 .leccion-prepositions-of-place .formula mark{background:var(--sol);font-weight:800}
+.leccion-prepositions-of-place .ojo{padding:10px 14px;border-radius:14px;background:var(--espuma)}
+.leccion-prepositions-of-place .escenas .uso{padding-top:8px;font-size:1.0625rem}
 .leccion-prepositions-of-place .intro .enlace{justify-self:start;text-align:left;font-weight:700;color:var(--hondo)}
 
 .leccion-prepositions-of-place .consejos{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,24rem),1fr))}

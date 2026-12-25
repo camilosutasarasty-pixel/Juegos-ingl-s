@@ -1,4 +1,5 @@
 // Arranque, menú, páginas del sitio, créditos y cambio de pantalla.
+import { actualizar } from './actualizar.js';
 import * as audio from './audio.js';
 import { cargarCreditos, cargarFrases, cargarIndices, cargarTema, carpetaLeccion, prepararRecursos, rutaPortada, sirve } from './carga.js';
 import { DIBUJOS, PORTADA } from './dibujos.js';
@@ -105,6 +106,9 @@ async function mostrar({ primera = false } = {}) {
       marcarMenu(parteDelMenu(paginaDe(tema)));
       return await abrirPartida(juego, tema, vigente);
     } else {
+      // un enlace recién publicado no existe en la versión que el celular tenía guardada
+      if (ruta.tipo === 'desconocida' && await actualizar({ yaMismo: true })) return;
+      if (!vigente()) return;
       const nota = ruta.tipo === 'desconocida' ? ['That link does not exist. Choose an option on this page.', 'Ese enlace no existe. Elige una opción de esta página.']
         : ruta.tipo === 'partida' ? [`“${tema.nombreEn}” is not in this game yet. Choose another topic.`, `“${tema.nombre}” todavía no está en este juego. Elige otro tema.`] : null;
       if (nota) history.replaceState(null, '', location.pathname + location.search);
@@ -394,6 +398,7 @@ const enlaceFuera = (url, texto) => (/^https?:\/\//i.test(url || '')
 function licencia(nombre = '') {
   const cc = nombre.match(/^CC (BY(?:-SA)?) (\d\.\d)$/i);
   if (cc) return enlaceFuera(`https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/`, nombre);
+  if (nombre === 'Unsplash') return enlaceFuera('https://unsplash.com/license', nombre);
   return /^CC0/i.test(nombre) ? enlaceFuera('https://creativecommons.org/publicdomain/zero/1.0/', nombre) : nombre;
 }
 
@@ -434,5 +439,7 @@ async function abrirCreditos(vigente) {
 
 /* ---------- arranque ---------- */
 
-addEventListener('hashchange', () => mostrar());
+addEventListener('hashchange', () => { mostrar(); actualizar(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) actualizar(); });
 mostrar({ primera: true });
+actualizar();
