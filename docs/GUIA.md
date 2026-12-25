@@ -10,14 +10,14 @@ https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/
 - Dos juegos con los mismos temas:
   - **Word & Photo** (Palabra y foto): se ve y se oye una palabra en inglés, y se toca la foto correcta.
   - **Listen & Spell** (Escucha y escribe): se oye la palabra y se arma con sus letras.
-- 14 temas de 20 palabras: 7 de vocabulario y 7 de verbos. Cada palabra tiene imagen, traducción y audio estadounidense. Algunas imágenes son fotos y otras se hicieron con inteligencia artificial; los créditos dicen cuáles.
+- 23 temas de 15 a 20 palabras: 16 de vocabulario y 7 de verbos. En **Vocabulary**, la comida está dividida en clases (frutas, vegetales, carnes y proteínas, bebidas, y pan y lácteos) y la casa empieza por sus partes y sigue con lo que hay en cada una. Cada palabra tiene imagen, traducción y audio estadounidense. Algunas imágenes son fotos y otras se hicieron con inteligencia artificial; los créditos dicen cuáles.
 - Todos los textos están en inglés sencillo y, debajo y más pequeño, en español. Así practican también al leer los botones.
 - No pide cuenta ni contraseña.
 
 ## Cómo la usa el aprendiz
 1. Abre el enlace en su celular y elige su programa. La página recuerda la elección y desde ahí **My program** lo lleva directo. Lo que sirve para todos está en **Vocabulary**, **Verbs** y **Grammar**.
-2. Toca un tema y empieza por **Learn** (Aprender): ve cada foto con su palabra y oye el audio. No tiene que ver las 20 tarjetas: el botón **Play** está en todas.
-3. Toca **Play** (Jugar): 12 rondas y 3 corazones. Cada partida practica 12 palabras del tema: primero las que falló y luego las que no le habían salido. Con dos partidas, si no falla, ya vio las 20.
+2. Toca un tema y empieza por **Learn** (Aprender): ve cada foto con su palabra y oye el audio. No tiene que ver todas las tarjetas: el botón **Play** está en todas.
+3. Toca **Play** (Jugar): 12 rondas y 3 corazones. Cada partida practica 12 palabras del tema: primero las que falló y luego las que no le habían salido. Con dos partidas, si no falla, ya las vio todas.
 4. Al final ve sus estrellas. Si falló palabras, toca **Review** (Repasar), sin reloj ni corazones.
 5. Cuando ya le vaya bien, activa **Listen only** (Solo escuchar): oye la palabra, pero no la ve escrita.
 
@@ -74,8 +74,17 @@ Copia el enlace de la tabla y pégalo en WhatsApp o Classroom. También puedes t
 | Tema | Enlace |
 |---|---|
 | Acciones diarias | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-acciones |
-| Comida y bebida | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-comida |
-| Objetos de la casa | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-casa |
+| Comida: frutas | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-comida-frutas |
+| Comida: vegetales | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-comida-vegetales |
+| Comida: carnes y proteínas | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-comida-proteinas |
+| Comida: bebidas | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-comida-bebidas |
+| Comida: pan, lácteos y más | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-comida |
+| La casa: partes de la casa | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-casa |
+| La casa: la cocina | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-casa-cocina |
+| La casa: la sala y el comedor | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-casa-sala |
+| La casa: la habitación | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-casa-habitacion |
+| La casa: el baño | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-casa-bano |
+| La casa: el patio y el cuarto de ropas | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-casa-patio |
 | Infraestructura Vial | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-vial |
 | Mercadeo | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-mercadeo |
 | Producción Agrícola | https://camilosutasarasty-pixel.github.io/Juegos-ingl-s/#palabra-y-foto-agricola |

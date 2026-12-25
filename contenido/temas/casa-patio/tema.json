@@ -1,0 +1,32 @@
+{
+  "id": "casa-patio",
+  "nombre": "El patio y el cuarto de ropas",
+  "nombreEn": "The yard and laundry room",
+  "tipo": "vocabulario",
+  "grupo": "general",
+  "categoria": "La casa",
+  "categoriaEn": "The house",
+  "orden": 6,
+  "words": [
+    {"slug": "washing-machine", "en": "washing machine", "es": "lavadora"},
+    {"slug": "laundry-basket", "en": "laundry basket", "es": "canasto de la ropa"},
+    {"slug": "clothesline", "en": "clothesline", "es": "cuerda para la ropa"},
+    {"slug": "clothespins", "en": "clothespins", "es": "ganchos para tender"},
+    {"slug": "iron", "en": "iron", "es": "plancha"},
+    {"slug": "ironing-board", "en": "ironing board", "es": "mesa de planchar"},
+    {"slug": "broom", "en": "broom", "es": "escoba"},
+    {"slug": "dustpan", "en": "dustpan", "es": "recogedor"},
+    {"slug": "mop", "en": "mop", "es": "trapero"},
+    {"slug": "bucket", "en": "bucket", "es": "balde"},
+    {"slug": "gloves", "en": "gloves", "es": "guantes"},
+    {"slug": "faucet", "en": "faucet", "es": "llave del agua"},
+    {"slug": "hose", "en": "hose", "es": "manguera"},
+    {"slug": "watering-can", "en": "watering can", "es": "regadera"},
+    {"slug": "flowerpot", "en": "flowerpot", "es": "matera"},
+    {"slug": "lawn-mower", "en": "lawn mower", "es": "cortadora de pasto"},
+    {"slug": "shovel", "en": "shovel", "es": "pala"},
+    {"slug": "rake", "en": "rake", "es": "rastrillo"},
+    {"slug": "wheelbarrow", "en": "wheelbarrow", "es": "carretilla"},
+    {"slug": "grill", "en": "grill", "es": "asador"}
+  ]
+}

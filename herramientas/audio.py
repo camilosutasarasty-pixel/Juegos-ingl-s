@@ -41,7 +41,7 @@ MODELO = "kokoro-en-v0_19"
 URL = f"https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/{MODELO}.tar.bz2"
 
 VOZ = 1             # af_bella: mujer, Estados Unidos. Todos los audios usan la misma.
-VELOCIDAD = 0.9     # un poco más lento que lo normal
+VELOCIDAD = 0.8     # despacio: con 0.9 algunas palabras no se entendían
 VELOCIDAD_FRASE = 0.78  # las frases de las lecciones van más despacio: con 0.9 algunas no se entendían
 VOLUMEN = -17.6     # LUFS, igual al promedio de los audios que ya existen
 PICO = -2.0         # dB, para que nunca se sature
@@ -51,7 +51,16 @@ DECIR = {
     "feed": "Feed?",  # con punto sonaba como "fade"
     "gps": "G P S",
     "draw-a-map": "Draw uh map",  # la "a" casi no se oía
+    # Con punto, un programa que escribe lo que oye las confundía con otra palabra.
+    "beans": "Beans!",
+    "crib": "Crib!",
+    "kiwi": "Kiwi!",
+    "peas": "Peas?",
+    "salt": "Salt!",
 }
+
+# Palabras que a la velocidad normal cambian de sonido: "peach" parecía "page".
+OTRA_VELOCIDAD = {"peach": 0.9, "peas": 0.9}
 
 # Palabras que solas salen confusas: se dicen dentro de una frase corta y se guarda solo
 # la última palabra. slug -> (frase, velocidad, segundos que se
@@ -64,6 +73,9 @@ EN_FRASE = {
     "pig": ("Look at the pig.", 0.8),
     "key": ("Car key.", 0.8),
     "eat": ("I like to eat.", 0.8),
+    "beet": ("Look at it, beet.", 0.8),
+    "kettle": ("Look at it, kettle.", 0.8),
+    "rake": ("Look at it, rake.", 0.8),
     "read": ("I like to read.", 0.8, 0.15),  # 0.15 s: quita el "to"
 }
 
@@ -155,7 +167,7 @@ def crear(voz, palabra, destino, normal=VELOCIDAD):
     if slug in EN_FRASE:
         texto, velocidad, *quitar = EN_FRASE[slug]
     else:
-        texto, velocidad = DECIR.get(slug, palabra["en"].strip()), normal
+        texto, velocidad = DECIR.get(slug, palabra["en"].strip()), OTRA_VELOCIDAD.get(slug, normal)
         texto = texto[0].upper() + texto[1:] + ("" if texto[-1] in ".?!" else ".")
     a = voz.generate(texto, sid=VOZ, speed=velocidad)
     x = np.array(a.samples, dtype="float32")

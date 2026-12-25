@@ -21,7 +21,7 @@ let desmontar = null, estiloPropio = null;
 
 // Las páginas que agrupan contenido. El enlace es la clave.
 const SECCIONES = {
-  vocabulary: { en: 'Vocabulary', es: 'Vocabulario', textoEn: 'Everyday words with pictures and sound.', texto: 'Palabras de todos los días con imágenes y audio.' },
+  vocabulary: { en: 'Vocabulary', es: 'Vocabulario', textoEn: 'Everyday words with pictures and sound: food and the house.', texto: 'Palabras de todos los días con imágenes y audio: la comida y la casa.' },
   verbs: { en: 'Verbs', es: 'Verbos', textoEn: 'Actions you do every day.', texto: 'Acciones de todos los días.' },
   grammar: { en: 'Grammar', es: 'Gramática', textoEn: 'Short lessons with examples and practice.', texto: 'Lecciones cortas con ejemplos y práctica.' },
 };
@@ -211,12 +211,12 @@ const otrosJuegos = () => {
 };
 const cartaJuego = j => carta('#' + nombreRuta(j.id), `juegos/${j.id}/portada.svg`, j.nombreEn, j.nombre, j.descripcionEn, j.descripcion);
 
-/** Tarjetas de temas. Sin `juego`, cada una abre el principal. Un tema a medio hacer no sale. */
-function grupoTemas(en, es, temas, juego) {
+/** Tarjetas de temas; `junto`: más pequeñas, de a dos en el celular. Sin `juego`, cada una abre el principal. Un tema a medio hacer no sale. */
+function grupoTemas(en, es, temas, juego, junto = false) {
   const listos = temas.map(t => [juego || juegoPara(t), t]).filter(([j, t]) => j && sirve(j, t));
-  return listos.length > 0 && grupo(en, es, listaTemas(listos));
+  return listos.length > 0 && grupo(en, es, listaTemas(listos, junto));
 }
-const listaTemas = pares => el('ul', { class: 'temas' }, pares.map(([juego, t]) => cartaTema(nombreRuta(juego.id, t.id), t, rutaPortada(t.id),
+const listaTemas = (pares, junto) => el('ul', { class: junto ? 'temas juntos' : 'temas' }, pares.map(([juego, t]) => cartaTema(nombreRuta(juego.id, t.id), t, rutaPortada(t.id),
   progreso.estrellas(juego.id, t.id), progreso.ganoDificil(juego.id, t.id))));
 
 /** Tarjeta de un tema o de una lección, con sus estrellas y el botón para compartirla. */
@@ -265,6 +265,15 @@ function avisoNota([en, es]) {
 const temasGenerales = tipo => indices.temas.filter(t => t.grupo !== 'programa' && (t.tipo === 'verbos') === (tipo === 'verbos'));
 const temasDe = seccion => temasGenerales(seccion === 'verbs' ? 'verbos' : 'vocabulario');
 
+/** El vocabulario general, repartido en sus categorías ("Food", "The house"); lo que no tiene categoría va al final. */
+function gruposVocabulario(juego) {
+  const temas = temasGenerales('vocabulario'), nombres = [...new Set(temas.map(t => t.categoria))];
+  return nombres.map(c => {
+    const suyos = temas.filter(t => t.categoria === c), sueltos = nombres.length > 1 ? ['More topics', 'Más temas'] : ['Vocabulary', 'Vocabulario'];
+    return grupoTemas(...(c ? [suyos[0].categoriaEn, c] : sueltos), suyos, juego, true);
+  });
+}
+
 /** El dibujo de una sección es el de lo primero que tiene. */
 function fotoSeccion(id) {
   const primero = id === 'grammar' ? indices.lecciones[0] : temasDe(id)[0];
@@ -275,6 +284,7 @@ function paginaSeccion(id) {
   const s = SECCIONES[id], mio = elegido();
   const lista = id === 'grammar'
     ? indices.lecciones.length > 0 && el('ul', { class: 'temas' }, indices.lecciones.map(l => cartaTema(l.id, l, carpetaLeccion(l.id) + 'portada.svg', progreso.progresoDeLeccion(l.id).estrellas())))
+    : id === 'vocabulary' ? gruposVocabulario()
     : listaTemas(temasDe(id).map(t => [juegoPara(t), t]).filter(([j]) => j));
   return pagina(s.en, s.es, [s.textoEn, s.texto],
     lista || el('p', {}, bi('There is nothing here yet.', 'Todavía no hay nada aquí.')),
@@ -287,7 +297,7 @@ function paginaJuego(juego) {
   const mio = elegido(), suyos = p => indices.temas.filter(t => t.grupo === 'programa' && (t.programa === mio?.nombre) === p);
   const grupos = [
     grupoTemas('Your program', 'Tu programa', suyos(true), juego),
-    grupoTemas('Vocabulary', 'Vocabulario', temasGenerales('vocabulario'), juego),
+    ...gruposVocabulario(juego),
     grupoTemas('Verbs', 'Verbos', temasGenerales('verbos'), juego),
     grupoTemas(...(mio ? ['Other programs', 'Otros programas'] : ['Training programs', 'Programas de formación']), suyos(false), juego),
   ].filter(Boolean);

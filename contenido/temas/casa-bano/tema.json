@@ -1,0 +1,30 @@
+{
+  "id": "casa-bano",
+  "nombre": "El baño",
+  "nombreEn": "The bathroom",
+  "tipo": "vocabulario",
+  "grupo": "general",
+  "categoria": "La casa",
+  "categoriaEn": "The house",
+  "orden": 5,
+  "words": [
+    {"slug": "toilet", "en": "toilet", "es": "inodoro"},
+    {"slug": "shower", "en": "shower", "es": "ducha"},
+    {"slug": "bathtub", "en": "bathtub", "es": "tina"},
+    {"slug": "sink", "en": "sink", "es": "lavamanos"},
+    {"slug": "mirror", "en": "mirror", "es": "espejo"},
+    {"slug": "towel", "en": "towel", "es": "toalla"},
+    {"slug": "soap", "en": "soap", "es": "jabón"},
+    {"slug": "shampoo", "en": "shampoo", "es": "champú"},
+    {"slug": "sponge", "en": "sponge", "es": "esponja"},
+    {"slug": "toothbrush", "en": "toothbrush", "es": "cepillo de dientes"},
+    {"slug": "toothpaste", "en": "toothpaste", "es": "crema dental"},
+    {"slug": "toilet-paper", "en": "toilet paper", "es": "papel higiénico"},
+    {"slug": "comb", "en": "comb", "es": "peinilla"},
+    {"slug": "hairbrush", "en": "hairbrush", "es": "cepillo para el pelo"},
+    {"slug": "hair-dryer", "en": "hair dryer", "es": "secador de pelo"},
+    {"slug": "razor", "en": "razor", "es": "máquina de afeitar"},
+    {"slug": "scale", "en": "scale", "es": "pesa"},
+    {"slug": "trash-can", "en": "trash can", "es": "caneca"}
+  ]
+}

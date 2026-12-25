@@ -35,10 +35,12 @@ export function calcularIndices() {
     if (!Array.isArray(t.words) || typeof t.nombre !== 'string') throw new Error(`${base}tema.json no tiene "nombre" o "words".`);
     const con = (dir, ext) => t.words.filter(w => existsSync(`${RAIZ}${base}${dir}/${w.slug}.${ext}`)).length;
     return {
-      id: t.id, nombre: t.nombre, nombreEn: t.nombreEn, tipo: t.tipo, grupo: t.grupo, programa: t.programa, programaEn: t.programaEn,
-      palabras: t.words.length, fotos: con('img', 'webp'), audios: con('audio', 'mp3'),
+      id: t.id, nombre: t.nombre, nombreEn: t.nombreEn, tipo: t.tipo, grupo: t.grupo, programa: t.programa, programaEn: t.programaEn, categoria: t.categoria, categoriaEn: t.categoriaEn,
+      palabras: t.words.length, fotos: con('img', 'webp'), audios: con('audio', 'mp3'), orden: t.orden,
     };
-  }).sort((a, b) => (a.grupo === 'programa') - (b.grupo === 'programa') || porNombre(a, b));
+  }).sort((a, b) => (a.grupo === 'programa') - (b.grupo === 'programa')
+    || (a.categoria || 'ÿ').localeCompare(b.categoria || 'ÿ', 'es') || (a.orden || 0) - (b.orden || 0) || porNombre(a, b))
+    .map(({ orden, ...t }) => t);
   const fichas = lugar => carpetas(lugar).map(c => {
     const f = leerJson(`${lugar}/${c}/ficha.json`);
     if (typeof f.nombre !== 'string') throw new Error(`${lugar}/${c}/ficha.json no tiene "nombre".`);

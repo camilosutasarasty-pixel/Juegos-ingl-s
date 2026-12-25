@@ -1,2 +1,2 @@
 // Lo escribe `npm run generar`. No se edita a mano.
-export const VERSION = 'L9RhCmVnZb';
+export const VERSION = 'Rt6fF29vTh';

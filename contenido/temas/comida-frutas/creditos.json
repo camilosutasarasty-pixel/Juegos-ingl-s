@@ -1,0 +1,142 @@
+{
+  "apple": {
+    "author": "Sudhamshu Hebbar",
+    "url": "https://www.flickr.com/photos/sudhamshu/4355209249",
+    "title": "Apples",
+    "license": "CC BY 2.0",
+    "src": "bfef71119181bcaa"
+  },
+  "banana": {
+    "author": "Chris Owen",
+    "url": "https://www.flickr.com/photos/chriscruises/16678868739",
+    "title": "I'm just playing with my new lens. That is all.",
+    "license": "CC BY 2.0",
+    "src": "b179fb7f7e447f77"
+  },
+  "orange": {
+    "author": "jaspernoordam",
+    "url": "https://www.flickr.com/photos/128448932@N03/15875154862",
+    "title": "DSC_3121",
+    "license": "CC BY 2.0",
+    "src": "c066e1782a77c5d6"
+  },
+  "pineapple": {
+    "author": "Tobias Doering",
+    "url": "https://unsplash.com/photos/nzygAegZN_g",
+    "title": "",
+    "license": "Unsplash",
+    "src": "nzygAegZN_g"
+  },
+  "papaya": {
+    "author": "Alicia Christin Gerald",
+    "url": "https://unsplash.com/photos/gvUG3EUnNrA",
+    "title": "",
+    "license": "Unsplash",
+    "src": "gvUG3EUnNrA"
+  },
+  "mango": {
+    "author": "Estela Estevez",
+    "url": "https://unsplash.com/photos/9FwJW1uZs58",
+    "title": "",
+    "license": "Unsplash",
+    "src": "9FwJW1uZs58"
+  },
+  "watermelon": {
+    "author": "Art Rachen",
+    "url": "https://unsplash.com/photos/izi5AnlbRIA",
+    "title": "",
+    "license": "Unsplash",
+    "src": "izi5AnlbRIA"
+  },
+  "strawberry": {
+    "author": "Josh Withers",
+    "url": "https://unsplash.com/photos/YSt39H_74XQ",
+    "title": "",
+    "license": "Unsplash",
+    "src": "YSt39H_74XQ"
+  },
+  "grapes": {
+    "author": "Andrey Haimin",
+    "url": "https://unsplash.com/photos/qtwlKiu6VHg",
+    "title": "",
+    "license": "Unsplash",
+    "src": "qtwlKiu6VHg"
+  },
+  "lime": {
+    "author": "Jonathan Cooper",
+    "url": "https://unsplash.com/photos/ZyJ_KuMlesQ",
+    "title": "",
+    "license": "Unsplash",
+    "src": "ZyJ_KuMlesQ"
+  },
+  "coconut": {
+    "author": "Tijana Drndarski",
+    "url": "https://unsplash.com/photos/dFoOWRT97_0",
+    "title": "",
+    "license": "Unsplash",
+    "src": "dFoOWRT97_0"
+  },
+  "avocado": {
+    "author": "Gil Ndjouwou",
+    "url": "https://unsplash.com/photos/cueV_oTVsic",
+    "title": "",
+    "license": "Unsplash",
+    "src": "cueV_oTVsic"
+  },
+  "guava": {
+    "author": "Yuliia Martsynkevych",
+    "url": "https://unsplash.com/photos/74Jt5kp0R9s",
+    "title": "",
+    "license": "Unsplash",
+    "src": "74Jt5kp0R9s"
+  },
+  "passion-fruit": {
+    "author": "Michael Kucharski",
+    "url": "https://unsplash.com/photos/dVBxFStU7kQ",
+    "title": "",
+    "license": "Unsplash",
+    "src": "dVBxFStU7kQ"
+  },
+  "pear": {
+    "author": "Mockup Graphics",
+    "url": "https://unsplash.com/photos/haSJEJYzl5A",
+    "title": "",
+    "license": "Unsplash",
+    "src": "haSJEJYzl5A"
+  },
+  "peach": {
+    "author": "Jared Subia",
+    "url": "https://unsplash.com/photos/RJd6XkebL6A",
+    "title": "",
+    "license": "Unsplash",
+    "src": "RJd6XkebL6A"
+  },
+  "blackberry": {
+    "author": "Sara Mclean",
+    "url": "https://unsplash.com/photos/8P_F3WXz7Z4",
+    "title": "",
+    "license": "Unsplash",
+    "src": "8P_F3WXz7Z4"
+  },
+  "cantaloupe": {
+    "author": "Martin Moore",
+    "url": "https://unsplash.com/photos/PIybW7_fg1U",
+    "title": "",
+    "license": "Unsplash",
+    "src": "PIybW7_fg1U"
+  },
+  "kiwi": {
+    "author": "engin akyurt",
+    "url": "https://unsplash.com/photos/jPVcZsxRGJo",
+    "title": "",
+    "license": "Unsplash",
+    "src": "jPVcZsxRGJo"
+  },
+  "cherries": {
+    "author": "Quaritsch Photography",
+    "url": "https://unsplash.com/photos/INprSEBbfG4",
+    "title": "",
+    "license": "Unsplash",
+    "src": "INprSEBbfG4"
+  }
+}

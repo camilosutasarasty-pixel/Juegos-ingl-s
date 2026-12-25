@@ -11,6 +11,7 @@ Lee antes `CLAUDE.md` y las secciones 1 y 2 de `docs/FORMATOS.md`. No se toca `j
 - Sobre qué es, si es general o de un programa, y si es de vocabulario o de verbos (`tipo`: `"vocabulario"` o `"verbos"`). Con eso sale solo en su página: Vocabulary, Verbs o la del programa.
 - Un tema de verbos se llama `verbos-<area>`; los verbos van en infinitivo, sin "to" (`plow`, `arar`), y cada imagen muestra a alguien haciendo la acción.
 - El nombre del tema va en español (`nombre`) y en inglés de EE. UU. (`nombreEn`); el del programa, en `programa` y `programaEn`. El inglés lo pones tú y lo comprueba `revisor-ingles`.
+- Un tema general de vocabulario puede ir dentro de una categoría que ya existe (`Comida`, `La casa`) o de una nueva: `categoria`, `categoriaEn` y `orden`, en `docs/FORMATOS.md`, sección 2.
 - Si es de un programa que ya está, copia `programa`, `programaEn` y `ficha` de otro tema suyo. Si es nuevo, pide al dueño el nombre exacto y la ficha. No los inventes.
 - Lo demás lo decides tú. Trabaja en una rama nueva creada desde `main`.
 

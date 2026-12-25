@@ -1,0 +1,32 @@
+{
+  "id": "comida-frutas",
+  "nombre": "Frutas",
+  "nombreEn": "Fruit",
+  "tipo": "vocabulario",
+  "grupo": "general",
+  "categoria": "Comida",
+  "categoriaEn": "Food",
+  "orden": 1,
+  "words": [
+    {"slug": "apple", "en": "apple", "es": "manzana"},
+    {"slug": "banana", "en": "banana", "es": "banano"},
+    {"slug": "orange", "en": "orange", "es": "naranja"},
+    {"slug": "pineapple", "en": "pineapple", "es": "piña"},
+    {"slug": "papaya", "en": "papaya", "es": "papaya"},
+    {"slug": "mango", "en": "mango", "es": "mango"},
+    {"slug": "watermelon", "en": "watermelon", "es": "sandía"},
+    {"slug": "strawberry", "en": "strawberry", "es": "fresa"},
+    {"slug": "grapes", "en": "grapes", "es": "uvas"},
+    {"slug": "lime", "en": "lime", "es": "limón"},
+    {"slug": "coconut", "en": "coconut", "es": "coco"},
+    {"slug": "avocado", "en": "avocado", "es": "aguacate"},
+    {"slug": "guava", "en": "guava", "es": "guayaba"},
+    {"slug": "passion-fruit", "en": "passion fruit", "es": "maracuyá"},
+    {"slug": "pear", "en": "pear", "es": "pera"},
+    {"slug": "peach", "en": "peach", "es": "durazno"},
+    {"slug": "blackberry", "en": "blackberry", "es": "mora"},
+    {"slug": "cantaloupe", "en": "cantaloupe", "es": "melón"},
+    {"slug": "kiwi", "en": "kiwi", "es": "kiwi"},
+    {"slug": "cherries", "en": "cherries", "es": "cerezas"}
+  ]
+}

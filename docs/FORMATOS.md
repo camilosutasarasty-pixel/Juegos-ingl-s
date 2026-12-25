@@ -54,6 +54,7 @@ pruebas/                   *.spec.mjs de Playwright                    probador
 
 - `tipo`: `"vocabulario"` o `"verbos"`. Es obligatorio. Con `grupo` decide en qué página sale: los generales, en `#vocabulary` o `#verbs`; los de programa, en la parte Vocabulary o Verbs de su página.
 - `grupo`: `"general"` o `"programa"`. Solo los de programa llevan `programa`, `programaEn` y `ficha` (texto de 7 números). Varios temas pueden ser del mismo programa: repiten los mismos textos en `programa` y `programaEn`.
+- `categoria` y `categoriaEn` (opcionales, solo en vocabulario general): juntan temas bajo un mismo título, como `Comida` / `Food`. Todos los temas de una categoría repiten los mismos textos. `orden` (número entero) dice en qué lugar sale el tema dentro de ella. Los temas sin categoría salen al final, en «More topics».
 - `nombreEn` y `programaEn`: el nombre en inglés natural de EE. UU. Son obligatorios (`validar` lo revisa) y `generar` los copia al índice. `programa` en español sigue siendo lo que identifica al programa.
 - La meta es 20 palabras; el mínimo es 12. Dentro del tema no se repiten `slug`, `en` ni `es`. `en` en minúsculas (salvo siglas, como `GPS`) e inglés de EE. UU.; `es` natural en Colombia.
 - Verbos: en infinitivo sin "to" (`eat`, no `to eat` ni `eating`), y el español también en infinitivo (`comer`). Lo pidió el instructor.
