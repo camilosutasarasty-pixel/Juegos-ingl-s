@@ -1,0 +1,32 @@
+{
+  "id": "casa-cocina",
+  "nombre": "La cocina",
+  "nombreEn": "The kitchen",
+  "tipo": "vocabulario",
+  "grupo": "general",
+  "categoria": "La casa",
+  "categoriaEn": "The house",
+  "orden": 2,
+  "words": [
+    {"slug": "stove", "en": "stove", "es": "estufa"},
+    {"slug": "oven", "en": "oven", "es": "horno"},
+    {"slug": "refrigerator", "en": "refrigerator", "es": "nevera"},
+    {"slug": "microwave", "en": "microwave", "es": "microondas"},
+    {"slug": "blender", "en": "blender", "es": "licuadora"},
+    {"slug": "toaster", "en": "toaster", "es": "tostadora"},
+    {"slug": "coffee-maker", "en": "coffee maker", "es": "cafetera"},
+    {"slug": "sink", "en": "sink", "es": "lavaplatos"},
+    {"slug": "kettle", "en": "kettle", "es": "tetera"},
+    {"slug": "pot", "en": "pot", "es": "olla"},
+    {"slug": "frying-pan", "en": "frying pan", "es": "sartén"},
+    {"slug": "plate", "en": "plate", "es": "plato"},
+    {"slug": "bowl", "en": "bowl", "es": "tazón"},
+    {"slug": "cup", "en": "cup", "es": "taza"},
+    {"slug": "glass", "en": "glass", "es": "vaso"},
+    {"slug": "spoon", "en": "spoon", "es": "cuchara"},
+    {"slug": "fork", "en": "fork", "es": "tenedor"},
+    {"slug": "knife", "en": "knife", "es": "cuchillo"},
+    {"slug": "cutting-board", "en": "cutting board", "es": "tabla de picar"},
+    {"slug": "grater", "en": "grater", "es": "rallador"}
+  ]
+}

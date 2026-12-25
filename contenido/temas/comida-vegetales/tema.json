@@ -1,0 +1,32 @@
+{
+  "id": "comida-vegetales",
+  "nombre": "Vegetales",
+  "nombreEn": "Vegetables",
+  "tipo": "vocabulario",
+  "grupo": "general",
+  "categoria": "Comida",
+  "categoriaEn": "Food",
+  "orden": 2,
+  "words": [
+    {"slug": "carrot", "en": "carrot", "es": "zanahoria"},
+    {"slug": "potato", "en": "potato", "es": "papa"},
+    {"slug": "tomato", "en": "tomato", "es": "tomate"},
+    {"slug": "onion", "en": "onion", "es": "cebolla"},
+    {"slug": "garlic", "en": "garlic", "es": "ajo"},
+    {"slug": "lettuce", "en": "lettuce", "es": "lechuga"},
+    {"slug": "cabbage", "en": "cabbage", "es": "repollo"},
+    {"slug": "cucumber", "en": "cucumber", "es": "pepino"},
+    {"slug": "bell-pepper", "en": "bell pepper", "es": "pimentón"},
+    {"slug": "corn", "en": "corn", "es": "maíz"},
+    {"slug": "broccoli", "en": "broccoli", "es": "brócoli"},
+    {"slug": "cauliflower", "en": "cauliflower", "es": "coliflor"},
+    {"slug": "spinach", "en": "spinach", "es": "espinaca"},
+    {"slug": "beet", "en": "beet", "es": "remolacha"},
+    {"slug": "pumpkin", "en": "pumpkin", "es": "ahuyama"},
+    {"slug": "eggplant", "en": "eggplant", "es": "berenjena"},
+    {"slug": "peas", "en": "peas", "es": "arvejas"},
+    {"slug": "green-beans", "en": "green beans", "es": "habichuelas"},
+    {"slug": "radish", "en": "radish", "es": "rábano"},
+    {"slug": "cassava", "en": "cassava", "es": "yuca"}
+  ]
+}

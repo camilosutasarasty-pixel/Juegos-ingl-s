@@ -1,102 +1,4 @@
 {
-  "bed": {
-    "author": "Jackie ModernMiami",
-    "url": "https://www.flickr.com/photos/117019363@N07/13923246104",
-    "title": "Modern Leather Platform Bed furniture in White color - VGKCELBRUS-WHT",
-    "license": "CC BY 2.0",
-    "src": "57ed2a4238eaa406"
-  },
-  "couch": {
-    "author": "Serg C",
-    "url": "https://www.flickr.com/photos/k3k0/484536529",
-    "title": "another sofa",
-    "license": "CC BY 2.0",
-    "src": "56c50cfa5a18e5d6"
-  },
-  "lamp": {
-    "author": "Joel Henry",
-    "url": "https://unsplash.com/photos/pdIwPL3HU2s",
-    "title": "",
-    "license": "Unsplash",
-    "src": "pdIwPL3HU2s"
-  },
-  "clock": {
-    "author": "Henrique Simplicio",
-    "url": "https://www.flickr.com/photos/henriquesimplicio/9197295814",
-    "title": "Despertador",
-    "license": "CC BY 2.0",
-    "src": "f41d7d3ebcf88d10"
-  },
-  "fan": {
-    "author": "Onur Demirsoy",
-    "url": "https://www.flickr.com/photos/onurdemirsoy/4433394057",
-    "title": "IMG_0355",
-    "license": "CC BY 2.0",
-    "src": "bb2e266978fc8daa"
-  },
-  "toilet": {
-    "author": "Point3D Commercial Imaging Ltd.",
-    "url": "https://unsplash.com/photos/vwCEyRG1w00",
-    "title": "",
-    "license": "Unsplash",
-    "src": "vwCEyRG1w00"
-  },
-  "refrigerator": {
-    "author": "Lisa Anna",
-    "url": "https://unsplash.com/photos/ZkWMfHPNWpw",
-    "title": "",
-    "license": "Unsplash",
-    "src": "ZkWMfHPNWpw"
-  },
-  "stove": {
-    "author": "Erik Mclean",
-    "url": "https://unsplash.com/photos/aPoF91L-n6k",
-    "title": "",
-    "license": "Unsplash",
-    "src": "aPoF91L-n6k"
-  },
-  "washing-machine": {
-    "author": "PlanetCare",
-    "url": "https://unsplash.com/photos/5cpBWEl6y6c",
-    "title": "",
-    "license": "Unsplash",
-    "src": "5cpBWEl6y6c"
-  },
-  "sink": {
-    "author": "Sanibell BV",
-    "url": "https://unsplash.com/photos/mFQo2uJNf2c",
-    "title": "",
-    "license": "Unsplash",
-    "src": "mFQo2uJNf2c"
-  },
-  "spoon": {
-    "author": "Zhang liven",
-    "url": "https://unsplash.com/photos/AkgHzEXEPnQ",
-    "title": "",
-    "license": "Unsplash",
-    "src": "AkgHzEXEPnQ"
-  },
-  "key": {
-    "author": "Kelly Sikkema",
-    "url": "https://unsplash.com/photos/Nel8STCcWy8",
-    "title": "",
-    "license": "Unsplash",
-    "src": "Nel8STCcWy8"
-  },
-  "chair": {
-    "author": "Jens karlsson",
-    "url": "https://www.flickr.com/photos/chapter3/3854975420",
-    "title": "2007 Movement Textures",
-    "license": "CC BY 2.0",
-    "src": "5a32768b5db94b4f"
-  },
-  "table": {
-    "author": "Hannah Busing",
-    "url": "https://unsplash.com/photos/nME9TubZtSo",
-    "title": "",
-    "license": "Unsplash",
-    "src": "nME9TubZtSo"
-  },
   "door": {
     "author": "Roman Boed",
     "url": "https://www.flickr.com/photos/romanboed/14428521562",
@@ -104,39 +6,137 @@
     "license": "CC BY 2.0",
     "src": "2a751b5a2dbeac42"
   },
-  "mirror": {
-    "author": "Sixteen Miles Out",
-    "url": "https://unsplash.com/photos/xIi-9ck6ERQ",
+  "kitchen": {
+    "author": "Collov Home Design",
+    "url": "https://unsplash.com/photos/-aDGbdTsBZg",
     "title": "",
     "license": "Unsplash",
-    "src": "xIi-9ck6ERQ"
+    "src": "-aDGbdTsBZg"
   },
-  "cup": {
-    "author": "Markus Grossalber",
-    "url": "https://www.flickr.com/photos/tschiae/8666057433",
-    "title": "It's tea time",
-    "license": "CC BY 2.0",
-    "src": "bff7108553d5ca53"
-  },
-  "knife": {
-    "author": "Marios Gkortsilas",
-    "url": "https://unsplash.com/photos/aAiy88ytl0c",
+  "living-room": {
+    "author": "Minh Pham",
+    "url": "https://unsplash.com/photos/OtXADkUh3-I",
     "title": "",
     "license": "Unsplash",
-    "src": "aAiy88ytl0c"
+    "src": "OtXADkUh3-I"
   },
-  "fork": {
-    "author": "Creative Tools",
-    "url": "https://www.flickr.com/photos/creative_tools/5077909463",
-    "title": "CreativeTools.se - PackshotCreator - IKEA gaffel",
-    "license": "CC BY 2.0",
-    "src": "1c5263a9e48f0f08"
-  },
-  "television": {
-    "author": "Dario",
-    "url": "https://unsplash.com/photos/KzGhmrQmB6I",
+  "dining-room": {
+    "author": "Spacejoy",
+    "url": "https://unsplash.com/photos/GQQyH0yNqLk",
     "title": "",
     "license": "Unsplash",
-    "src": "KzGhmrQmB6I"
+    "src": "GQQyH0yNqLk"
+  },
+  "bedroom": {
+    "author": "Lotus Design N Print",
+    "url": "https://unsplash.com/photos/8qNuR1lIv_k",
+    "title": "",
+    "license": "Unsplash",
+    "src": "8qNuR1lIv_k"
+  },
+  "bathroom": {
+    "author": "Backbone",
+    "url": "https://unsplash.com/photos/L4iRkKL5dng",
+    "title": "",
+    "license": "Unsplash",
+    "src": "L4iRkKL5dng"
+  },
+  "laundry-room": {
+    "author": "PlanetCare",
+    "url": "https://unsplash.com/photos/23coWmkTNSg",
+    "title": "",
+    "license": "Unsplash",
+    "src": "23coWmkTNSg"
+  },
+  "garage": {
+    "author": "João Emanuel",
+    "url": "https://unsplash.com/photos/LegXEtjnwTw",
+    "title": "",
+    "license": "Unsplash",
+    "src": "LegXEtjnwTw"
+  },
+  "backyard": {
+    "author": "Josh Lemmon",
+    "url": "https://unsplash.com/photos/McEj5yTaY4A",
+    "title": "",
+    "license": "Unsplash",
+    "src": "McEj5yTaY4A"
+  },
+  "garden": {
+    "author": "Anastasios Kara",
+    "url": "https://unsplash.com/photos/mYKv1ubOY_g",
+    "title": "",
+    "license": "Unsplash",
+    "src": "mYKv1ubOY_g"
+  },
+  "balcony": {
+    "author": "Miles Peacock",
+    "url": "https://unsplash.com/photos/eb8xk7Y4R4s",
+    "title": "",
+    "license": "Unsplash",
+    "src": "eb8xk7Y4R4s"
+  },
+  "hallway": {
+    "author": "Point3D Commercial Imaging Ltd.",
+    "url": "https://unsplash.com/photos/I1bcW_t4mPU",
+    "title": "",
+    "license": "Unsplash",
+    "src": "I1bcW_t4mPU"
+  },
+  "stairs": {
+    "author": "Reuben Hustler",
+    "url": "https://unsplash.com/photos/mP2GF2D8H-4",
+    "title": "",
+    "license": "Unsplash",
+    "src": "mP2GF2D8H-4"
+  },
+  "roof": {
+    "author": "Taiga Miyamoto",
+    "url": "https://unsplash.com/photos/0C-LVfEV94o",
+    "title": "",
+    "license": "Unsplash",
+    "src": "0C-LVfEV94o"
+  },
+  "ceiling": {
+    "author": "Declan Sun",
+    "url": "https://unsplash.com/photos/L2-uNJt0wEI",
+    "title": "",
+    "license": "Unsplash",
+    "src": "L2-uNJt0wEI"
+  },
+  "wall": {
+    "author": "Gareth David",
+    "url": "https://unsplash.com/photos/KREQ7J7nsNw",
+    "title": "",
+    "license": "Unsplash",
+    "src": "KREQ7J7nsNw"
+  },
+  "floor": {
+    "author": "Hal Gatewood",
+    "url": "https://unsplash.com/photos/JL-Wz38iawg",
+    "title": "",
+    "license": "Unsplash",
+    "src": "JL-Wz38iawg"
+  },
+  "window": {
+    "author": "Nicolas Solerieu",
+    "url": "https://unsplash.com/photos/4gRNmhGzYZE",
+    "title": "",
+    "license": "Unsplash",
+    "src": "4gRNmhGzYZE"
+  },
+  "porch": {
+    "author": "Francesca Tosolini",
+    "url": "https://unsplash.com/photos/XcVm8mn7NUM",
+    "title": "",
+    "license": "Unsplash",
+    "src": "XcVm8mn7NUM"
+  },
+  "gate": {
+    "author": "Laila",
+    "url": "https://unsplash.com/photos/PcdMVvTQ0zw",
+    "title": "",
+    "license": "Unsplash",
+    "src": "PcdMVvTQ0zw"
   }
 }

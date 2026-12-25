@@ -122,3 +122,15 @@ test('cada enlace abre una sola cosa', () => {
   expect(rutasRepetidas(hay)).toEqual(['a-b-c']);
   expect(rutasRepetidas({ juegos: ['g'], temas: ['c'], programas: ['c'], lecciones: ['verbs', 'g-c', 'program-c'] }).sort()).toEqual(['g-c', 'program-c', 'verbs']);
 });
+
+test('el vocabulario general se agrupa por categoría, en el orden del índice', async ({ page }) => {
+  await page.goto('./#vocabulary');
+  await titulo(page, 'Vocabulario');
+  const grupos = await page.locator('#pantalla').evaluate(p => [...p.querySelectorAll('.temas')].map(lista => ({
+    titulo: lista.closest('section').querySelector('h2').textContent,
+    temas: [...lista.querySelectorAll('a.tema')].map(a => a.getAttribute('href').replace('#palabra-y-foto-', '')),
+  })));
+  const temas = generales('vocabulario'), categorias = [...new Set(temas.map(t => t.categoria))];
+  expect(grupos.map(g => g.temas)).toEqual(categorias.map(c => temas.filter(t => t.categoria === c).map(t => t.id)));
+  categorias.forEach((c, i) => c && expect(grupos[i].titulo).toContain(c));
+});

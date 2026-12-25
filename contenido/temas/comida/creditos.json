@@ -13,54 +13,12 @@
     "license": "CC BY 2.0",
     "src": "bf25c5eeb590c258"
   },
-  "egg": {
-    "author": "Victoria Rachitzky Hoch",
-    "url": "https://www.flickr.com/photos/viclic/272759452",
-    "title": "Ovos, Huevos, Eggs",
-    "license": "CC BY 2.0",
-    "src": "8ced635e3b0c3093"
-  },
-  "coffee": {
-    "author": "trophygeek",
-    "url": "https://www.flickr.com/photos/trophygeek/7309935684",
-    "title": "Coffee related (Free stock photo)",
-    "license": "CC BY 2.0",
-    "src": "119c4ed65bb2bc24"
-  },
-  "milk": {
-    "author": "Mary Skrynnikova",
-    "url": "https://unsplash.com/photos/c6TKtsi8C1k",
-    "title": "",
-    "license": "Unsplash",
-    "src": "c6TKtsi8C1k"
-  },
-  "apple": {
-    "author": "Sudhamshu Hebbar",
-    "url": "https://www.flickr.com/photos/sudhamshu/4355209249",
-    "title": "Apples",
-    "license": "CC BY 2.0",
-    "src": "bfef71119181bcaa"
-  },
-  "banana": {
-    "author": "Chris Owen",
-    "url": "https://www.flickr.com/photos/chriscruises/16678868739",
-    "title": "I'm just playing with my new lens. That is all.",
-    "license": "CC BY 2.0",
-    "src": "b179fb7f7e447f77"
-  },
   "cheese": {
     "author": "David Foodphototasty",
     "url": "https://unsplash.com/photos/JJcT6VJWDlg",
     "title": "",
     "license": "Unsplash",
     "src": "JJcT6VJWDlg"
-  },
-  "chicken": {
-    "author": "The Sporkful",
-    "url": "https://www.flickr.com/photos/thesporkful/8242389785",
-    "title": "DSC_0625",
-    "license": "CC BY 2.0",
-    "src": "ef6f982f592c7f74"
   },
   "soup": {
     "author": "Ella Olsson",
@@ -76,40 +34,12 @@
     "license": "CC BY 2.0",
     "src": "2c524727afd76e5d"
   },
-  "cookie": {
-    "author": "Maurice Svay",
-    "url": "https://www.flickr.com/photos/mauriz/4318108461/",
-    "title": "Homemade cookies",
-    "license": "CC BY 2.0",
-    "src": "87068fa7c59bad4a"
-  },
-  "orange": {
-    "author": "jaspernoordam",
-    "url": "https://www.flickr.com/photos/128448932@N03/15875154862",
-    "title": "DSC_3121",
-    "license": "CC BY 2.0",
-    "src": "c066e1782a77c5d6"
-  },
-  "carrot": {
-    "author": "dogolaca",
-    "url": "https://www.flickr.com/photos/dongoldberg/4232490716",
-    "title": "Carrots",
-    "license": "CC BY 2.0",
-    "src": "836f1b4ac84d7263"
-  },
   "pizza": {
     "author": "Aurélien Lemasson-Théobald",
     "url": "https://unsplash.com/photos/x00CzBt4Dfk",
     "title": "",
     "license": "Unsplash",
     "src": "x00CzBt4Dfk"
-  },
-  "ice-cream": {
-    "author": "ian dooley",
-    "url": "https://unsplash.com/photos/TLD6iCOlyb0",
-    "title": "",
-    "license": "Unsplash",
-    "src": "TLD6iCOlyb0"
   },
   "cake": {
     "author": "Visit Finger Lakes",
@@ -118,25 +48,95 @@
     "license": "CC BY 2.0",
     "src": "b6b037debfc89798"
   },
-  "fish": {
-    "author": "Vladimir Gladkov",
-    "url": "https://unsplash.com/photos/1xLVrKqH2wo",
-    "title": "",
-    "license": "Unsplash",
-    "src": "1xLVrKqH2wo"
-  },
-  "pineapple": {
-    "author": "Tobias Doering",
-    "url": "https://unsplash.com/photos/nzygAegZN_g",
-    "title": "",
-    "license": "Unsplash",
-    "src": "nzygAegZN_g"
-  },
-  "potato": {
-    "author": "kanenas.net",
-    "url": "https://www.flickr.com/photos/kanenas-net/5431974444",
-    "title": "Πατάτες",
+  "cookie": {
+    "author": "Maurice Svay",
+    "url": "https://www.flickr.com/photos/mauriz/4318108461/",
+    "title": "Homemade cookies",
     "license": "CC BY 2.0",
-    "src": "244e751b30925b92"
+    "src": "87068fa7c59bad4a"
+  },
+  "ice-cream": {
+    "author": "ian dooley",
+    "url": "https://unsplash.com/photos/TLD6iCOlyb0",
+    "title": "",
+    "license": "Unsplash",
+    "src": "TLD6iCOlyb0"
+  },
+  "pasta": {
+    "author": "Ben Lei",
+    "url": "https://unsplash.com/photos/flFd8L7_B3g",
+    "title": "",
+    "license": "Unsplash",
+    "src": "flFd8L7_B3g"
+  },
+  "cereal": {
+    "author": "Gözde Bozoğlu",
+    "url": "https://unsplash.com/photos/tVmiO2k9q2I",
+    "title": "",
+    "license": "Unsplash",
+    "src": "tVmiO2k9q2I"
+  },
+  "butter": {
+    "author": "Jess Bailey",
+    "url": "https://unsplash.com/photos/tT5ACBfqo0s",
+    "title": "",
+    "license": "Unsplash",
+    "src": "tT5ACBfqo0s"
+  },
+  "yogurt": {
+    "author": "Sara Cervera",
+    "url": "https://unsplash.com/photos/4caIPcmVDII",
+    "title": "",
+    "license": "Unsplash",
+    "src": "4caIPcmVDII"
+  },
+  "sandwich": {
+    "author": "Mae Mu",
+    "url": "https://unsplash.com/photos/IZ0LRt1khgM",
+    "title": "",
+    "license": "Unsplash",
+    "src": "IZ0LRt1khgM"
+  },
+  "hamburger": {
+    "author": "amirali mirhashemian",
+    "url": "https://unsplash.com/photos/sc5sTPMrVfk",
+    "title": "",
+    "license": "Unsplash",
+    "src": "sc5sTPMrVfk"
+  },
+  "french-fries": {
+    "author": "Mockup Graphics",
+    "url": "https://unsplash.com/photos/nXjvUlE8418",
+    "title": "",
+    "license": "Unsplash",
+    "src": "nXjvUlE8418"
+  },
+  "popcorn": {
+    "author": "personalgraphic.com",
+    "url": "https://unsplash.com/photos/CkgqmxCRh5g",
+    "title": "",
+    "license": "Unsplash",
+    "src": "CkgqmxCRh5g"
+  },
+  "honey": {
+    "author": "Art Rachen",
+    "url": "https://unsplash.com/photos/Asj5DFw8UAw",
+    "title": "",
+    "license": "Unsplash",
+    "src": "Asj5DFw8UAw"
+  },
+  "sugar": {
+    "author": "Karolina Grabowska",
+    "url": "https://unsplash.com/photos/Fbft0pYhbp4",
+    "title": "",
+    "license": "Unsplash",
+    "src": "Fbft0pYhbp4"
+  },
+  "salt": {
+    "author": "Олександр К",
+    "url": "https://unsplash.com/photos/i3wFM-9MvAs",
+    "title": "",
+    "license": "Unsplash",
+    "src": "i3wFM-9MvAs"
   }
 }

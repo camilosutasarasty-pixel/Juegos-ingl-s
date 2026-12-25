@@ -41,12 +41,13 @@ function medio(ruta, tipo, maxKB, cabe) { // existe, es de verdad del tipo que d
 }
 
 const programasEn = new Map(); // el mismo programa se llama igual en todos sus temas
+const categoriasEn = new Map(); // lo mismo, por categoría
 
 function revisarTema(id) {
   const base = `contenido/temas/${id}`, ruta = `${base}/tema.json`;
   if (!NOMBRE_VALIDO.test(id)) mal(`La carpeta ${base} solo puede tener minúsculas sin tilde, números y guiones.`);
   const t = leerJson(ruta), creditos = leerJson(`${base}/creditos.json`);
-  claves(ruta, t, ['id', 'nombre', 'nombreEn', 'tipo', 'grupo', 'programa', 'programaEn', 'ficha', 'words']);
+  claves(ruta, t, ['id', 'nombre', 'nombreEn', 'tipo', 'grupo', 'programa', 'programaEn', 'ficha', 'categoria', 'categoriaEn', 'orden', 'words']);
   if (t.id !== id) mal(`${ruta}: "id" debe ser "${id}", igual que la carpeta.`);
   for (const k of ['nombre', 'nombreEn']) if (!lleno(t[k])) mal(`${ruta}: falta "${k}".`);
   if (!['vocabulario', 'verbos'].includes(t.tipo)) mal(`${ruta}: "tipo" debe ser "vocabulario" o "verbos".`);
@@ -58,6 +59,14 @@ function revisarTema(id) {
     if (!/^\d{7}$/.test(t.ficha)) mal(`${ruta}: "ficha" debe tener 7 números.`);
   } else if (t.grupo !== 'general') mal(`${ruta}: "grupo" debe ser "general" o "programa".`);
   else if ('programa' in t || 'programaEn' in t || 'ficha' in t) mal(`${ruta}: un tema general no lleva "programa", "programaEn" ni "ficha".`);
+  if ('categoria' in t || 'categoriaEn' in t || 'orden' in t) {
+    if (t.grupo !== 'general' || t.tipo !== 'vocabulario') mal(`${ruta}: solo los temas generales de vocabulario llevan "categoria".`);
+    for (const k of ['categoria', 'categoriaEn']) if (!lleno(t[k])) mal(`${ruta}: falta "${k}".`);
+    if (!Number.isInteger(t.orden)) mal(`${ruta}: "orden" debe ser un número entero.`);
+    const enIngles = categoriasEn.get(t.categoria) ?? t.categoriaEn;
+    if (enIngles !== t.categoriaEn) mal(`${ruta}: "categoriaEn" debe ser "${enIngles}", como en los otros temas de esa categoría.`);
+    categoriasEn.set(t.categoria, enIngles);
+  }
   if (!Array.isArray(t.words)) return mal(`${ruta}: falta la lista "words".`);
   if (t.words.length < MIN_PALABRAS) mal(`El tema ${id} tiene ${t.words.length} palabras; el mínimo es ${MIN_PALABRAS}.`);
 

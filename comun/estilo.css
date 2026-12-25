@@ -319,6 +319,15 @@ div.secciones{grid-template-columns:minmax(0,1fr)}
   .temas li:first-child:nth-last-child(3n+4),.temas li:first-child:nth-last-child(3n+4)~li:nth-child(-n+4){grid-column:span 3}
 }
 
+/* muchos temas de una categoría: tarjetas pequeñas, de a dos en el celular */
+@media(max-width:599px){
+  .temas.juntos{grid-template-columns:repeat(auto-fill,minmax(max(9rem,40%),1fr));gap:14px}
+  .juntos .tema img{aspect-ratio:16/10}
+  .juntos .tema b{padding:10px 12px 4px;font-size:1.125rem}
+  .juntos .logros{margin-inline:12px}
+}
+@container(max-width:17.5rem){.juntos .enlace{right:auto;left:12px;text-align:left}}
+
 /* en el lugar de una imagen que no ha llegado (ui.js, esperarImagenes) */
 .espera{display:grid;align-content:center;justify-items:center;gap:12px;min-height:12rem;padding:16px;border-radius:20px;background:var(--noche);color:var(--blanco);text-align:center;
   animation:espera .2s .25s backwards} /* si la imagen ya estaba, no alcanza a verse */

@@ -1,0 +1,32 @@
+{
+  "id": "casa-sala",
+  "nombre": "La sala y el comedor",
+  "nombreEn": "The living room and dining room",
+  "tipo": "vocabulario",
+  "grupo": "general",
+  "categoria": "La casa",
+  "categoriaEn": "The house",
+  "orden": 3,
+  "words": [
+    {"slug": "couch", "en": "couch", "es": "sofá"},
+    {"slug": "armchair", "en": "armchair", "es": "sillón"},
+    {"slug": "table", "en": "table", "es": "mesa"},
+    {"slug": "chair", "en": "chair", "es": "silla"},
+    {"slug": "television", "en": "television", "es": "televisor"},
+    {"slug": "remote-control", "en": "remote control", "es": "control remoto"},
+    {"slug": "speaker", "en": "speaker", "es": "parlante"},
+    {"slug": "radio", "en": "radio", "es": "radio"},
+    {"slug": "lamp", "en": "lamp", "es": "lámpara"},
+    {"slug": "fan", "en": "fan", "es": "ventilador"},
+    {"slug": "clock", "en": "clock", "es": "reloj"},
+    {"slug": "picture", "en": "picture", "es": "cuadro"},
+    {"slug": "bookshelf", "en": "bookshelf", "es": "estante para libros"},
+    {"slug": "rug", "en": "rug", "es": "tapete"},
+    {"slug": "curtains", "en": "curtains", "es": "cortinas"},
+    {"slug": "vase", "en": "vase", "es": "florero"},
+    {"slug": "plant", "en": "plant", "es": "planta"},
+    {"slug": "candle", "en": "candle", "es": "vela"},
+    {"slug": "hammock", "en": "hammock", "es": "hamaca"},
+    {"slug": "key", "en": "key", "es": "llave"}
+  ]
+}

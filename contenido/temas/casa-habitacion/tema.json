@@ -1,0 +1,29 @@
+{
+  "id": "casa-habitacion",
+  "nombre": "La habitación",
+  "nombreEn": "The bedroom",
+  "tipo": "vocabulario",
+  "grupo": "general",
+  "categoria": "La casa",
+  "categoriaEn": "The house",
+  "orden": 4,
+  "words": [
+    {"slug": "bed", "en": "bed", "es": "cama"},
+    {"slug": "mattress", "en": "mattress", "es": "colchón"},
+    {"slug": "pillow", "en": "pillow", "es": "almohada"},
+    {"slug": "blanket", "en": "blanket", "es": "cobija"},
+    {"slug": "sheets", "en": "sheets", "es": "sábanas"},
+    {"slug": "mosquito-net", "en": "mosquito net", "es": "toldillo"},
+    {"slug": "closet", "en": "closet", "es": "clóset"},
+    {"slug": "dresser", "en": "dresser", "es": "cómoda"},
+    {"slug": "drawer", "en": "drawer", "es": "cajón"},
+    {"slug": "nightstand", "en": "nightstand", "es": "mesa de noche"},
+    {"slug": "desk", "en": "desk", "es": "escritorio"},
+    {"slug": "crib", "en": "crib", "es": "cuna"},
+    {"slug": "alarm-clock", "en": "alarm clock", "es": "despertador"},
+    {"slug": "hanger", "en": "hanger", "es": "gancho de ropa"},
+    {"slug": "slippers", "en": "slippers", "es": "pantuflas"},
+    {"slug": "suitcase", "en": "suitcase", "es": "maleta"},
+    {"slug": "teddy-bear", "en": "teddy bear", "es": "oso de peluche"}
+  ]
+}

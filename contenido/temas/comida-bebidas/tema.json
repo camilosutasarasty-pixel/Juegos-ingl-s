@@ -1,0 +1,27 @@
+{
+  "id": "comida-bebidas",
+  "nombre": "Bebidas",
+  "nombreEn": "Drinks",
+  "tipo": "vocabulario",
+  "grupo": "general",
+  "categoria": "Comida",
+  "categoriaEn": "Food",
+  "orden": 4,
+  "words": [
+    {"slug": "water", "en": "water", "es": "agua"},
+    {"slug": "coffee", "en": "coffee", "es": "café"},
+    {"slug": "tea", "en": "tea", "es": "té"},
+    {"slug": "milk", "en": "milk", "es": "leche"},
+    {"slug": "orange-juice", "en": "orange juice", "es": "jugo de naranja"},
+    {"slug": "lemonade", "en": "lemonade", "es": "limonada"},
+    {"slug": "soda", "en": "soda", "es": "gaseosa"},
+    {"slug": "hot-chocolate", "en": "hot chocolate", "es": "chocolate caliente"},
+    {"slug": "smoothie", "en": "smoothie", "es": "batido de frutas"},
+    {"slug": "milkshake", "en": "milkshake", "es": "malteada"},
+    {"slug": "coconut-water", "en": "coconut water", "es": "agua de coco"},
+    {"slug": "ice", "en": "ice", "es": "hielo"},
+    {"slug": "straw", "en": "straw", "es": "pitillo"},
+    {"slug": "bottle", "en": "bottle", "es": "botella"},
+    {"slug": "pitcher", "en": "pitcher", "es": "jarra"}
+  ]
+}

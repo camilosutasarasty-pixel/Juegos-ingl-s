@@ -1,0 +1,29 @@
+{
+  "id": "comida-proteinas",
+  "nombre": "Carnes y proteínas",
+  "nombreEn": "Meat and protein",
+  "tipo": "vocabulario",
+  "grupo": "general",
+  "categoria": "Comida",
+  "categoriaEn": "Food",
+  "orden": 3,
+  "words": [
+    {"slug": "chicken", "en": "chicken", "es": "pollo"},
+    {"slug": "steak", "en": "steak", "es": "bistec"},
+    {"slug": "ground-beef", "en": "ground beef", "es": "carne molida"},
+    {"slug": "pork-chop", "en": "pork chop", "es": "chuleta de cerdo"},
+    {"slug": "ribs", "en": "ribs", "es": "costillas"},
+    {"slug": "ham", "en": "ham", "es": "jamón"},
+    {"slug": "bacon", "en": "bacon", "es": "tocineta"},
+    {"slug": "sausage", "en": "sausage", "es": "salchicha"},
+    {"slug": "fish", "en": "fish", "es": "pescado"},
+    {"slug": "shrimp", "en": "shrimp", "es": "camarón"},
+    {"slug": "crab", "en": "crab", "es": "cangrejo"},
+    {"slug": "lobster", "en": "lobster", "es": "langosta"},
+    {"slug": "egg", "en": "egg", "es": "huevo"},
+    {"slug": "beans", "en": "beans", "es": "fríjoles"},
+    {"slug": "lentils", "en": "lentils", "es": "lentejas"},
+    {"slug": "chickpeas", "en": "chickpeas", "es": "garbanzos"},
+    {"slug": "peanuts", "en": "peanuts", "es": "maní"}
+  ]
+}
