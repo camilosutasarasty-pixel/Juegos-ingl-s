@@ -1,11 +1,11 @@
 // Todo texto de la interfaz va en inglés y, debajo y más pequeño, en español. Además, nada se sale del ancho.
-import { CLAVE, LECCIONES, TEMAS, abrirTema, acertar, boton, empezar, expect, fallar, palabrasDe, pedida, test } from './ayuda.mjs';
+import { CLAVE, LECCIONES, TEMAS, abrirTema, acertar, armar, armarMal, boton, empezar, expect, fallar, palabrasDe, pedida, test } from './ayuda.mjs';
 
 test.describe.configure({ mode: 'parallel' });
 const TEMA = TEMAS.find(t => t.grupo === 'programa'), PALABRAS = palabrasDe(TEMA.id);
 
 // Lo que no es interfaz: el nombre del sitio, el vocabulario y los datos de las fotos.
-const APARTE = '.marca, .hechas b, .hechas a, .poster h1, .poster p, .pf-palabra[lang="en"], .pf-dicho p, .repaso .t, .sinfoto, .pf-n, .fuentes li b, .fuentes li a';
+const APARTE = '.marca, .hechas b, .hechas a, .poster h1, .poster p, .pf-palabra[lang="en"], .pf-dicho p, .repaso .t, .sinfoto, .pf-n, .ee-letra, .ee-espacio, .ee-resto, .fuentes li b, .fuentes li a';
 
 /** Textos visibles a los que les falta un idioma, letras españolas de menos de 13 px y desborde a lo ancho. */
 const revisar = page => page.evaluate(aparte => {
@@ -56,6 +56,21 @@ for (const [nombre, width, letra] of [['320 px', 320, 100], ['360 px con la letr
     await page.goto('./#palabra-y-foto');
     await expect(page.locator('.franja')).toBeVisible();
     await bien('temas del juego');
+    await page.goto('./#escucha-y-escribe');
+    await expect(page.locator('.franja')).toBeVisible();
+    await bien('temas de escucha y escribe');
+    await page.goto(`./#escucha-y-escribe-${TEMA.id}`);
+    await expect(boton(page, 'Jugar')).toBeVisible();
+    await bien('escucha y escribe: tema');
+    await boton(page, 'Jugar').tap();
+    await armar(page, PALABRAS);
+    await bien('escucha y escribe: ronda');
+    await armarMal(page, PALABRAS);
+    await bien('escucha y escribe: fallo');
+    await page.clock.runFor(123_000);
+    await page.clock.runFor(1000);
+    await expect(page.getByRole('heading', { name: 'Se acabó el tiempo' })).toBeVisible();
+    await bien('escucha y escribe: resultado');
     await page.goto('./#creditos');
     await expect(page.locator('ul.fuentes li').first()).toBeVisible();
     await bien('créditos');

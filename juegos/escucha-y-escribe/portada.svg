@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <path fill="#046e8f" d="M0 0h640v360H0z"/>
+  <g fill="none" stroke="#0090c1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m20 170 12-10 12 10 12-10 12 10M20 186l12-10 12 10 12-10 12 10M572 176l12-10 12 10 12-10 12 10M572 192l12-10 12 10 12-10 12 10"/>
+  </g>
+  <path fill="#38aecc" d="M0 0h640v112c-110 14-210-8-330 0S90 124 0 112Z"/>
+  <!-- altavoz con ondas -->
+  <circle cx="320" cy="98" r="78" fill="#022f40"/><circle cx="320" cy="90" r="78" fill="#fff"/><circle cx="320" cy="90" r="64" fill="#0090c1"/>
+  <g transform="translate(274 44) scale(3.8)"><path fill="#fff" d="M3 9.500v5c0 .6.4 1 1 1h3.200l4.700 4c.6.5 1.600.1 1.600-.8V5.300c0-.9-1-1.300-1.600-.8l-4.700 4H4c-.6 0-1 .4-1 1Z"/><path fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" d="M16.500 9c1.300 1.700 1.300 4.300 0 6M19.200 6.300c2.700 3.200 2.700 8.200 0 11.400"/></g>
+  <g fill="none" stroke="#ffb52e" stroke-width="11" stroke-linecap="round"><path d="M426 58c14 20 14 44 0 64M458 40c24 32 24 68 0 100M214 58c-14 20-14 44 0 64M182 40c-24 32-24 68 0 100"/></g>
+  <!-- espacios: dos letras puestas y dos vacíos -->
+  <g transform="translate(122 200)">
+    <rect y="8" width="90" height="96" rx="20" fill="#022f40"/><rect width="90" height="96" rx="20" fill="#6bdb6e"/>
+    <rect x="102" y="8" width="90" height="96" rx="20" fill="#022f40"/><rect x="102" width="90" height="96" rx="20" fill="#6bdb6e"/>
+    <g fill="none" stroke="#bfe6f0" stroke-width="6" stroke-dasharray="14 11" stroke-linecap="round"><rect x="207" y="3" width="84" height="90" rx="18"/><rect x="309" y="3" width="84" height="90" rx="18"/></g>
+    <g fill="none" stroke="#022f40" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M30 22v50M30 57c0-9 7-15 16-15s16 6 16 15-7 15-16 15-16-6-16-15ZM147 41v31M147 22v1"/></g>
+  </g>
+  <!-- letra que cae a su espacio -->
+  <g transform="rotate(9 520 300)"><rect x="446" y="246" width="96" height="102" rx="22" fill="#c77a0a"/><rect x="446" y="237" width="96" height="102" rx="22" fill="#ffb52e"/><path fill="none" stroke="#022f40" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M478 289h33c0-11-7-18-17-18s-18 8-18 18 8 18 18 18c6 0 11-2 15-6"/></g>
+  <g transform="rotate(-12 80 300)"><rect x="26" y="252" width="80" height="86" rx="20" fill="#38aecc"/><rect x="26" y="244" width="80" height="86" rx="20" fill="#fff"/><path fill="none" stroke="#022f40" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" d="M52 262v48M78 278l-24 16 26 16"/></g>
+</svg>

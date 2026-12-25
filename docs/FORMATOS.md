@@ -114,7 +114,7 @@ export function montar(contenedor, contexto) { /* … */ return function desmont
 | `tema` | `Tema` (ver `carga.js`) |
 | `recursos` | `Recursos` del tema; las fotos y audios ya empezaron a cargar, de a pocos |
 | `audio.desbloquear()` | llamarla dentro del toque que inicia la partida |
-| `audio.decir(palabra, {alSonar, alFallar})` | dice una palabra del tema |
+| `audio.decir(palabra, {lento, alSonar, alFallar})` | dice una palabra del tema; con `lento: true`, más despacio |
 | `audio.callar()`, `audio.acierto()` | detener; dos notas de acierto |
 | `progreso.estrellas()` | 0 a 3, de este juego y tema |
 | `progreso.porRepasar()` | `slug[]` del tema, sin importar el juego |
@@ -124,7 +124,7 @@ export function montar(contenedor, contexto) { /* … */ return function desmont
 | `progreso.dificultad()`, `progreso.ponerDificultad(d)` | `'sin-reloj'`, `'normal'` o `'dificil'`; todo juego con reloj la respeta |
 | `progreso.ganoDificil()` | si este juego y tema ya se ganaron en difícil |
 | `ir.inicio()` | portada |
-| `ir.juego()` | la página donde está el tema (`#vocabulary`, `#verbs` o la de su programa). Con varios juegos, los temas de este juego |
+| `ir.juego()` | la página donde está el tema (`#vocabulary`, `#verbs` o la de su programa). En los juegos que no son el principal, los temas de ese juego |
 | `ui` | todo lo que exporta `ui.js` |
 
 ## 4. Módulos de `comun/`
@@ -165,7 +165,7 @@ type Recursos = {
 
 ### `audio.js` (un solo elemento `Audio` para todo el sitio)
 - `desbloquear() → void`
-- `decir(palabra, {fuente?: url, alSonar?: () => void, alFallar?: (tipo) => void}) → void`; corta lo que suene. `alSonar` llega cuando la palabra empieza a oírse. `tipo`: `'bloqueado'` (el navegador pide un toque) o `'sin-voz'` (no hubo manera). Si el MP3 falla usa la voz del celular solo si es de EE. UU.
+- `decir(palabra, {fuente?: url, lento?: boolean, alSonar?: () => void, alFallar?: (tipo) => void}) → void`; corta lo que suene. `alSonar` llega cuando la palabra empieza a oírse. `tipo`: `'bloqueado'` (el navegador pide un toque) o `'sin-voz'` (no hubo manera). Si el MP3 falla usa la voz del celular solo si es de EE. UU.
 - `callar() → void`
 - `acierto() → void`; no suena encima de una palabra.
 
@@ -224,7 +224,7 @@ Quien lea `porRepasar` ignora los `slug` que ya no estén en el tema; `segunTurn
 | `#program-ganaderia` | página de un programa: su vocabulario y sus verbos |
 | `#there-be` | una lección |
 | `#palabra-y-foto-ganaderia` | juego con ese tema |
-| `#palabra-y-foto` | todos los temas del juego; con un solo juego, ninguna página enlaza aquí |
+| `#palabra-y-foto` | todos los temas del juego. Los que no son el principal se enlazan desde la portada, las secciones y los programas |
 | `#creditos` | créditos |
 
 - `#program-<tema>` usa el `id` del tema de vocabulario del programa. Con el de otro tema del mismo programa abre la misma página.
@@ -275,7 +275,7 @@ Toda la carpeta, sin contar los audios, pesa máximo 700 KB. `validar` revisa to
 | `ficha` | la de la lección |
 | `base` | `'lecciones/<id>/'`, para armar la dirección de sus imágenes |
 | `frases` | `{slug, en, es, audio: url}[]` |
-| `audio` | `desbloquear()`, `decir(frase, {alSonar, alFallar})`, `callar()`, `acierto()` |
+| `audio` | `desbloquear()`, `decir(frase, {lento, alSonar, alFallar})`, `callar()`, `acierto()` |
 | `progreso` | `estrellas()` y `registrarPartida({estrellas})`, de 0 a 3 |
 | `ir` | `inicio()` y `seccion()` (la página `#grammar`) |
 | `ui` | todo lo que exporta `ui.js` |

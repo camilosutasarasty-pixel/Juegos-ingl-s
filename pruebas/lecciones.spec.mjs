@@ -1,8 +1,9 @@
-// Las dos lecciones de gramática, jugadas de principio a fin y con fallos.
+// Las lecciones de gramática, jugadas de principio a fin y con fallos.
 import { existsSync } from 'node:fs';
 import { ESCENAS, ORDEN } from '../lecciones/prepositions-of-place/escenas.js';
 import LUGARES from '../lecciones/there-be/escenas.js';
 import { oracion, oracionesDe, respuestaCorta } from '../lecciones/there-be/oraciones.js';
+import { ORACIONES, fichasDe, sujetoDe } from '../lecciones/to-be/oraciones.js';
 import { boton, expect, guardado, test } from './ayuda.mjs';
 
 test.describe.configure({ mode: 'parallel' });
@@ -97,6 +98,51 @@ Object.entries(MODOS).forEach(([modo, formas], i) => {
     await expect(page.locator('.tb-final .repaso li')).toHaveCount(2);
     await enTarjeta(page, 'there-be', 2);
   });
+});
+
+/* ---------- To be ---------- */
+
+for (const modo of ['afirmar', 'negar', 'preguntar', 'mezcla']) {
+  test(`to be, ${modo}: se ordena la frase, lo fallado vuelve y las estrellas se guardan`, async ({ page }) => {
+    await page.goto('./#to-be');
+    await page.locator(`.be-modos label:has([value="${modo}"])`).tap();
+    await boton(page, 'Empezar').tap();
+    const libres = page.locator('.be-fichas .be-ficha:not([aria-disabled])'), vistas = [];
+    for (let turno = 0; turno < 10; turno++) {
+      const es = await page.locator('.be-idea').textContent(), o = ORACIONES.find(x => x.es === es), { orden, verbo, sobra } = fichasDe(o);
+      if (modo !== 'mezcla') expect(o.forma).toBe(modo);
+      vistas.push(o.en);
+      await expect(libres).toHaveCount(orden.length + 1);
+      const poner = turno === 0 ? orden.map(p => (p === verbo ? sobra : p)) // la forma equivocada
+        : turno === 1 ? [...orden].reverse() : orden;
+      await page.clock.runFor(350); // un toque muy seguido no cuenta
+      for (const p of poner) await libres.getByText(p, { exact: true }).first().tap();
+      await page.clock.runFor(350);
+      await boton(page, 'Revisar').tap();
+      const respuesta = page.locator('.be-aviso');
+      await expect(respuesta).toContainText(turno < 2 ? 'Todavía no' : '¡Correcto!');
+      if (turno === 0) await expect(respuesta).toContainText(`With “${sujetoDe(o)}”, use “${verbo}”`);
+      await expect(page.locator('.be-lista')).toHaveText(o.en);
+      await page.clock.runFor(350);
+      await page.getByRole('button', { name: /(Siguiente|Ver mi resultado)$/ }).tap();
+    }
+    for (const en of vistas.slice(0, 2)) expect(vistas.filter(x => x === en), `“${en}” vuelve`).toHaveLength(2);
+    expect(new Set(vistas).size).toBe(8);
+    await expect(page.locator('.be-premio')).toContainText('6 de 8 bien al primer intento');
+    await expect(page.locator('.repaso li')).toHaveCount(2);
+    await enTarjeta(page, 'to-be', 2);
+  });
+}
+
+test('to be: cada oración tiene un solo verbo y su sujeto', () => {
+  const quien = { am: /^I$/i, is: /^(he|she|it|the \w+)$/i, are: /^(you|we|they|the \w+s)$/i };
+  for (const o of ORACIONES) {
+    const { orden, verbo, sobra } = fichasDe(o);
+    expect(orden.filter(p => ['am', 'is', 'are'].includes(p)), o.en).toEqual([verbo]);
+    expect(orden).not.toContain(sobra);
+    expect(sujetoDe(o), o.en).toMatch(quien[verbo]);
+  }
+  expect(new Set(ORACIONES.map(o => o.es)).size).toBe(ORACIONES.length);
 });
 
 /* ---------- Señal débil y dobles toques ---------- */

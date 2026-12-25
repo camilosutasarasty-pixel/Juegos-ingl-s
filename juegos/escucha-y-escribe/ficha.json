@@ -1,0 +1,12 @@
+{
+  "id": "escucha-y-escribe",
+  "nombre": "Escucha y escribe",
+  "nombreEn": "Listen & Spell",
+  "descripcion": "Escucha la palabra en inglés y ármala con las letras.",
+  "descripcionEn": "Listen to the English word. Then build it with the letters.",
+  "necesita": { "palabras": 12, "foto": false, "audio": true },
+  "modos": [
+    { "id": "jugar", "nombre": "Jugar" },
+    { "id": "repasar", "nombre": "Repasar" }
+  ]
+}
